@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: WaterFoam_Tile
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
+  m_AnimatedSprites:
+  - {fileID: -145562340, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: 242344749, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: 1320874699, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -909110153, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -1610017015, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -1421144533, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -1907104951, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -234618316, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -25783647, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -1903628397, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: 204916021, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: 1284226983, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -1119945253, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: 691624020, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: 1155987096, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  - {fileID: -1809410990, guid: d01cea39a4af09548b9844e236560016, type: 3}
+  m_MinSpeed: 8
+  m_MaxSpeed: 10
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0
