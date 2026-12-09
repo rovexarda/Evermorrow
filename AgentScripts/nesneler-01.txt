@@ -1,0 +1,55 @@
+# sprite yolu | kare genişliği | x | y   (x,y = tile hücresi; sprite alt-ortası hücrenin alt-ortasına oturur)
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|1|12
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|38|18
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|20|26
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|16|1
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|15|18
+Terrain\Resources\Wood\Trees\Tree1.png|192|5|4
+Terrain\Resources\Wood\Trees\Tree2.png|192|8|3
+Terrain\Resources\Wood\Trees\Tree1.png|192|11|4
+Terrain\Resources\Wood\Trees\Tree2.png|192|4|7
+Terrain\Resources\Wood\Trees\Tree1.png|192|7|8
+Terrain\Resources\Wood\Trees\Tree2.png|192|10|7
+Terrain\Resources\Wood\Trees\Tree1.png|192|13|6
+Terrain\Resources\Wood\Trees\Tree2.png|192|6|11
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|9|9
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|12|9
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|8|12
+Terrain\Decorations\Bushes\Bushe1.png|128|15|12
+Terrain\Decorations\Bushes\Bushe2.png|128|25|15
+Terrain\Decorations\Bushes\Bushe3.png|128|19|21
+Terrain\Decorations\Bushes\Bushe4.png|128|4|16
+Terrain\Decorations\Bushes\Bushe1.png|128|36|12
+Terrain\Decorations\Rocks\Rock1.png|64|16|5
+Terrain\Decorations\Rocks\Rock2.png|64|26|9
+Terrain\Decorations\Rocks\Rock3.png|64|24|12
+Buildings\Blue Buildings\Castle.png|320|33|5
+Buildings\Blue Buildings\Tower.png|128|27|11
+Buildings\Blue Buildings\House1.png|128|6|20
+Buildings\Blue Buildings\House2.png|128|9|21
+Buildings\Blue Buildings\House3.png|128|7|23
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|22|17
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|24|18
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|21|19
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|30|16
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|35|15
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|28|17
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|28|20
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|35|21
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|31|23
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|34|23
+Enemy Pack\Extra\Skull decorations\Bones_03.png|64|29|22
+Enemy Pack\Skull\Skull_Idle.png|192|31|21
+Enemy Pack\Skull\Skull_Idle.png|192|33|20
+Enemy Pack\Gnome\Gnome_Idle.png|192|17|9
+Enemy Pack\Minotaur\Minotaur_Idle.png|320|33|8
+Units\Blue Units\Warrior\Warrior_Idle.png|192|12|22
+Terrain\Resources\Wood\Trees\Tree1.png|192|21|21
+Terrain\Resources\Wood\Trees\Tree2.png|192|24|22
+Terrain\Resources\Wood\Trees\Tree1.png|192|26|23
+Terrain\Resources\Wood\Trees\Tree2.png|192|17|14
+Terrain\Decorations\Rocks\Rock4.png|64|20|8
+Terrain\Decorations\Rocks\Rock2.png|64|31|13
+Terrain\Decorations\Bushes\Bushe2.png|128|11|14
+Terrain\Decorations\Bushes\Bushe3.png|128|29|8
+Terrain\Decorations\Bushes\Bushe4.png|128|35|17

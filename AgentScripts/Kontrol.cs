@@ -14,6 +14,16 @@ public static class Kontrol
         return "ok";
     }
 
+    // Scene görünümünü bir bölgeye yaklaştırır
+    public static string Yakin(float x, float y, float genislik)
+    {
+        var sv = SceneView.lastActiveSceneView;
+        sv.in2DMode = true;
+        sv.Frame(new Bounds(new Vector3(x, y, 0), new Vector3(genislik, genislik * 0.56f, 1)), true);
+        sv.Repaint();
+        return "ok";
+    }
+
     // Belirtilen noktada çarpışma var mı (yükselti ve su sınırı testi)
     public static string Carpisma()
     {
