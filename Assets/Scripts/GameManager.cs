@@ -5,20 +5,20 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    [Header("Çift Kaynak Yönetimi (Görev 2)")]
-    public int maxCan = 100;
-    public int mevcutCan = 100;
-    public float maxEnerji = 100f;
-    public float mevcutEnerji = 100f;
+    [Header("Health and Energy")]
+    public int maxHealth = 100;
+    public int currentHealth = 100;
+    public float maxEnergy = 100f;
+    public float currentEnergy = 100f;
 
-    [Header("Toplanan Malzemeler")]
-    public int odunSayisi = 0;
-    public int altinSayisi = 0;
+    [Header("Collected Resources")]
+    public int woodCount = 0;
+    public int goldCount = 0;
 
-    [Header("3 Aþamalý Görev Zinciri (Görev 6)")]
-    public int aktifGorevAdimi = 1;
-    public int gerekenOdun = 3;
-    public int gerekenAltin = 2;
+    [Header("Three-Step Quest Chain")]
+    public int activeQuestStep = 1;
+    public int requiredWood = 3;
+    public int requiredGold = 2;
 
     void Awake()
     {
@@ -28,113 +28,114 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        GorevDurumunuYazdir();
+        LogQuestStatus();
     }
 
     void Update()
     {
-        if (mevcutEnerji < maxEnerji)
+        if (currentEnergy < maxEnergy)
         {
-            mevcutEnerji += 10f * Time.deltaTime;
-            mevcutEnerji = Mathf.Clamp(mevcutEnerji, 0f, maxEnerji);
+            currentEnergy += 10f * Time.deltaTime;
+            currentEnergy = Mathf.Clamp(currentEnergy, 0f, maxEnergy);
         }
     }
 
-    public void KaynakTopla(string tur, int miktar)
+    // type: "Wood", "Gold" or "Meat"
+    public void CollectResource(string type, int amount)
     {
-        if (tur == "Odun") odunSayisi += miktar;
-        else if (tur == "Altin") altinSayisi += miktar;
-        else if (tur == "Et")
+        if (type == "Wood") woodCount += amount;
+        else if (type == "Gold") goldCount += amount;
+        else if (type == "Meat")
         {
-            mevcutCan = Mathf.Min(mevcutCan + miktar, maxCan);
-            Debug.Log("Et yendi! Mevcut Can: " + mevcutCan);
+            currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+            Debug.Log("Ate meat! Current health: " + currentHealth);
             return;
         }
 
-        Debug.Log($"Toplandý -> Odun: {odunSayisi}/{gerekenOdun}, Altýn: {altinSayisi}/{gerekenAltin}");
+        Debug.Log($"Collected -> Wood: {woodCount}/{requiredWood}, Gold: {goldCount}/{requiredGold}");
 
-        if (aktifGorevAdimi == 1 && odunSayisi >= gerekenOdun && altinSayisi >= gerekenAltin)
+        if (activeQuestStep == 1 && woodCount >= requiredWood && goldCount >= requiredGold)
         {
-            aktifGorevAdimi = 2;
-            GorevDurumunuYazdir();
+            activeQuestStep = 2;
+            LogQuestStatus();
         }
     }
 
-    // Düþman saldýrýlarý ve oklar gibi yönü belli olan hasarlar için
-    public void HasarAl(int hasar, Vector2 saldirganKonumu)
+    // Directional damage (enemy attacks, arrows): the shield can block it
+    public void TakeDamage(int damage, Vector2 attackerPosition)
     {
-        if (PlayerController.Instance != null && PlayerController.Instance.KalkanEngellediMi(saldirganKonumu))
+        if (PlayerController.Instance != null && PlayerController.Instance.IsBlockedByShield(attackerPosition))
         {
-            hasar = Mathf.RoundToInt(hasar * 0.2f); // Ön cepheden gelen hasarýn %80'ini engelle
-            mevcutEnerji = Mathf.Max(0f, mevcutEnerji - 10f);
-            Debug.Log("Kalkanla ön taraftan engellendi! Alýnan hafif hasar: " + hasar);
+            damage = Mathf.RoundToInt(damage * 0.2f); // block 80% of frontal damage
+            currentEnergy = Mathf.Max(0f, currentEnergy - 10f);
+            Debug.Log("Blocked from the front with the shield! Reduced damage: " + damage);
         }
-        else if (PlayerController.KalkanAcik)
+        else if (PlayerController.IsGuarding)
         {
-            Debug.Log("Arkadan darbe aldýn! Kalkan korumadý, tam hasar: " + hasar);
+            Debug.Log("Hit from behind! The shield did not help, full damage: " + damage);
         }
 
-        CaniAzalt(hasar);
+        ReduceHealth(damage);
     }
 
-    // Yer ateþi gibi yönsüz çevresel hasarlar için
-    public void HasarAl(int hasar)
+    // Non-directional environmental damage (e.g. fire on the ground)
+    public void TakeDamage(int damage)
     {
-        CaniAzalt(hasar);
+        ReduceHealth(damage);
     }
 
-    private void CaniAzalt(int hasar)
+    private void ReduceHealth(int damage)
     {
-        mevcutCan -= hasar;
-        Debug.Log("Kalan Can: " + mevcutCan);
+        currentHealth -= damage;
+        Debug.Log("Health left: " + currentHealth);
 
-        if (mevcutCan <= 0)
+        if (currentHealth <= 0)
         {
-            Debug.Log("Can sýfýrlandý! Sahne yeniden baþlatýlýyor...");
+            Debug.Log("Health reached zero! Restarting the scene...");
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 
-    public bool KuleyiAktiflestir()
+    public bool ActivateTower()
     {
-        if (aktifGorevAdimi < 2)
+        if (activeQuestStep < 2)
         {
-            Debug.Log("Kilitli! Önce 1. görevi (3 Odun, 2 Altýn) tamamlamalýsýn.");
+            Debug.Log("Locked! Finish quest 1 first (3 Wood, 2 Gold).");
             return false;
         }
 
-        if (aktifGorevAdimi == 2)
+        if (activeQuestStep == 2)
         {
-            aktifGorevAdimi = 3;
-            GorevDurumunuYazdir();
+            activeQuestStep = 3;
+            LogQuestStatus();
             return true;
         }
         return false;
     }
 
-    public void KaleyeUlas()
+    public void ReachCastle()
     {
-        if (aktifGorevAdimi < 3)
+        if (activeQuestStep < 3)
         {
-            Debug.Log("Kale kapýsý kilitli! Önce gözetleme kulesini aktifleþtir.");
+            Debug.Log("The castle gate is locked! Activate the watchtower first.");
             return;
         }
 
-        Debug.Log("TEBRÝKLER! Tüm görevler tamamlandý ve kaleye ulaþtýn!");
+        Debug.Log("CONGRATULATIONS! All quests complete, you reached the castle!");
     }
 
-    private void GorevDurumunuYazdir()
+    private void LogQuestStatus()
     {
-        string[] gorevMetinleri = {
-            "GÖREV 1: Çevreden 3 Odun ve 2 Altýn topla.",
-            "GÖREV 2: Gözetleme Kulesine (Tower) gidip mekanizmayý aktifleþtir.",
-            "GÖREV 3: Açýlan Kale (Castle) kapýsýna ulaþ!"
+        string[] questTexts = {
+            "QUEST 1: Collect 3 Wood and 2 Gold.",
+            "QUEST 2: Go to the Watchtower and activate it.",
+            "QUEST 3: Reach the opened Castle gate!"
         };
 
-        for (int i = 0; i < gorevMetinleri.Length; i++)
+        for (int i = 0; i < questTexts.Length; i++)
         {
-            if (i + 1 == aktifGorevAdimi)
-                Debug.Log(">> AKTÝF " + gorevMetinleri[i]);
+            if (i + 1 == activeQuestStep)
+                Debug.Log(">> ACTIVE " + questTexts[i]);
         }
     }
 }

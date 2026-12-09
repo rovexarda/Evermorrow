@@ -3,41 +3,41 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
-    public static bool KalkanAcik = false;
+    public static bool IsGuarding = false;
 
-    [Header("Hareket Ayarlarý")]
+    [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
 
-    [Header("Oyun Alaný Sýnýrlarý")]
-    [SerializeField] private Vector2 minSinir = new Vector2(-16f, -18f);
-    [SerializeField] private Vector2 maxSinir = new Vector2(16f, 18f);
+    [Header("Play Area Bounds")]
+    [SerializeField] private Vector2 minBounds = new Vector2(-20f, -14f);
+    [SerializeField] private Vector2 maxBounds = new Vector2(20f, 14f);
 
-    [Header("Kýlýç Saldýrý ve Kombo Ayarlarý")]
-    [SerializeField] private int birinciVurusHasari = 20;
-    [SerializeField] private int ikinciVurusHasari = 35;
-    [SerializeField] private float saldiriEnerjiBedeli = 10f;
-    [SerializeField] private float komboZamanPenceresi = 0.85f;
-    [SerializeField] private float vuruslarArasiMinSure = 0.25f;
-    [SerializeField] private float saldiriMenzili = 1.1f;
-    [SerializeField] private float saldiriMesafesi = 0.8f;
+    [Header("Sword Attack and Combo")]
+    [SerializeField] private int firstHitDamage = 20;
+    [SerializeField] private int secondHitDamage = 35;
+    [SerializeField] private float attackEnergyCost = 10f;
+    [SerializeField] private float comboWindow = 0.85f;
+    [SerializeField] private float minTimeBetweenHits = 0.25f;
+    [SerializeField] private float attackRadius = 1.1f;
+    [SerializeField] private float attackDistance = 0.8f;
 
-    [Header("Saldýrý Aný Yavaþlama Ayarlarý")]
+    [Header("Slowdown While Attacking")]
     [Range(0f, 1f)]
-    [SerializeField] private float saldiriHizCarpani = 0.35f;
-    [SerializeField] private float saldiriYavaslamaSuresi = 0.35f;
+    [SerializeField] private float attackSpeedMultiplier = 0.35f;
+    [SerializeField] private float attackSlowdownDuration = 0.35f;
 
-    [Header("Kalkan (Guard) Ayarlarý")]
+    [Header("Shield (Guard)")]
     [Range(0f, 1f)]
-    [SerializeField] private float kalkanHizCarpani = 0.4f;
-    [SerializeField] private float kalkanEnerjiTuketimi = 15f;
+    [SerializeField] private float guardSpeedMultiplier = 0.4f;
+    [SerializeField] private float guardEnergyPerSecond = 15f;
 
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
-    private Vector2 hareketYonu;
+    private Vector2 moveDirection;
 
-    private int komboAdimi = 0;
-    private float sonSaldiriZamani = -10f;
+    private int comboStep = 0;
+    private float lastAttackTime = -10f;
 
     void Awake()
     {
@@ -49,156 +49,156 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        KalkanAcik = false;
+        IsGuarding = false;
     }
 
     void Update()
     {
-        hareketYonu.x = Input.GetAxisRaw("Horizontal");
-        hareketYonu.y = Input.GetAxisRaw("Vertical");
-        hareketYonu = hareketYonu.normalized;
+        moveDirection.x = Input.GetAxisRaw("Horizontal");
+        moveDirection.y = Input.GetAxisRaw("Vertical");
+        moveDirection = moveDirection.normalized;
 
-        bool saldiriAktif = (Time.time - sonSaldiriZamani) < saldiriYavaslamaSuresi;
+        bool isAttacking = (Time.time - lastAttackTime) < attackSlowdownDuration;
 
-        // Sað týk basýlý tutulduðu sürece kalkaný aktif tut
-        if (Input.GetMouseButton(1) && !saldiriAktif)
+        // Keep the shield up while the right mouse button is held
+        if (Input.GetMouseButton(1) && !isAttacking)
         {
             if (GameManager.Instance != null)
             {
-                if (GameManager.Instance.mevcutEnerji > 1f)
+                if (GameManager.Instance.currentEnergy > 1f)
                 {
-                    KalkanAcik = true;
-                    GameManager.Instance.mevcutEnerji -= kalkanEnerjiTuketimi * Time.deltaTime;
+                    IsGuarding = true;
+                    GameManager.Instance.currentEnergy -= guardEnergyPerSecond * Time.deltaTime;
                 }
                 else
                 {
-                    KalkanAcik = false;
+                    IsGuarding = false;
                 }
             }
             else
             {
-                KalkanAcik = true;
+                IsGuarding = true;
             }
         }
         else
         {
-            KalkanAcik = false;
+            IsGuarding = false;
         }
 
-        // Hem saldýrý anýnda hem de kalkan açýkken karakterin yönünü kilitle
-        if (!saldiriAktif && !KalkanAcik)
+        // Lock the facing direction while attacking or guarding
+        if (!isAttacking && !IsGuarding)
         {
-            if (hareketYonu.x > 0)
+            if (moveDirection.x > 0)
                 spriteRenderer.flipX = false;
-            else if (hareketYonu.x < 0)
+            else if (moveDirection.x < 0)
                 spriteRenderer.flipX = true;
         }
 
-        bool kosuyorMu = hareketYonu.sqrMagnitude > 0.01f;
-        animator.SetBool("isGuarding", KalkanAcik);
-        animator.SetBool("isRunning", kosuyorMu && !KalkanAcik);
+        bool isRunning = moveDirection.sqrMagnitude > 0.01f;
+        animator.SetBool("isGuarding", IsGuarding);
+        animator.SetBool("isRunning", isRunning && !IsGuarding);
 
-        if (KalkanAcik)
+        if (IsGuarding)
         {
-            komboAdimi = 0;
+            comboStep = 0;
             return;
         }
 
-        if (komboAdimi > 0 && (Time.time - sonSaldiriZamani) > komboZamanPenceresi)
+        if (comboStep > 0 && (Time.time - lastAttackTime) > comboWindow)
         {
-            komboAdimi = 0;
+            comboStep = 0;
         }
 
         if (Input.GetMouseButtonDown(0))
         {
-            SaldiriYap();
+            Attack();
         }
     }
 
     void FixedUpdate()
     {
-        bool saldiriAktif = (Time.time - sonSaldiriZamani) < saldiriYavaslamaSuresi;
+        bool isAttacking = (Time.time - lastAttackTime) < attackSlowdownDuration;
 
-        float guncelHiz = moveSpeed;
-        if (KalkanAcik)
-            guncelHiz = moveSpeed * kalkanHizCarpani;
-        else if (saldiriAktif)
-            guncelHiz = moveSpeed * saldiriHizCarpani;
+        float currentSpeed = moveSpeed;
+        if (IsGuarding)
+            currentSpeed = moveSpeed * guardSpeedMultiplier;
+        else if (isAttacking)
+            currentSpeed = moveSpeed * attackSpeedMultiplier;
 
-        Vector2 yeniKonum = rb.position + hareketYonu * guncelHiz * Time.fixedDeltaTime;
-        yeniKonum.x = Mathf.Clamp(yeniKonum.x, minSinir.x, maxSinir.x);
-        yeniKonum.y = Mathf.Clamp(yeniKonum.y, minSinir.y, maxSinir.y);
-        rb.MovePosition(yeniKonum);
+        Vector2 newPosition = rb.position + moveDirection * currentSpeed * Time.fixedDeltaTime;
+        newPosition.x = Mathf.Clamp(newPosition.x, minBounds.x, maxBounds.x);
+        newPosition.y = Mathf.Clamp(newPosition.y, minBounds.y, maxBounds.y);
+        rb.MovePosition(newPosition);
     }
 
-    // Saldýrganýn konumuna göre darbenin ön taraftan gelip gelmediðini kontrol eder
-    public bool KalkanEngellediMi(Vector2 saldirganKonumu)
+    // Returns true if the shield blocks a hit coming from the attacker's position (front side only)
+    public bool IsBlockedByShield(Vector2 attackerPosition)
     {
-        if (!KalkanAcik) return false;
+        if (!IsGuarding) return false;
 
-        Vector2 fark = saldirganKonumu - (Vector2)transform.position;
-        if (fark.sqrMagnitude < 0.001f) return true;
+        Vector2 offset = attackerPosition - (Vector2)transform.position;
+        if (offset.sqrMagnitude < 0.001f) return true;
 
-        // Karakterin baktýðý yön vektörü (flipX false ise saða, true ise sola bakar)
-        Vector2 bakisYonu = spriteRenderer.flipX ? Vector2.left : Vector2.right;
+        // Facing direction (flipX false = right, true = left)
+        Vector2 facing = spriteRenderer.flipX ? Vector2.left : Vector2.right;
 
-        // Nokta çarpýmý > 0 ise saldýrgan karakterin baktýðý ön yarý kürededir
-        return Vector2.Dot(bakisYonu, fark.normalized) > 0f;
+        // Positive dot product means the attacker is in front of the player
+        return Vector2.Dot(facing, offset.normalized) > 0f;
     }
 
-    private void SaldiriYap()
+    private void Attack()
     {
-        if (Time.time - sonSaldiriZamani < vuruslarArasiMinSure) return;
+        if (Time.time - lastAttackTime < minTimeBetweenHits) return;
 
         if (GameManager.Instance != null)
         {
-            if (GameManager.Instance.mevcutEnerji < saldiriEnerjiBedeli)
+            if (GameManager.Instance.currentEnergy < attackEnergyCost)
             {
-                Debug.Log("Yetersiz Enerji! Dinlenmen gerekiyor.");
+                Debug.Log("Not enough energy! You need to rest.");
                 return;
             }
-            GameManager.Instance.mevcutEnerji -= saldiriEnerjiBedeli;
+            GameManager.Instance.currentEnergy -= attackEnergyCost;
         }
 
-        sonSaldiriZamani = Time.time;
+        lastAttackTime = Time.time;
 
-        if (komboAdimi == 0)
+        if (comboStep == 0)
         {
-            komboAdimi = 1;
+            comboStep = 1;
             animator.ResetTrigger("Attack2");
             animator.SetTrigger("Attack1");
-            VurusAlaniniKontrolEt(birinciVurusHasari);
+            CheckHitArea(firstHitDamage);
         }
-        else if (komboAdimi == 1)
+        else if (comboStep == 1)
         {
-            komboAdimi = 0;
+            comboStep = 0;
             animator.ResetTrigger("Attack1");
             animator.SetTrigger("Attack2");
-            VurusAlaniniKontrolEt(ikinciVurusHasari);
+            CheckHitArea(secondHitDamage);
         }
     }
 
-    private void VurusAlaniniKontrolEt(int hasar)
+    private void CheckHitArea(int damage)
     {
-        float yonCarpani = spriteRenderer.flipX ? -1f : 1f;
-        Vector2 vurusMerkezi = (Vector2)transform.position + new Vector2(yonCarpani * saldiriMesafesi, 0f);
+        float directionSign = spriteRenderer.flipX ? -1f : 1f;
+        Vector2 hitCenter = (Vector2)transform.position + new Vector2(directionSign * attackDistance, 0f);
 
-        Collider2D[] vurulanNesneler = Physics2D.OverlapCircleAll(vurusMerkezi, saldiriMenzili);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, attackRadius);
 
-        foreach (Collider2D nesne in vurulanNesneler)
+        foreach (Collider2D hit in hits)
         {
-            if (nesne.CompareTag("Enemy"))
+            if (hit.CompareTag("Enemy"))
             {
-                Debug.Log(nesne.name + " hedefine " + hasar + " kýlýç hasarý verildi!");
+                Debug.Log("Dealt " + damage + " sword damage to " + hit.name + "!");
             }
         }
     }
 
     void OnDrawGizmosSelected()
     {
-        float yonCarpani = (spriteRenderer != null && spriteRenderer.flipX) ? -1f : 1f;
-        Vector2 vurusMerkezi = (Vector2)transform.position + new Vector2(yonCarpani * saldiriMesafesi, 0f);
+        float directionSign = (spriteRenderer != null && spriteRenderer.flipX) ? -1f : 1f;
+        Vector2 hitCenter = (Vector2)transform.position + new Vector2(directionSign * attackDistance, 0f);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(vurusMerkezi, saldiriMenzili);
+        Gizmos.DrawWireSphere(hitCenter, attackRadius);
     }
 }
