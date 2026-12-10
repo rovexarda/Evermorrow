@@ -1,0 +1,82 @@
+# sprite path | frame width | x | y   (x,y = layout cell; the sprite's base sits on the bottom-centre of the cell)
+Buildings\Blue Buildings\Castle.png|320|20|22
+Buildings\Blue Buildings\Tower.png|128|28|14
+Buildings\Blue Buildings\Tower.png|128|28|28
+Buildings\Blue Buildings\House2.png|128|15|23
+Buildings\Blue Buildings\House3.png|128|17|26
+Buildings\Blue Buildings\House2.png|128|22|27
+Buildings\Blue Buildings\House2.png|128|13|20
+Terrain\Resources\Wood\Trees\Tree2.png|192|14|17
+Terrain\Resources\Wood\Trees\Tree4.png|192|8|16
+Terrain\Resources\Wood\Trees\Tree1.png|192|20|11
+Terrain\Resources\Wood\Trees\Tree3.png|192|18|15
+Terrain\Resources\Wood\Trees\Tree3.png|192|17|12
+Terrain\Resources\Wood\Trees\Tree3.png|192|12|9
+Terrain\Resources\Wood\Trees\Tree1.png|192|19|18
+Terrain\Resources\Wood\Trees\Tree2.png|192|20|8
+Terrain\Resources\Wood\Trees\Tree4.png|192|11|17
+Terrain\Resources\Wood\Trees\Tree4.png|192|15|9
+Terrain\Resources\Wood\Trees\Tree4.png|192|43|20
+Terrain\Resources\Wood\Trees\Tree1.png|192|39|28
+Terrain\Resources\Wood\Trees\Tree4.png|192|43|17
+Terrain\Resources\Wood\Trees\Tree3.png|192|51|16
+Terrain\Resources\Wood\Trees\Tree2.png|192|51|30
+Terrain\Resources\Wood\Trees\Tree2.png|192|58|20
+Terrain\Resources\Wood\Trees\Tree2.png|192|57|24
+Terrain\Resources\Wood\Trees\Tree3.png|192|54|24
+Terrain\Resources\Wood\Trees\Tree2.png|192|56|14
+Terrain\Resources\Wood\Trees\Tree2.png|192|40|18
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|12|11
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|20|15
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|10|19
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|15|11
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|17|33
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|22|33
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|9|33
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|14|34
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|20|36
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|50|19
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|46|16
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|41|14
+Terrain\Resources\Gold\Gold Stones\Gold Stone 4.png|128|46|19
+Terrain\Resources\Gold\Gold Stones\Gold Stone 4.png|128|54|18
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|29|5
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|51|26
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|55|28
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|54|26
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|56|27
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|51|28
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|55|27
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|53|28
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|55|26
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|52|26
+Terrain\Decorations\Bushes\Bushe3.png|128|11|23
+Terrain\Decorations\Bushes\Bushe1.png|128|22|14
+Terrain\Decorations\Bushes\Bushe2.png|128|43|24
+Terrain\Decorations\Bushes\Bushe4.png|128|29|21
+Terrain\Decorations\Bushes\Bushe1.png|128|40|33
+Terrain\Decorations\Bushes\Bushe1.png|128|44|34
+Terrain\Decorations\Bushes\Bushe3.png|128|37|31
+Terrain\Decorations\Bushes\Bushe1.png|128|25|25
+Terrain\Decorations\Bushes\Bushe3.png|128|7|26
+Terrain\Decorations\Bushes\Bushe3.png|128|39|21
+Terrain\Decorations\Bushes\Bushe4.png|128|8|29
+Terrain\Decorations\Bushes\Bushe1.png|128|24|17
+Terrain\Decorations\Rocks\Rock4.png|64|46|28
+Terrain\Decorations\Rocks\Rock4.png|64|22|18
+Terrain\Decorations\Rocks\Rock3.png|64|18|9
+Terrain\Decorations\Rocks\Rock3.png|64|41|25
+Terrain\Decorations\Rocks\Rock1.png|64|38|14
+Terrain\Decorations\Rocks\Rock4.png|64|21|25
+Terrain\Decorations\Rocks\Rock4.png|64|24|14
+Terrain\Decorations\Rocks\Rock1.png|64|26|31
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|8|6
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|45|38
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|19|39
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|15|39
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|62|22
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|4|15
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|46|4
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|50|35
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|2|23
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|27|38

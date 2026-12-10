@@ -32,9 +32,9 @@ public static class MapChecks
     }
 
     // Lists ground cells the player cannot stand on, grouped by what blocks them
-    public static string Walkability()
+    public static string Walkability(string mapFile = MapFile)
     {
-        var map = File.ReadAllLines(MapFile).Where(l => l.Length > 0).ToArray();
+        var map = File.ReadAllLines(mapFile).Where(l => l.Length > 0).ToArray();
         int h = map.Length, w = map.Max(l => l.Length);
         char At(int x, int y) => (x < 0 || y < 0 || x >= w || y >= h || x >= map[y].Length) ? '~' : map[y][x];
 

@@ -10,6 +10,7 @@ using UnityEngine.Rendering;
 // Places map objects (trees, buildings, resources, decor) into the scene.
 // 1) unity command script run --file AgentScripts/ObjectPlacer.cs --entry ObjectPlacer.PrepareSprites
 // 2) unity command script run --file AgentScripts/ObjectPlacer.cs --entry ObjectPlacer.Place
+// Other layouts: --args '["AgentScripts/objects-02.txt"]' for PrepareSprites, '["AgentScripts/map-02.txt", "AgentScripts/objects-02.txt"]' for Place
 public static class ObjectPlacer
 {
     const string SpriteRoot = "Assets/Sprites/";
@@ -28,9 +29,10 @@ public static class ObjectPlacer
         if (path.Contains("Trees")) return 20f / 256f;
         if (path.Contains("Bushes")) return 0.22f;
         if (path.Contains("Sheep")) return 0.28f;
-        if (path.Contains("Rocks in the Water")) return 0.5f;
+        if (path.Contains("Rocks in the Water") || path.Contains("Rubber Duck")) return 0.5f;
         if (path.Contains("Gold Stones")) return 0.12f;
         if (path.Contains("Wood Resource")) return 0.15f;
+        if (path.Contains("Gold Resource")) return 0.2f;
         if (path.Contains("Rocks\\")) return 0.15f;
         if (path.Contains("Bones")) return 0.25f;
         return 0f; // buildings, spikes: base at the very bottom
@@ -38,8 +40,8 @@ public static class ObjectPlacer
 
     class Entry { public string path; public int frame; public int x, y; }
 
-    static List<Entry> ReadEntries() =>
-        File.ReadAllLines(ObjectFile).Select(l => l.Trim().TrimStart('﻿'))
+    static List<Entry> ReadEntries(string file) =>
+        File.ReadAllLines(file).Select(l => l.Trim().TrimStart('﻿'))
             .Where(l => l.Length > 0 && !l.StartsWith("#")).Select(l => l.Split('|'))
             .Select(p => new Entry { path = p[0], frame = int.Parse(p[1]), x = int.Parse(p[2]), y = int.Parse(p[3]) })
             .Where(e => !Skip(e.path)).ToList();
@@ -47,10 +49,10 @@ public static class ObjectPlacer
     static string AssetPath(string path) => SpriteRoot + path.Replace('\\', '/');
 
     // Slices sprite sheets into frames, moves single-sprite pivots to the base, enables Y sorting
-    public static string PrepareSprites()
+    public static string PrepareSprites(string objectFile = ObjectFile)
     {
         var report = new List<string>();
-        foreach (var group in ReadEntries().GroupBy(e => e.path))
+        foreach (var group in ReadEntries(objectFile).GroupBy(e => e.path))
         {
             string p = AssetPath(group.Key);
             var imp = (TextureImporter)AssetImporter.GetAtPath(p);
@@ -117,9 +119,9 @@ public static class ObjectPlacer
         return "Decor";
     }
 
-    public static string Place()
+    public static string Place(string mapFile = MapFile, string objectFile = ObjectFile)
     {
-        var map = File.ReadAllLines(MapFile).Where(l => l.Length > 0).ToArray();
+        var map = File.ReadAllLines(mapFile).Where(l => l.Length > 0).ToArray();
         int h = map.Length, w = map.Max(l => l.Length);
 
         foreach (var oldName in new[] { RootName })
@@ -132,7 +134,7 @@ public static class ObjectPlacer
         var groups = new Dictionary<string, Transform>();
 
         int count = 0, colliders = 0;
-        foreach (var e in ReadEntries())
+        foreach (var e in ReadEntries(objectFile))
         {
             var p = AssetPath(e.path);
             var sprite = AssetDatabase.LoadAllAssetsAtPath(p).OfType<Sprite>().OrderBy(s => s.name.Length).ThenBy(s => s.name).FirstOrDefault();
@@ -145,7 +147,8 @@ public static class ObjectPlacer
             var go = new GameObject(Path.GetFileNameWithoutExtension(p).Replace(" ", ""));
             go.transform.SetParent(g);
             // Bottom-centre of the cell (rocks in water: cell centre)
-            float baseY = (h / 2 - 1 - e.y) + (e.path.Contains("Rocks in the Water") ? 0.5f : 0f);
+            bool inWater = e.path.Contains("Rocks in the Water") || e.path.Contains("Rubber Duck");
+            float baseY = (h / 2 - 1 - e.y) + (inWater ? 0.5f : 0f);
             go.transform.position = new Vector3(e.x - w / 2 + 0.5f, baseY, 0f);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite; sr.sortingOrder = 1; sr.spriteSortPoint = SpriteSortPoint.Pivot;
