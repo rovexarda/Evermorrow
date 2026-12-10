@@ -1,0 +1,88 @@
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+// Builds the "ForegroundFoliage" object from the darkened foreground sheets.
+// Layout mirrors ArtSource/foreground_mockup.png (1280x720, 720 px = 20 units on screen).
+public static class ForegroundBuilder
+{
+    const string Folder = "Assets/Sprites/Foreground/";
+    const float PxPerUnit = 36f;   // screen pixels per world unit at 720p (perspective camera, 20 units tall)
+    const float ScreenW = 1280f, ScreenH = 720f;
+
+    // sheet, mockup x, mockup y, mockup scale, flip, anchor (-1 left, 0 centre, 1 right)
+    static readonly (string sheet, float x, float y, float s, bool flip, int anchor)[] Layout =
+    {
+        ("Tree2_70", -170, 380, 3, false, -1),
+        ("Tree1_74",   40, 470, 3, true,  -1),
+        ("Bushe3_62", 150, 520, 3, false, -1),
+        ("Bushe1_70",-170, 420, 4, false, -1),
+        ("Bushe4_80",  10, 560, 3, true,  -1),
+        ("Tree1_70", 1020, 380, 3, true,   1),
+        ("Tree2_74",  840, 470, 3, false,  1),
+        ("Bushe2_62", 800, 530, 3, true,   1),
+        ("Bushe1_70", 930, 420, 4, true,   1),
+        ("Bushe3_80",1080, 560, 3, false,  1),
+        ("Bushe4_76", 450, 600, 2, false,  0),
+        ("Bushe2_78", 660, 610, 2, true,   0),
+    };
+
+    public static string Build()
+    {
+        var old = GameObject.Find("ForegroundFoliage");
+        if (old != null) Undo.DestroyObjectImmediate(old);
+        var root = new GameObject("ForegroundFoliage");
+        Undo.RegisterCreatedObjectUndo(root, "Foreground");
+        var comp = root.AddComponent<ForegroundFoliage>();
+
+        var so = new SerializedObject(comp);
+        var arr = so.FindProperty("pieces");
+        arr.arraySize = Layout.Length;
+        var rng = new System.Random(7);
+
+        for (int i = 0; i < Layout.Length; i++)
+        {
+            var L = Layout[i];
+            string path = Folder + "Foreground_" + L.sheet + ".png";
+            var frames = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+                .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
+            if (frames.Length == 0) return "MISSING " + path;
+            var f0 = frames[0];
+            float fw = f0.rect.width, fh = f0.rect.height;
+            Vector2 pv = f0.pivot; // pixels from bottom-left
+
+            var go = new GameObject(L.sheet.Split('_')[0] + "_" + i);
+            go.transform.SetParent(root.transform);
+            float k = L.s * f0.pixelsPerUnit / PxPerUnit;   // world scale giving L.s screen px per sprite px
+            go.transform.localScale = new Vector3(k, k, 1);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = f0; sr.flipX = L.flip; sr.sortingOrder = 200 + i;
+
+            var anim = go.AddComponent<SpriteFrameAnimator>();
+            var aso = new SerializedObject(anim);
+            var fp = aso.FindProperty("frames");
+            fp.arraySize = frames.Length;
+            for (int j = 0; j < frames.Length; j++) fp.GetArrayElementAtIndex(j).objectReferenceValue = frames[j];
+            aso.FindProperty("framesPerSecond").floatValue = 6f + (float)rng.NextDouble() * 2f;
+            aso.ApplyModifiedPropertiesWithoutUndo();
+
+            // pivot position on the 1280x720 mockup
+            float px = L.x + pv.x * L.s;
+            float py = L.y + (fh - pv.y) * L.s;
+            float edgeX = L.anchor < 0 ? 0f : (L.anchor > 0 ? ScreenW : ScreenW / 2f);
+            var offset = new Vector2((px - edgeX) / PxPerUnit, (ScreenH - py) / PxPerUnit);
+
+            var e = arr.GetArrayElementAtIndex(i);
+            e.FindPropertyRelative("target").objectReferenceValue = go.transform;
+            e.FindPropertyRelative("anchor").enumValueIndex = L.anchor + 1;
+            e.FindPropertyRelative("offset").vector2Value = offset;
+            e.FindPropertyRelative("swayAmount").floatValue = L.s >= 4 ? 0.04f : 0.06f;
+            e.FindPropertyRelative("swaySpeed").floatValue = 0.6f + (float)rng.NextDouble() * 0.5f;
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorSceneManager.MarkSceneDirty(root.scene);
+        EditorSceneManager.SaveScene(root.scene);
+        return $"ForegroundFoliage: {Layout.Length} pieces. Scene saved.";
+    }
+}

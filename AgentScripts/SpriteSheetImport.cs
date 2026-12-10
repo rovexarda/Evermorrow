@@ -33,7 +33,7 @@ public static class SpriteSheetImport
             rects.Add(new SpriteRect
             {
                 name = $"{baseName}_{i}",
-                rect = new Rect(i * frameSize, 0, frameSize, frameSize),
+                rect = new Rect(i * frameSize, 0, frameSize, tex.height),
                 alignment = refRect.alignment,
                 pivot = refRect.pivot,
                 spriteID = GUID.Generate()
