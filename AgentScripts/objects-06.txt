@@ -1,0 +1,669 @@
+# sprite path | frame width | x | y   (x,y = layout cell; the sprite's base sits on the bottom-centre of the cell)
+Buildings\Blue Buildings\Castle.png|320|66|43
+Buildings\Blue Buildings\Tower.png|128|71|46
+Buildings\Blue Buildings\Tower.png|128|60|39
+Terrain\Resources\Wood\Trees\Tree2.png|192|19|29
+Terrain\Resources\Wood\Trees\Tree2.png|192|26|24
+Terrain\Resources\Wood\Trees\Tree4.png|192|41|19
+Terrain\Resources\Wood\Trees\Tree1.png|192|37|18
+Terrain\Resources\Wood\Trees\Tree1.png|192|42|24
+Terrain\Resources\Wood\Trees\Tree3.png|192|36|35
+Terrain\Resources\Wood\Trees\Tree2.png|192|29|26
+Terrain\Resources\Wood\Trees\Tree2.png|192|29|18
+Terrain\Resources\Wood\Trees\Tree3.png|192|16|29
+Terrain\Resources\Wood\Trees\Tree3.png|192|42|30
+Terrain\Resources\Wood\Trees\Tree2.png|192|34|21
+Terrain\Resources\Wood\Trees\Tree3.png|192|16|10
+Terrain\Resources\Wood\Trees\Tree2.png|192|26|20
+Terrain\Resources\Wood\Trees\Tree4.png|192|38|28
+Terrain\Resources\Wood\Trees\Tree3.png|192|33|33
+Terrain\Resources\Wood\Trees\Tree2.png|192|29|36
+Terrain\Resources\Wood\Trees\Tree4.png|192|36|25
+Terrain\Resources\Wood\Trees\Tree2.png|192|19|12
+Terrain\Resources\Wood\Trees\Tree3.png|192|20|33
+Terrain\Resources\Wood\Trees\Tree2.png|192|21|36
+Terrain\Resources\Wood\Trees\Tree1.png|192|13|30
+Terrain\Resources\Wood\Trees\Tree1.png|192|17|23
+Terrain\Resources\Wood\Trees\Tree1.png|192|23|30
+Terrain\Resources\Wood\Trees\Tree3.png|192|40|36
+Terrain\Resources\Wood\Trees\Tree3.png|192|30|12
+Terrain\Resources\Wood\Trees\Tree4.png|192|33|24
+Terrain\Resources\Wood\Trees\Tree1.png|192|26|15
+Terrain\Resources\Wood\Trees\Tree2.png|192|42|15
+Terrain\Resources\Wood\Trees\Tree2.png|192|25|12
+Terrain\Resources\Wood\Trees\Tree4.png|192|17|34
+Terrain\Resources\Wood\Trees\Tree2.png|192|29|29
+Terrain\Resources\Wood\Trees\Tree3.png|192|14|13
+Terrain\Resources\Wood\Trees\Tree3.png|192|20|20
+Terrain\Resources\Wood\Trees\Tree3.png|192|27|32
+Terrain\Resources\Wood\Trees\Tree1.png|192|23|33
+Terrain\Resources\Wood\Trees\Tree1.png|192|10|20
+Terrain\Resources\Wood\Trees\Tree1.png|192|33|28
+Terrain\Resources\Wood\Trees\Tree4.png|192|24|27
+Terrain\Resources\Wood\Trees\Tree4.png|192|15|20
+Terrain\Resources\Wood\Trees\Tree2.png|192|19|17
+Terrain\Resources\Wood\Trees\Tree4.png|192|39|14
+Terrain\Resources\Wood\Trees\Tree4.png|192|20|26
+Terrain\Resources\Wood\Trees\Tree4.png|192|14|17
+Terrain\Resources\Wood\Trees\Tree1.png|192|40|33
+Terrain\Resources\Wood\Trees\Tree3.png|192|22|12
+Terrain\Resources\Wood\Trees\Tree4.png|192|32|17
+Terrain\Resources\Wood\Trees\Tree1.png|192|35|13
+Terrain\Resources\Wood\Trees\Tree4.png|192|39|22
+Terrain\Resources\Wood\Trees\Tree2.png|192|10|17
+Terrain\Resources\Wood\Trees\Tree1.png|192|30|21
+Terrain\Resources\Wood\Trees\Tree1.png|192|24|36
+Terrain\Resources\Wood\Trees\Tree4.png|192|21|9
+Terrain\Resources\Wood\Trees\Tree4.png|192|33|36
+Terrain\Resources\Wood\Trees\Tree2.png|192|43|36
+Terrain\Resources\Wood\Trees\Tree3.png|192|42|27
+Terrain\Resources\Wood\Trees\Tree3.png|192|13|24
+Terrain\Resources\Wood\Trees\Tree2.png|192|23|18
+Terrain\Resources\Wood\Trees\Tree2.png|192|22|15
+Terrain\Resources\Wood\Trees\Tree2.png|192|24|9
+Terrain\Resources\Wood\Trees\Tree2.png|192|43|33
+Terrain\Resources\Wood\Trees\Tree2.png|192|30|33
+Terrain\Resources\Wood\Trees\Tree3.png|192|23|23
+Terrain\Resources\Wood\Trees\Tree3.png|192|11|13
+Terrain\Resources\Wood\Trees\Tree1.png|192|10|28
+Terrain\Resources\Wood\Trees\Tree1.png|192|36|31
+Terrain\Resources\Wood\Trees\Tree3.png|192|39|25
+Terrain\Resources\Wood\Trees\Tree3.png|192|43|12
+Terrain\Resources\Wood\Trees\Tree3.png|192|28|9
+Terrain\Resources\Wood\Trees\Tree1.png|192|17|26
+Terrain\Resources\Wood\Trees\Tree2.png|192|29|15
+Terrain\Resources\Wood\Trees\Tree4.png|192|20|23
+Terrain\Resources\Wood\Trees\Tree1.png|192|13|27
+Terrain\Resources\Wood\Trees\Tree1.png|192|39|69
+Terrain\Resources\Wood\Trees\Tree3.png|192|41|61
+Terrain\Resources\Wood\Trees\Tree1.png|192|51|68
+Terrain\Resources\Wood\Trees\Tree4.png|192|52|59
+Terrain\Resources\Wood\Trees\Tree3.png|192|48|60
+Terrain\Resources\Wood\Trees\Tree4.png|192|46|63
+Terrain\Resources\Wood\Trees\Tree2.png|192|48|71
+Terrain\Resources\Wood\Trees\Tree1.png|192|44|67
+Terrain\Resources\Wood\Trees\Tree3.png|192|58|61
+Terrain\Resources\Wood\Trees\Tree3.png|192|43|70
+Terrain\Resources\Wood\Trees\Tree2.png|192|49|64
+Terrain\Resources\Wood\Trees\Tree2.png|192|39|66
+Terrain\Resources\Wood\Trees\Tree4.png|192|51|71
+Terrain\Resources\Wood\Trees\Tree2.png|192|53|62
+Terrain\Resources\Wood\Trees\Tree2.png|192|47|68
+Terrain\Resources\Wood\Trees\Tree1.png|192|55|59
+Terrain\Resources\Wood\Trees\Tree4.png|192|38|63
+Terrain\Resources\Wood\Trees\Tree2.png|192|58|58
+Terrain\Resources\Wood\Trees\Tree4.png|192|42|64
+Terrain\Resources\Wood\Trees\Tree3.png|192|45|60
+Terrain\Resources\Wood\Trees\Tree2.png|192|52|65
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|39|16
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|22|38
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|35|28
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|18|38
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|25|41
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|39|19
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|30|23
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|18|41
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|26|40
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|45|28
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|12|17
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|12|21
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|16|32
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|41|41
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|19|37
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|33|31
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|40|27
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|38|36
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|38|16
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|45|25
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|35|33
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|32|39
+Terrain\Resources\Wood\Wood Resource\Wood Resource.png|64|26|36
+Terrain\Resources\Wood\Trees\Stump 4.png|192|45|30
+Terrain\Resources\Wood\Trees\Stump 4.png|192|46|26
+Terrain\Resources\Wood\Trees\Stump 1.png|192|32|30
+Terrain\Resources\Wood\Trees\Stump 2.png|192|35|40
+Terrain\Resources\Wood\Trees\Stump 3.png|192|48|23
+Terrain\Resources\Wood\Trees\Stump 4.png|192|49|33
+Terrain\Resources\Wood\Trees\Stump 2.png|192|43|43
+Terrain\Resources\Wood\Trees\Stump 4.png|192|43|21
+Terrain\Resources\Wood\Trees\Stump 4.png|192|41|21
+Terrain\Resources\Wood\Trees\Stump 4.png|192|46|30
+Terrain\Resources\Wood\Trees\Stump 4.png|192|47|38
+Terrain\Resources\Wood\Trees\Stump 3.png|192|47|18
+Terrain\Resources\Wood\Trees\Stump 4.png|192|32|20
+Terrain\Resources\Wood\Trees\Stump 3.png|192|40|28
+Terrain\Resources\Wood\Trees\Stump 2.png|192|43|22
+Terrain\Resources\Wood\Trees\Stump 4.png|192|33|41
+Terrain\Resources\Wood\Trees\Stump 1.png|192|45|17
+Terrain\Resources\Wood\Trees\Stump 2.png|192|48|20
+Terrain\Resources\Wood\Trees\Tree3.png|192|94|58
+Terrain\Resources\Wood\Trees\Tree1.png|192|87|66
+Terrain\Resources\Wood\Trees\Tree3.png|192|84|63
+Terrain\Resources\Wood\Trees\Tree2.png|192|89|62
+Terrain\Resources\Wood\Trees\Tree3.png|192|84|69
+Terrain\Resources\Wood\Trees\Tree3.png|192|77|61
+Terrain\Resources\Wood\Trees\Tree4.png|192|90|66
+Terrain\Resources\Wood\Trees\Tree3.png|192|94|65
+Terrain\Resources\Wood\Trees\Tree1.png|192|77|65
+Terrain\Resources\Wood\Trees\Tree3.png|192|91|59
+Terrain\Resources\Wood\Trees\Tree4.png|192|77|58
+Terrain\Resources\Wood\Trees\Tree1.png|192|92|72
+Terrain\Resources\Wood\Trees\Tree4.png|192|81|65
+Terrain\Resources\Wood\Trees\Tree4.png|192|93|62
+Terrain\Resources\Wood\Trees\Tree4.png|192|84|60
+Terrain\Resources\Wood\Trees\Tree2.png|192|94|68
+Terrain\Resources\Wood\Trees\Tree4.png|192|75|69
+Terrain\Resources\Wood\Trees\Tree3.png|192|80|62
+Terrain\Resources\Wood\Trees\Tree1.png|192|107|35
+Terrain\Resources\Wood\Trees\Tree2.png|192|111|47
+Terrain\Resources\Wood\Trees\Tree4.png|192|114|45
+Terrain\Resources\Wood\Trees\Tree3.png|192|118|38
+Terrain\Resources\Wood\Trees\Tree2.png|192|107|46
+Terrain\Resources\Wood\Trees\Tree2.png|192|117|43
+Terrain\Resources\Wood\Trees\Tree4.png|192|114|39
+Terrain\Resources\Wood\Trees\Tree2.png|192|116|48
+Terrain\Resources\Wood\Trees\Tree3.png|192|109|40
+Terrain\Resources\Wood\Trees\Tree1.png|192|112|36
+Terrain\Resources\Wood\Trees\Tree3.png|192|106|42
+Terrain\Resources\Wood\Trees\Tree2.png|192|106|38
+Terrain\Resources\Wood\Trees\Tree2.png|192|110|43
+Terrain\Resources\Wood\Trees\Tree1.png|192|114|42
+Terrain\Resources\Wood\Trees\Tree1.png|192|17|50
+Terrain\Resources\Wood\Trees\Tree4.png|192|18|46
+Terrain\Resources\Wood\Trees\Tree4.png|192|20|49
+Terrain\Resources\Wood\Trees\Tree1.png|192|17|57
+Terrain\Resources\Wood\Trees\Tree2.png|192|21|44
+Terrain\Resources\Wood\Trees\Tree2.png|192|18|53
+Terrain\Resources\Wood\Trees\Tree4.png|192|14|57
+Terrain\Resources\Wood\Trees\Tree3.png|192|21|53
+Terrain\Resources\Wood\Trees\Tree4.png|192|14|53
+Terrain\Resources\Wood\Trees\Tree1.png|192|18|43
+Terrain\Resources\Wood\Trees\Tree1.png|192|20|58
+Terrain\Resources\Wood\Trees\Tree3.png|192|11|55
+Terrain\Resources\Wood\Trees\Tree3.png|192|14|50
+Terrain\Resources\Wood\Trees\Tree3.png|192|21|41
+Terrain\Resources\Wood\Trees\Tree2.png|192|49|15
+Terrain\Resources\Wood\Trees\Tree3.png|192|46|13
+Terrain\Resources\Wood\Trees\Tree4.png|192|52|13
+Terrain\Resources\Wood\Trees\Tree2.png|192|49|12
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|81|34
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|90|17
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|102|34
+Terrain\Resources\Gold\Gold Stones\Gold Stone 4.png|128|110|21
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|107|15
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|80|41
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|79|23
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|85|33
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|102|21
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|89|35
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|81|26
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|88|30
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|93|32
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|83|21
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|95|40
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|100|29
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|104|9
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|95|25
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|105|26
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|95|15
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|99|10
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|97|34
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|102|26
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|86|27
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|79|37
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|121|40
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|106|32
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|101|37
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|80|14
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|83|37
+Terrain\Resources\Gold\Gold Stones\Gold Stone 4.png|128|103|16
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|113|22
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|87|40
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|98|37
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|107|23
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|113|18
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|110|25
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|83|41
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|90|38
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|92|14
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|99|40
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|98|25
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|91|26
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|105|12
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|104|29
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|80|18
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|97|30
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|98|17
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|83|18
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|93|37
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|86|36
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|79|31
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|83|30
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|98|14
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|102|13
+Terrain\Resources\Gold\Gold Stones\Gold Stone 5.png|128|102|41
+Terrain\Resources\Gold\Gold Stones\Gold Stone 2.png|128|105|20
+Terrain\Resources\Gold\Gold Stones\Gold Stone 4.png|128|90|41
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|87|17
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|84|15
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|93|29
+Terrain\Resources\Gold\Gold Stones\Gold Stone 1.png|128|116|21
+Terrain\Resources\Gold\Gold Stones\Gold Stone 3.png|128|110|17
+Terrain\Resources\Gold\Gold Stones\Gold Stone 6.png|128|79|11
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|86|15
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|101|10
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|108|13
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|105|16
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|104|35
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|95|36
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|101|9
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|83|28
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|90|28
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|91|32
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|108|11
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|83|26
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|108|38
+Terrain\Resources\Gold\Gold Resource\Gold_Resource.png|128|87|38
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|60|56
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|62|56
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|53|57
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|50|56
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|68|15
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|69|17
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|68|16
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|116|72
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|112|72
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|99|57
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|96|55
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|57|51
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|59|51
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|57|52
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|23|46
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|25|43
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|77|31
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|78|28
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|47|25
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|46|24
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|48|24
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|64|29
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|64|30
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|64|27
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|97|72
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|99|76
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|99|75
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|75|15
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|77|12
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|66|61
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|65|61
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|69|12
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|70|12
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|67|12
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|56|29
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|55|28
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|84|25
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|84|23
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|101|32
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|103|31
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|99|33
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|53|23
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|56|23
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|54|22
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|115|73
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|114|71
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|114|72
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|70|71
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|69|73
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|71|71
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|44|48
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|40|48
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|49|68
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|48|66
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|49|67
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|54|46
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|56|49
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|49|66
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|47|65
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|50|66
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|46|15
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|46|16
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|45|16
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|69|56
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|70|57
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|66|38
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|67|37
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|64|35
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|105|15
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|106|17
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|22|62
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|22|59
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|17|69
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|17|68
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|17|70
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|95|50
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|93|46
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|93|49
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|33|14
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|35|17
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|33|15
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|68|68
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|65|67
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|33|13
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|30|10
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|33|12
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|119|48
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|119|46
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|119|44
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|115|19
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|116|19
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|65|48
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|64|48
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|63|44
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|26|58
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|24|55
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|99|52
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|98|52
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|70|23
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|73|21
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|36|27
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|36|29
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|36|28
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|102|59
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|103|62
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|97|32
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|98|32
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|87|48
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|85|45
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|86|46
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|46|36
+Terrain\Resources\Meat\Sheep\Sheep_Grass.png|128|45|37
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|71|63
+Terrain\Resources\Meat\Sheep\Sheep_Idle.png|128|69|64
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|119|62
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|118|61
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|105|64
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|108|57
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|109|62
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|116|60
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|115|57
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|100|64
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|115|67
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|99|74
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|107|60
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|119|56
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|116|55
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|100|70
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|113|63
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|102|75
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|108|66
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|116|64
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|106|69
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|111|57
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|101|64
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|103|58
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|109|64
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|111|68
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|113|73
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|101|73
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|106|67
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|107|72
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|104|55
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|106|74
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|105|71
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|111|59
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|13|65
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|18|74
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|21|66
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|17|75
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|18|69
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|15|67
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|19|67
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|19|73
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|14|66
+Enemy Pack\Extra\Skull decorations\Skull Spike_01.png|64|17|72
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|11|63
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|15|75
+Enemy Pack\Extra\Skull decorations\Skull Spike_02.png|64|26|73
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|24|73
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|21|72
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|20|72
+Enemy Pack\Extra\Skull decorations\Bones_01.png|64|17|64
+Enemy Pack\Extra\Skull decorations\Bones_02.png|64|15|68
+Terrain\Decorations\Bushes\Bushe4.png|128|62|61
+Terrain\Decorations\Bushes\Bushe3.png|128|65|13
+Terrain\Decorations\Bushes\Bushe4.png|128|68|9
+Terrain\Decorations\Bushes\Bushe4.png|128|48|31
+Terrain\Decorations\Bushes\Bushe1.png|128|61|49
+Terrain\Decorations\Bushes\Bushe3.png|128|17|60
+Terrain\Decorations\Bushes\Bushe1.png|128|64|52
+Terrain\Decorations\Bushes\Bushe1.png|128|83|48
+Terrain\Decorations\Bushes\Bushe2.png|128|111|65
+Terrain\Decorations\Bushes\Bushe4.png|128|100|50
+Terrain\Decorations\Bushes\Bushe1.png|128|52|40
+Terrain\Decorations\Bushes\Bushe4.png|128|54|44
+Terrain\Decorations\Bushes\Bushe3.png|128|79|46
+Terrain\Decorations\Bushes\Bushe3.png|128|69|29
+Terrain\Decorations\Bushes\Bushe1.png|128|24|48
+Terrain\Decorations\Bushes\Bushe2.png|128|91|52
+Terrain\Decorations\Bushes\Bushe2.png|128|36|45
+Terrain\Decorations\Bushes\Bushe3.png|128|71|35
+Terrain\Decorations\Bushes\Bushe1.png|128|73|38
+Terrain\Decorations\Bushes\Bushe2.png|128|49|39
+Terrain\Decorations\Bushes\Bushe2.png|128|52|31
+Terrain\Decorations\Bushes\Bushe4.png|128|95|45
+Terrain\Decorations\Bushes\Bushe2.png|128|119|66
+Terrain\Decorations\Bushes\Bushe2.png|128|95|76
+Terrain\Decorations\Bushes\Bushe1.png|128|28|46
+Terrain\Decorations\Bushes\Bushe1.png|128|71|19
+Terrain\Decorations\Bushes\Bushe3.png|128|60|36
+Terrain\Decorations\Bushes\Bushe1.png|128|102|67
+Terrain\Decorations\Bushes\Bushe1.png|128|74|64
+Terrain\Decorations\Bushes\Bushe1.png|128|66|69
+Terrain\Decorations\Bushes\Bushe2.png|128|34|50
+Terrain\Decorations\Bushes\Bushe1.png|128|69|61
+Terrain\Decorations\Bushes\Bushe3.png|128|61|21
+Terrain\Decorations\Bushes\Bushe2.png|128|67|55
+Terrain\Decorations\Bushes\Bushe2.png|128|104|46
+Terrain\Decorations\Bushes\Bushe1.png|128|62|10
+Terrain\Decorations\Bushes\Bushe1.png|128|107|49
+Terrain\Decorations\Bushes\Bushe2.png|128|49|42
+Terrain\Decorations\Bushes\Bushe4.png|128|98|63
+Terrain\Decorations\Bushes\Bushe1.png|128|54|53
+Terrain\Decorations\Bushes\Bushe2.png|128|31|47
+Terrain\Decorations\Bushes\Bushe1.png|128|53|26
+Terrain\Decorations\Bushes\Bushe4.png|128|101|53
+Terrain\Decorations\Bushes\Bushe4.png|128|75|51
+Terrain\Decorations\Bushes\Bushe1.png|128|23|71
+Terrain\Decorations\Bushes\Bushe4.png|128|80|51
+Terrain\Decorations\Bushes\Bushe2.png|128|52|17
+Terrain\Decorations\Bushes\Bushe4.png|128|38|49
+Terrain\Decorations\Bushes\Bushe4.png|128|11|69
+Terrain\Decorations\Bushes\Bushe2.png|128|57|21
+Terrain\Decorations\Bushes\Bushe3.png|128|15|72
+Terrain\Decorations\Bushes\Bushe1.png|128|74|56
+Terrain\Decorations\Bushes\Bushe2.png|128|50|53
+Terrain\Decorations\Bushes\Bushe2.png|128|76|22
+Terrain\Decorations\Bushes\Bushe1.png|128|49|28
+Terrain\Decorations\Bushes\Bushe4.png|128|71|25
+Terrain\Decorations\Bushes\Bushe3.png|128|62|32
+Terrain\Decorations\Bushes\Bushe2.png|128|67|26
+Terrain\Decorations\Bushes\Bushe4.png|128|31|44
+Terrain\Decorations\Bushes\Bushe2.png|128|50|35
+Terrain\Decorations\Bushes\Bushe2.png|128|30|52
+Terrain\Decorations\Bushes\Bushe3.png|128|57|32
+Terrain\Decorations\Bushes\Bushe3.png|128|75|18
+Terrain\Decorations\Bushes\Bushe4.png|128|100|60
+Terrain\Decorations\Bushes\Bushe1.png|128|72|28
+Terrain\Decorations\Bushes\Bushe2.png|128|76|29
+Terrain\Decorations\Bushes\Bushe1.png|128|66|63
+Terrain\Decorations\Bushes\Bushe2.png|128|87|50
+Terrain\Decorations\Bushes\Bushe2.png|128|68|49
+Terrain\Decorations\Bushes\Bushe3.png|128|77|41
+Terrain\Decorations\Bushes\Bushe4.png|128|72|51
+Terrain\Decorations\Bushes\Bushe4.png|128|103|77
+Terrain\Decorations\Bushes\Bushe4.png|128|63|65
+Terrain\Decorations\Bushes\Bushe2.png|128|24|58
+Terrain\Decorations\Bushes\Bushe3.png|128|77|15
+Terrain\Decorations\Bushes\Bushe4.png|128|59|46
+Terrain\Decorations\Bushes\Bushe1.png|128|19|63
+Terrain\Decorations\Bushes\Bushe1.png|128|42|39
+Terrain\Decorations\Bushes\Bushe1.png|128|59|24
+Terrain\Decorations\Bushes\Bushe4.png|128|121|63
+Terrain\Decorations\Bushes\Bushe1.png|128|65|22
+Terrain\Decorations\Bushes\Bushe4.png|128|64|56
+Terrain\Decorations\Bushes\Bushe4.png|128|36|67
+Terrain\Decorations\Bushes\Bushe2.png|128|117|69
+Terrain\Decorations\Bushes\Bushe2.png|128|100|45
+Terrain\Decorations\Bushes\Bushe1.png|128|26|55
+Terrain\Decorations\Bushes\Bushe4.png|128|71|9
+Terrain\Decorations\Bushes\Bushe2.png|128|81|69
+Terrain\Decorations\Bushes\Bushe4.png|128|73|13
+Terrain\Decorations\Bushes\Bushe2.png|128|78|68
+Terrain\Decorations\Bushes\Bushe2.png|128|76|9
+Terrain\Decorations\Bushes\Bushe2.png|128|60|43
+Terrain\Decorations\Bushes\Bushe1.png|128|103|64
+Terrain\Decorations\Bushes\Bushe1.png|128|114|65
+Terrain\Decorations\Bushes\Bushe1.png|128|29|57
+Terrain\Decorations\Bushes\Bushe1.png|128|76|47
+Terrain\Decorations\Bushes\Bushe2.png|128|54|48
+Terrain\Decorations\Bushes\Bushe2.png|128|109|60
+Terrain\Decorations\Bushes\Bushe4.png|128|71|68
+Terrain\Decorations\Bushes\Bushe2.png|128|115|62
+Terrain\Decorations\Bushes\Bushe3.png|128|20|75
+Terrain\Decorations\Bushes\Bushe1.png|128|61|27
+Terrain\Decorations\Bushes\Bushe3.png|128|42|48
+Terrain\Decorations\Bushes\Bushe2.png|128|103|70
+Terrain\Decorations\Bushes\Bushe2.png|128|30|39
+Terrain\Decorations\Bushes\Bushe2.png|128|72|31
+Terrain\Decorations\Bushes\Bushe4.png|128|75|44
+Terrain\Decorations\Bushes\Bushe4.png|128|33|70
+Terrain\Decorations\Bushes\Bushe4.png|128|50|20
+Terrain\Decorations\Bushes\Bushe3.png|128|35|60
+Terrain\Decorations\Bushes\Bushe1.png|128|56|26
+Terrain\Decorations\Bushes\Bushe2.png|128|26|69
+Terrain\Decorations\Bushes\Bushe4.png|128|98|55
+Terrain\Decorations\Bushes\Bushe2.png|128|117|57
+Terrain\Decorations\Bushes\Bushe1.png|128|39|40
+Terrain\Decorations\Bushes\Bushe2.png|128|51|48
+Terrain\Decorations\Bushes\Bushe4.png|128|74|60
+Terrain\Decorations\Bushes\Bushe1.png|128|24|39
+Terrain\Decorations\Bushes\Bushe1.png|128|54|35
+Terrain\Decorations\Rocks\Rock2.png|64|45|22
+Terrain\Decorations\Rocks\Rock4.png|64|64|71
+Terrain\Decorations\Rocks\Rock3.png|64|39|38
+Terrain\Decorations\Rocks\Rock2.png|64|51|56
+Terrain\Decorations\Rocks\Rock3.png|64|14|22
+Terrain\Decorations\Rocks\Rock1.png|64|78|44
+Terrain\Decorations\Rocks\Rock1.png|64|88|38
+Terrain\Decorations\Rocks\Rock4.png|64|89|51
+Terrain\Decorations\Rocks\Rock1.png|64|18|19
+Terrain\Decorations\Rocks\Rock2.png|64|62|43
+Terrain\Decorations\Rocks\Rock3.png|64|60|59
+Terrain\Decorations\Rocks\Rock3.png|64|56|52
+Terrain\Decorations\Rocks\Rock1.png|64|87|47
+Terrain\Decorations\Rocks\Rock2.png|64|57|50
+Terrain\Decorations\Rocks\Rock4.png|64|71|64
+Terrain\Decorations\Rocks\Rock1.png|64|63|12
+Terrain\Decorations\Rocks\Rock3.png|64|49|46
+Terrain\Decorations\Rocks\Rock1.png|64|88|64
+Terrain\Decorations\Rocks\Rock3.png|64|73|66
+Terrain\Decorations\Rocks\Rock4.png|64|113|71
+Terrain\Decorations\Rocks\Rock3.png|64|36|63
+Terrain\Decorations\Rocks\Rock2.png|64|87|42
+Terrain\Decorations\Rocks\Rock2.png|64|84|24
+Terrain\Decorations\Rocks\Rock2.png|64|36|65
+Terrain\Decorations\Rocks\Rock4.png|64|96|69
+Terrain\Decorations\Rocks\Rock3.png|64|73|42
+Terrain\Decorations\Rocks\Rock3.png|64|78|13
+Terrain\Decorations\Rocks\Rock1.png|64|96|52
+Terrain\Decorations\Rocks\Rock1.png|64|57|45
+Terrain\Decorations\Rocks\Rock4.png|64|121|43
+Terrain\Decorations\Rocks\Rock4.png|64|61|58
+Terrain\Decorations\Rocks\Rock4.png|64|52|24
+Terrain\Decorations\Rocks\Rock3.png|64|69|53
+Terrain\Decorations\Rocks\Rock3.png|64|29|70
+Terrain\Decorations\Rocks\Rock4.png|64|97|58
+Terrain\Decorations\Rocks\Rock1.png|64|35|19
+Terrain\Decorations\Rocks\Rock3.png|64|95|43
+Terrain\Decorations\Rocks\Rock2.png|64|25|42
+Terrain\Decorations\Rocks\Rock2.png|64|89|44
+Terrain\Decorations\Rocks\Rock4.png|64|33|39
+Terrain\Decorations\Rocks\Rock1.png|64|19|51
+Terrain\Decorations\Rocks\Rock2.png|64|46|21
+Terrain\Decorations\Rocks\Rock1.png|64|38|32
+Terrain\Decorations\Rocks\Rock1.png|64|54|13
+Terrain\Decorations\Rocks\Rock4.png|64|58|48
+Terrain\Decorations\Rocks\Rock4.png|64|13|61
+Terrain\Decorations\Rocks\Rock2.png|64|84|28
+Terrain\Decorations\Rocks\Rock3.png|64|41|68
+Terrain\Decorations\Rocks\Rock2.png|64|105|57
+Terrain\Decorations\Rocks\Rock3.png|64|49|45
+Terrain\Decorations\Rocks\Rock1.png|64|66|36
+Terrain\Decorations\Rocks\Rock1.png|64|117|71
+Terrain\Decorations\Rocks\Rock1.png|64|74|36
+Terrain\Decorations\Rocks\Rock4.png|64|17|36
+Terrain\Decorations\Rocks\Rock3.png|64|31|14
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|99|6
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|125|62
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|20|3
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|7|28
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|11|34
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|30|4
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|82|55
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|62|75
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|116|31
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|5|63
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|49|75
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|124|55
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|47|74
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|125|45
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|23|4
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|118|31
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|42|75
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|12|76
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|120|8
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|100|5
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|15|38
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|28|77
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|111|8
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|86|10
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|121|20
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|122|35
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|82|8
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|13|8
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|22|80
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|120|52
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|11|76
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|6|23
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|92|10
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|98|7
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|7|55
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|14|43
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|39|52
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|121|34
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|14|39
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|81|6
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|58|6
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|14|42
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|7|53
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|43|8
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|10|9
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|78|5
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|77|6
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|94|9
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|8|53
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|125|47
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|118|32
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|123|36
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|9|51
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|126|62
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|58|74
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|125|66
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|123|69
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|123|51
+Terrain\Decorations\Rocks in the Water\Water Rocks_04.png|64|83|74
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|7|61
+Terrain\Decorations\Rocks in the Water\Water Rocks_02.png|64|115|9
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|117|33
+Terrain\Decorations\Rocks in the Water\Water Rocks_01.png|64|56|67
+Terrain\Decorations\Rocks in the Water\Water Rocks_03.png|64|96|6
+Terrain\Decorations\Rubber Duck\Rubber duck.png|32|41|55
