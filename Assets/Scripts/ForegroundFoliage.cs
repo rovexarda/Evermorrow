@@ -17,6 +17,7 @@ public class ForegroundFoliage : MonoBehaviour
         public float swayAmount = 0.05f;
         public float swaySpeed = 0.8f;
         [HideInInspector] public float phase;
+        [HideInInspector] public Vector3 baseScale;
     }
 
     [SerializeField] private Camera viewCamera;
@@ -24,6 +25,7 @@ public class ForegroundFoliage : MonoBehaviour
     [SerializeField] private float parallax = 0.12f;      // how far pieces trail camera motion
     [SerializeField] private float maxParallax = 0.35f;
     [SerializeField] private float parallaxSmoothing = 4f;
+    [SerializeField] private float referenceHalfHeight = 10f; // layout was authored for this visible half-height
     [SerializeField] private Piece[] pieces;
 
     private Vector3 lastCameraPosition;
@@ -33,7 +35,11 @@ public class ForegroundFoliage : MonoBehaviour
     {
         if (viewCamera == null) viewCamera = Camera.main;
         lastCameraPosition = viewCamera.transform.position;
-        foreach (var p in pieces) p.phase = Random.Range(0f, Mathf.PI * 2f);
+        foreach (var p in pieces)
+        {
+            p.phase = Random.Range(0f, Mathf.PI * 2f);
+            if (p.target != null) p.baseScale = p.target.localScale;
+        }
     }
 
     void LateUpdate()
@@ -54,13 +60,16 @@ public class ForegroundFoliage : MonoBehaviour
                     : distance * Mathf.Tan(viewCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
         float halfW = halfH * viewCamera.aspect;
 
+        // Keep the same on-screen size whatever the camera FOV / size is
+        float k = halfH / referenceHalfHeight;
         float t = Time.time;
         foreach (var p in pieces)
         {
             if (p.target == null) continue;
             float sway = Mathf.Sin(t * p.swaySpeed + p.phase) * p.swayAmount;
-            float x = cam.x + (int)p.anchor * halfW + p.offset.x + sway + lag.x;
-            float y = cam.y - halfH + p.offset.y + lag.y * 0.5f;
+            float x = cam.x + (int)p.anchor * halfW + (p.offset.x + sway + lag.x) * k;
+            float y = cam.y - halfH + (p.offset.y + lag.y * 0.5f) * k;
+            p.target.localScale = p.baseScale * k;
             p.target.position = new Vector3(x, y, planeZ);
         }
     }

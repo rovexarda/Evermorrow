@@ -4,7 +4,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 // Builds the "ForegroundFoliage" object from the darkened foreground sheets.
-// Layout mirrors ArtSource/foreground_mockup.png (1280x720, 720 px = 20 units on screen).
+// Layout mirrors ArtSource/foreground_mockup2.png (round bushes, high at the sides, low in the middle) (1280x720, 720 px = 20 units on screen).
 public static class ForegroundBuilder
 {
     const string Folder = "Assets/Sprites/Foreground/";
@@ -14,18 +14,27 @@ public static class ForegroundBuilder
     // sheet, mockup x, mockup y, mockup scale, flip, anchor (-1 left, 0 centre, 1 right)
     static readonly (string sheet, float x, float y, float s, bool flip, int anchor)[] Layout =
     {
-        ("Tree2_70", -170, 380, 3, false, -1),
-        ("Tree1_74",   40, 470, 3, true,  -1),
-        ("Bushe3_62", 150, 520, 3, false, -1),
-        ("Bushe1_70",-170, 420, 4, false, -1),
-        ("Bushe4_80",  10, 560, 3, true,  -1),
-        ("Tree1_70", 1020, 380, 3, true,   1),
-        ("Tree2_74",  840, 470, 3, false,  1),
-        ("Bushe2_62", 800, 530, 3, true,   1),
-        ("Bushe1_70", 930, 420, 4, true,   1),
-        ("Bushe3_80",1080, 560, 3, false,  1),
-        ("Bushe4_76", 450, 600, 2, false,  0),
-        ("Bushe2_78", 660, 610, 2, true,   0),
+        ("Tree2_70", -167, 390, 2, false, -1),
+        ("Tree2_70", 1063, 390, 2, true, 1),
+        ("Bushe1_70", -180, 397, 4, false, -1),
+        ("Bushe1_70", 948, 397, 4, true, 1),
+        ("Bushe1_70", 38, 484, 3, false, -1),
+        ("Bushe1_70", 858, 484, 3, true, 1),
+        ("Bushe2_78", -238, 432, 4, false, -1),
+        ("Bushe2_78", 1006, 432, 4, true, 1),
+        ("Bushe1_70", 158, 529, 3, false, -1),
+        ("Bushe1_70", 738, 529, 3, true, 1),
+        ("Bushe2_78", -36, 514, 3, false, -1),
+        ("Bushe2_78", 932, 514, 3, true, 1),
+        ("Bushe2_70", 331, 576, 2, false, -1),
+        ("Bushe2_70", 693, 576, 2, true, 1),
+        ("Bushe1_78", -128, 564, 3, false, -1),
+        ("Bushe1_78", 1024, 564, 3, true, 1),
+        ("Bushe1_78", 155, 608, 2, false, -1),
+        ("Bushe1_78", 869, 608, 2, true, 1),
+        ("Bushe2_70", 516, 600, 2, false, 0),
+        ("Bushe1_78", 450, 628, 2, false, 0),
+        ("Bushe2_78", 573, 610, 2, true, 0),
     };
 
     public static string Build()

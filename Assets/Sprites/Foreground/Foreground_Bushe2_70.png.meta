@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5937f5e07ca94d2478d81bda23260a7c
+guid: 81e8fcf2012b45b4c9c8cd1ca4573db4
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_0
+      name: Foreground_Bushe2_70_0
       rect:
         serializedVersion: 2
         x: 0
@@ -125,14 +125,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7473c246fa6a6e54d894406eb9a58ba3
-      internalID: 843765646
+      spriteID: c391b7866503a8340b5d748fa610a6bb
+      internalID: -777955888
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_1
+      name: Foreground_Bushe2_70_1
       rect:
         serializedVersion: 2
         x: 128
@@ -147,14 +147,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ad8266207456b140a5d01469d56daa0
-      internalID: 103852854
+      spriteID: 6626154e1346fb94397c7d09ba903187
+      internalID: -1178842069
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_2
+      name: Foreground_Bushe2_70_2
       rect:
         serializedVersion: 2
         x: 256
@@ -169,14 +169,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4226c8752ecf5c43a2f0eb1cf57ea4a
-      internalID: 174432324
+      spriteID: 0285bbca9b50f17459dfb75783eea9e8
+      internalID: 495935784
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_3
+      name: Foreground_Bushe2_70_3
       rect:
         serializedVersion: 2
         x: 384
@@ -191,14 +191,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e31cf87ca5f680046b0fd783ab69621c
-      internalID: -1925876984
+      spriteID: 8f99daef0ab9f614886399069d6cb82d
+      internalID: 1773361353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_4
+      name: Foreground_Bushe2_70_4
       rect:
         serializedVersion: 2
         x: 512
@@ -213,14 +213,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 65c5720238dc65d4db3c65eddec7b1b1
-      internalID: -1538420775
+      spriteID: 49ef3c4ab3e9b5b489a245d1ce2d2946
+      internalID: 528519875
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_5
+      name: Foreground_Bushe2_70_5
       rect:
         serializedVersion: 2
         x: 640
@@ -235,14 +235,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 32297e7c119bc74499a708ad121b7adb
-      internalID: -1192749638
+      spriteID: 29218ea030f731645b87778d8c897adf
+      internalID: -110823128
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_6
+      name: Foreground_Bushe2_70_6
       rect:
         serializedVersion: 2
         x: 768
@@ -257,14 +257,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19b69ea713e9f634f8976363bac0e065
-      internalID: 1290405372
+      spriteID: b486aa80eabcfc0448116e5c1658b466
+      internalID: 182363572
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Foreground_Bushe3_80_7
+      name: Foreground_Bushe2_70_7
       rect:
         serializedVersion: 2
         x: 896
@@ -279,8 +279,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 51b690f6d3686814e9ff1478042ce992
-      internalID: 1494710010
+      spriteID: a24a8c1cceb15d641ad9fe1294e777c4
+      internalID: 352283426
       vertices: []
       indices: 
       edges: []
@@ -289,7 +289,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d575dde18feed574784cb6fa8a3ffea1
+    spriteID: ee6ffd189f42e7241b895934553de37c
     internalID: 0
     vertices: []
     indices: 
@@ -299,14 +299,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Foreground_Bushe3_80_0: 843765646
-      Foreground_Bushe3_80_1: 103852854
-      Foreground_Bushe3_80_2: 174432324
-      Foreground_Bushe3_80_3: -1925876984
-      Foreground_Bushe3_80_4: -1538420775
-      Foreground_Bushe3_80_5: -1192749638
-      Foreground_Bushe3_80_6: 1290405372
-      Foreground_Bushe3_80_7: 1494710010
+      Foreground_Bushe2_70_0: -777955888
+      Foreground_Bushe2_70_1: -1178842069
+      Foreground_Bushe2_70_2: 495935784
+      Foreground_Bushe2_70_3: 1773361353
+      Foreground_Bushe2_70_4: 528519875
+      Foreground_Bushe2_70_5: -110823128
+      Foreground_Bushe2_70_6: 182363572
+      Foreground_Bushe2_70_7: 352283426
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
