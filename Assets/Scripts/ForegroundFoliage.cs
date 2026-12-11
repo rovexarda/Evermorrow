@@ -25,6 +25,7 @@ public class ForegroundFoliage : MonoBehaviour
     [SerializeField] private float parallax = 0.12f;      // how far pieces trail camera motion
     [SerializeField] private float maxParallax = 0.35f;
     [SerializeField] private float parallaxSmoothing = 4f;
+    [SerializeField, Range(0.3f, 1.5f)] private float sizeScale = 1f; // overall size of the foliage on screen
     [SerializeField] private float referenceHalfHeight = 10f; // layout was authored for this visible half-height
     [SerializeField] private Piece[] pieces;
 
@@ -61,7 +62,7 @@ public class ForegroundFoliage : MonoBehaviour
         float halfW = halfH * viewCamera.aspect;
 
         // Keep the same on-screen size whatever the camera FOV / size is
-        float k = halfH / referenceHalfHeight;
+        float k = halfH / referenceHalfHeight * sizeScale;
         float t = Time.time;
         foreach (var p in pieces)
         {
