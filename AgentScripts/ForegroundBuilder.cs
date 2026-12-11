@@ -32,15 +32,20 @@ public static class ForegroundBuilder
         ("Bushe1_78", 1024, 564, 3, true, 1),
         ("Bushe1_78", 155, 608, 2, false, -1),
         ("Bushe1_78", 869, 608, 2, true, 1),
-        ("Bushe2_70", 516, 600, 2, false, 0),
-        ("Bushe1_78", 450, 628, 2, false, 0),
-        ("Bushe2_78", 573, 610, 2, true, 0),
     };
 
     public static string Build()
     {
+        // keep the tuning done in the Inspector (size, parallax...)
+        var keep = new System.Collections.Generic.Dictionary<string, float>();
+        string[] tuned = { "sizeScale", "planeZ", "parallax", "maxParallax", "parallaxSmoothing", "referenceHalfHeight" };
         var old = GameObject.Find("ForegroundFoliage");
-        if (old != null) Undo.DestroyObjectImmediate(old);
+        if (old != null)
+        {
+            var oldSo = new SerializedObject(old.GetComponent<ForegroundFoliage>());
+            foreach (var n in tuned) { var pr = oldSo.FindProperty(n); if (pr != null) keep[n] = pr.floatValue; }
+            Undo.DestroyObjectImmediate(old);
+        }
         var root = new GameObject("ForegroundFoliage");
         Undo.RegisterCreatedObjectUndo(root, "Foreground");
         var comp = root.AddComponent<ForegroundFoliage>();
@@ -89,6 +94,7 @@ public static class ForegroundBuilder
             e.FindPropertyRelative("swayAmount").floatValue = L.s >= 4 ? 0.04f : 0.06f;
             e.FindPropertyRelative("swaySpeed").floatValue = 0.6f + (float)rng.NextDouble() * 0.5f;
         }
+        foreach (var kv in keep) so.FindProperty(kv.Key).floatValue = kv.Value;
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.MarkSceneDirty(root.scene);
         EditorSceneManager.SaveScene(root.scene);
