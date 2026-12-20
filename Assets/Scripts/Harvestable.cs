@@ -1,0 +1,69 @@
+using System.Collections;
+using UnityEngine;
+
+// A tree or gold stone the worker can chop or mine by holding Space
+public class Harvestable : MonoBehaviour
+{
+    public enum Kind { Tree, Gold }
+
+    [SerializeField] private Kind kind = Kind.Tree;
+    [SerializeField] private int durability = 5;          // hits until it is used up
+    [SerializeField] private Sprite depletedSprite;       // stump for trees; empty = the object disappears
+    [SerializeField] private GameObject breakEffect;      // optional dust cloud when used up
+
+    public Kind Type => kind;
+    public bool IsDepleted => durability <= 0;
+
+    public void Hit()
+    {
+        if (IsDepleted) return;
+
+        durability--;
+        if (GameManager.Instance != null)
+            GameManager.Instance.CollectResource(kind == Kind.Tree ? "Wood" : "Gold", 1);
+
+        StopAllCoroutines();
+        if (IsDepleted)
+        {
+            if (kind == Kind.Tree) GameAudio.Play(a => a.treeFall);
+            else GameAudio.Play(a => a.goldBreak);
+            Deplete();
+        }
+        else
+        {
+            if (kind == Kind.Tree) GameAudio.Play(a => a.chop);
+            else GameAudio.Play(a => a.pick);
+            StartCoroutine(Shake());
+        }
+    }
+
+    IEnumerator Shake()
+    {
+        const float duration = 0.25f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float strength = 1f - t / duration;
+            transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(t * 60f) * 5f * strength);
+            yield return null;
+        }
+        transform.localRotation = Quaternion.identity;
+    }
+
+    void Deplete()
+    {
+        transform.localRotation = Quaternion.identity;
+        if (breakEffect != null)
+            Destroy(Instantiate(breakEffect, transform.position, Quaternion.identity), 2f);
+
+        if (depletedSprite == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // A tree becomes a stump: stop the swaying animation and show the stump
+        var sway = GetComponent<SpriteFrameAnimator>();
+        if (sway != null) sway.enabled = false;
+        GetComponent<SpriteRenderer>().sprite = depletedSprite;
+    }
+}

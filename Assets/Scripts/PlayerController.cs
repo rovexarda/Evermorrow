@@ -1,12 +1,16 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
     public static bool IsGuarding = false;
+    public bool CanFight { get; set; } = true;
+    public bool CanMove { get; set; } = true;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float stepInterval = 0.27f;      // time between footstep sounds
 
     [Header("Play Area Bounds")]
     [SerializeField] private Vector2 minBounds = new Vector2(-20f, -14f);
@@ -20,6 +24,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float minTimeBetweenHits = 0.25f;
     [SerializeField] private float attackRadius = 1.1f;
     [SerializeField] private float attackDistance = 0.8f;
+    [SerializeField] private float hitDelay = 0.18f;          // when the sword lands
+    [SerializeField] private float hitStopDuration = 0.08f;
+
+    [Header("Taking Damage")]
+    [SerializeField] private float hurtHitStopDuration = 0.1f;
+    [SerializeField] private float blockHitStopDuration = 0.05f;
+    [SerializeField] private float hurtDuration = 0.33f;      // length of the hurt animation
 
     [Header("Slowdown While Attacking")]
     [Range(0f, 1f)]
@@ -38,6 +49,10 @@ public class PlayerController : MonoBehaviour
 
     private int comboStep = 0;
     private float lastAttackTime = -10f;
+    private float nextStepTime;
+    private float hurtEndTime;
+    private bool isSwinging;          // the sword has not landed yet
+    private bool hurtAfterSwing;
 
     void Awake()
     {
@@ -54,14 +69,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // game is paused (menu open)
         moveDirection.x = Input.GetAxisRaw("Horizontal");
         moveDirection.y = Input.GetAxisRaw("Vertical");
         moveDirection = moveDirection.normalized;
+        if (!CanMove) moveDirection = Vector2.zero;
 
         bool isAttacking = (Time.time - lastAttackTime) < attackSlowdownDuration;
 
         // Keep the shield up while the right mouse button is held
-        if (Input.GetMouseButton(1) && !isAttacking)
+        if (CanFight && Input.GetMouseButton(1) && !isAttacking)
         {
             if (GameManager.Instance != null)
             {
@@ -95,8 +112,14 @@ public class PlayerController : MonoBehaviour
         }
 
         bool isRunning = moveDirection.sqrMagnitude > 0.01f;
-        animator.SetBool("isGuarding", IsGuarding);
+        animator.SetBool("isGuarding", IsGuarding && Time.time >= hurtEndTime);   // a hit from behind shows first
         animator.SetBool("isRunning", isRunning && !IsGuarding);
+
+        if (isRunning && Time.time >= nextStepTime)
+        {
+            nextStepTime = Time.time + (IsGuarding ? stepInterval * 2f : stepInterval);
+            GameAudio.Play(a => a.step);
+        }
 
         if (IsGuarding)
         {
@@ -109,7 +132,7 @@ public class PlayerController : MonoBehaviour
             comboStep = 0;
         }
 
-        if (Input.GetMouseButtonDown(0))
+        if (CanFight && Input.GetMouseButtonDown(0) && !TowerPlacer.UsesMouse)
         {
             Attack();
         }
@@ -146,6 +169,24 @@ public class PlayerController : MonoBehaviour
         return Vector2.Dot(facing, offset.normalized) > 0f;
     }
 
+    // Called by the GameManager when the player loses health
+    public void OnDamaged(bool blocked)
+    {
+        if (HitStop.Instance != null)
+            HitStop.Instance.Play(blocked ? blockHitStopDuration : hurtHitStopDuration);
+
+        if (blocked || !CanFight) return;   // the shield stays up; the worker has no hurt animation
+        if (isSwinging) hurtAfterSwing = true;
+        else PlayHurt();
+    }
+
+    private void PlayHurt()
+    {
+        hurtAfterSwing = false;
+        hurtEndTime = Time.time + hurtDuration;
+        animator.SetTrigger("Hurt");
+    }
+
     private void Attack()
     {
         if (Time.time - lastAttackTime < minTimeBetweenHits) return;
@@ -161,21 +202,31 @@ public class PlayerController : MonoBehaviour
         }
 
         lastAttackTime = Time.time;
+        GameAudio.Play(a => a.sword);
 
         if (comboStep == 0)
         {
             comboStep = 1;
             animator.ResetTrigger("Attack2");
             animator.SetTrigger("Attack1");
-            CheckHitArea(firstHitDamage);
+            StartCoroutine(HitAfterDelay(firstHitDamage));
         }
         else if (comboStep == 1)
         {
             comboStep = 0;
             animator.ResetTrigger("Attack1");
             animator.SetTrigger("Attack2");
-            CheckHitArea(secondHitDamage);
+            StartCoroutine(HitAfterDelay(secondHitDamage));
         }
+    }
+
+    private IEnumerator HitAfterDelay(int damage)
+    {
+        isSwinging = true;
+        yield return new WaitForSeconds(hitDelay);
+        isSwinging = false;
+        CheckHitArea(damage);
+        if (hurtAfterSwing) PlayHurt();
     }
 
     private void CheckHitArea(int damage)
@@ -184,14 +235,19 @@ public class PlayerController : MonoBehaviour
         Vector2 hitCenter = (Vector2)transform.position + new Vector2(directionSign * attackDistance, 0f);
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, attackRadius);
+        bool hitSomething = false;
 
         foreach (Collider2D hit in hits)
         {
-            if (hit.CompareTag("Enemy"))
+            if (hit.TryGetComponent(out Skull skull))
             {
-                Debug.Log("Dealt " + damage + " sword damage to " + hit.name + "!");
+                skull.TakeHit(damage, transform.position);
+                hitSomething = true;
             }
         }
+
+        if (hitSomething && HitStop.Instance != null)
+            HitStop.Instance.Play(hitStopDuration);
     }
 
     void OnDrawGizmosSelected()

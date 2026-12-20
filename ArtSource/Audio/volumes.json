@@ -1,0 +1,23 @@
+{
+ "step": 0.073,
+ "chop": 0.515,
+ "tree_fall": 0.636,
+ "pick": 0.611,
+ "gold_break": 0.65,
+ "knife": 0.288,
+ "sheep_hit": 0.548,
+ "sheep_die": 0.617,
+ "sword": 0.381,
+ "shield": 0.582,
+ "skull_swing": 0.202,
+ "skull_hit": 0.584,
+ "skull_die": 0.644,
+ "player_hurt": 0.591,
+ "button_click": 0.266,
+ "heal": 0.25,
+ "menu_open": 0.413,
+ "night_start": 0.37,
+ "day_start": 0.145,
+ "game_over": 0.6,
+ "bow_shot": 0.3
+}

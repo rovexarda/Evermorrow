@@ -1,5 +1,5 @@
+using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,6 +14,13 @@ public class GameManager : MonoBehaviour
     [Header("Collected Resources")]
     public int woodCount = 0;
     public int goldCount = 0;
+    public int meatCount = 0;
+
+    [Header("This Run")]
+    public int skullsDefeated = 0;
+
+    public bool IsDead { get; private set; }
+    public event Action PlayerDied;        // the death screen listens to this
 
     [Header("Three-Step Quest Chain")]
     public int activeQuestStep = 1;
@@ -47,8 +54,8 @@ public class GameManager : MonoBehaviour
         else if (type == "Gold") goldCount += amount;
         else if (type == "Meat")
         {
-            currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
-            Debug.Log("Ate meat! Current health: " + currentHealth);
+            meatCount += amount;   // stored, spent later (e.g. healing at the dusk camp)
+            Debug.Log("Collected meat: " + meatCount);
             return;
         }
 
@@ -64,7 +71,8 @@ public class GameManager : MonoBehaviour
     // Directional damage (enemy attacks, arrows): the shield can block it
     public void TakeDamage(int damage, Vector2 attackerPosition)
     {
-        if (PlayerController.Instance != null && PlayerController.Instance.IsBlockedByShield(attackerPosition))
+        bool blocked = PlayerController.Instance != null && PlayerController.Instance.IsBlockedByShield(attackerPosition);
+        if (blocked)
         {
             damage = Mathf.RoundToInt(damage * 0.2f); // block 80% of frontal damage
             currentEnergy = Mathf.Max(0f, currentEnergy - 10f);
@@ -75,24 +83,31 @@ public class GameManager : MonoBehaviour
             Debug.Log("Hit from behind! The shield did not help, full damage: " + damage);
         }
 
-        ReduceHealth(damage);
+        ReduceHealth(damage, blocked);
     }
 
     // Non-directional environmental damage (e.g. fire on the ground)
     public void TakeDamage(int damage)
     {
-        ReduceHealth(damage);
+        ReduceHealth(damage, false);
     }
 
-    private void ReduceHealth(int damage)
+    private void ReduceHealth(int damage, bool blocked)
     {
-        currentHealth -= damage;
+        if (IsDead) return;
+
+        if (blocked) GameAudio.Play(a => a.shield);
+        else GameAudio.Play(a => a.playerHurt);
+
+        currentHealth = Mathf.Max(0, currentHealth - damage);
         Debug.Log("Health left: " + currentHealth);
+        if (PlayerController.Instance != null) PlayerController.Instance.OnDamaged(blocked);
 
         if (currentHealth <= 0)
         {
-            Debug.Log("Health reached zero! Restarting the scene...");
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            IsDead = true;
+            Debug.Log("Health reached zero!");
+            PlayerDied?.Invoke();
         }
     }
 
