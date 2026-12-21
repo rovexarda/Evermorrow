@@ -28,7 +28,7 @@ public static class SetGameIcon
         PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { Load(1024) }, IconKind.Any);
         var target = NamedBuildTarget.Standalone;
         int[] sizes = PlayerSettings.GetIconSizes(target, IconKind.Any);
-        var icons = sizes.Select(s => Load(new[] { 1024, 512, 256, 128, 64, 48, 32, 16 }.OrderBy(k => Mathf.Abs(k - s)).First())).ToArray();
+        var icons = sizes.Select(s => Load(new[] { 1024, 512, 256, 128, 64, 48, 32, 24, 16 }.OrderBy(k => Mathf.Abs(k - s)).First())).ToArray();
         PlayerSettings.SetIcons(target, icons, IconKind.Any);
         AssetDatabase.SaveAssets();
         return "sizes " + string.Join(",", sizes) + " -> " + string.Join(",", icons.Select(t => t.name));
