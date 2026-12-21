@@ -55,9 +55,18 @@ public class Harvestable : MonoBehaviour
 
     void Deplete()
     {
+        StopAllCoroutines();   // the hit shake
         transform.localRotation = Quaternion.identity;
         if (breakEffect != null)
             Destroy(Instantiate(breakEffect, transform.position, Quaternion.identity), 2f);
+
+        if (kind == Kind.Gold)
+        {
+            // a gold stone cracks and bursts into nuggets before it disappears
+            var stone = GetComponent<SpriteRenderer>();
+            Sprite[] burst = GoldBreak.FramesFor(stone.sprite);
+            if (burst != null) { StartCoroutine(GoldBreak.Play(stone, burst)); return; }
+        }
 
         if (depletedSprite == null)
         {
@@ -65,9 +74,12 @@ public class Harvestable : MonoBehaviour
             return;
         }
 
-        // A tree becomes a stump: stop the swaying animation and show the stump
+        // A tree topples over and becomes a stump: stop the swaying animation first
         var sway = GetComponent<SpriteFrameAnimator>();
         if (sway != null) sway.enabled = false;
-        GetComponent<SpriteRenderer>().sprite = depletedSprite;
+        var look = GetComponent<SpriteRenderer>();
+        Sprite[] fall = kind == Kind.Tree ? TreeFall.FramesFor(look.sprite) : null;
+        if (fall != null) StartCoroutine(TreeFall.Play(look, fall, depletedSprite));
+        else look.sprite = depletedSprite;
     }
 }

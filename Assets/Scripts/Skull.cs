@@ -12,6 +12,8 @@ public class Skull : MonoBehaviour
     [SerializeField] private Sprite[] idleFrames;
     [SerializeField] private Sprite[] runFrames;
     [SerializeField] private Sprite[] attackFrames;
+    [SerializeField] private Sprite[] hurtFrames;          // short recoil when hit
+    [SerializeField] private Sprite[] hitBits;             // bone chips and sparks that fly off
     [SerializeField] private float framesPerSecond = 10f;
 
     [Header("Combat")]
@@ -49,6 +51,12 @@ public class Skull : MonoBehaviour
     private float animationTime;
     private Sprite[] currentFrames;
 
+    private const float HurtLength = 0.3f;
+    private float hurtStart = -10f;
+    private Vector2 feetOffset;
+    private bool lineClear = true;
+    private float nextLineCheck;
+
     // Runs when the component is added in the Editor: sets up the body and collider like the player's
     void Reset()
     {
@@ -67,6 +75,7 @@ public class Skull : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         currentFrames = idleFrames;
+        feetOffset = GetComponent<CapsuleCollider2D>().offset;
     }
 
     void OnEnable() => All.Add(this);
@@ -97,7 +106,15 @@ public class Skull : MonoBehaviour
             if (Time.time >= nextAttackTime) StartCoroutine(Attack());
             return;
         }
-        body.MovePosition(body.position + toPlayer.normalized * speed * Time.fixedDeltaTime);
+        // Walk around rocks, houses and towers instead of pushing into them
+        Vector2 feet = body.position + feetOffset;
+        if (Time.time >= nextLineCheck)
+        {
+            lineClear = NavGrid.Instance.ClearPath(feet, Target().position);
+            nextLineCheck = Time.time + Random.Range(0.15f, 0.25f);
+        }
+        Vector2 way = NavGrid.Instance.Direction(feet, Target().position, lineClear);
+        body.MovePosition(body.position + way * speed * Time.fixedDeltaTime);
     }
 
     void Update()
@@ -105,6 +122,14 @@ public class Skull : MonoBehaviour
         if (isAttacking || health <= 0) return;
 
         bool playerDead = GameManager.Instance != null && GameManager.Instance.IsDead;
+        float hurtTime = Time.time - hurtStart;
+        if (hurtTime < HurtLength)
+        {
+            spriteRenderer.color = Color.white;
+            spriteRenderer.sprite = hurtFrames[Mathf.Min((int)(hurtTime / HurtLength * hurtFrames.Length), hurtFrames.Length - 1)];
+            currentFrames = null;   // the walk or idle starts again from its first frame
+            return;
+        }
         if (Time.time < stunnedUntil) { Play(idleFrames); return; }
         bool fleeing = Time.time < fleeUntil;
         Transform target = player != null ? Target() : null;
@@ -167,7 +192,12 @@ public class Skull : MonoBehaviour
 
         if (source == DamageSource.Burn) return;   // embers: no sound, no push
         GameAudio.Play(a => a.skullHit);
-        StartCoroutine(Flash());
+        if (hurtFrames != null && hurtFrames.Length > 0 && !isAttacking)
+        {
+            hurtStart = Time.time;   // the first hurt frame is the white flash
+            HitBits(attackerPosition);
+        }
+        else StartCoroutine(Flash());
         Push(attackerPosition, 0.3f);   // small knockback
     }
 
@@ -183,6 +213,17 @@ public class Skull : MonoBehaviour
     public void Flee(Vector2 from, float seconds) { fleeFrom = from; fleeUntil = Time.time + seconds; }
 
     Transform Target() => Decoy != null ? Decoy : player;
+
+    // a few bone chips and a spark burst away from whoever struck
+    void HitBits(Vector2 attackerPosition)
+    {
+        if (hitBits == null || hitBits.Length < 5) return;
+        Vector2 chest = (Vector2)transform.position + Vector2.up * 0.45f;
+        float away = chest.x >= attackerPosition.x ? 1f : -1f;
+        for (int i = 0; i < 4; i++)
+            SpriteBits.Spawn(spriteRenderer, hitBits[Random.Range(0, 3)], chest, new Vector2(away * Random.Range(0.8f, 2f), Random.Range(1.2f, 2.6f)), 7f, Random.Range(0.4f, 0.6f));
+        SpriteBits.Spawn(spriteRenderer, hitBits[3 + Random.Range(0, 2)], chest + new Vector2(-away * 0.15f, 0f), Vector2.zero, 0f, 0.2f, false, 1.4f);
+    }
 
     IEnumerator Flash()
     {

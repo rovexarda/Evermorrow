@@ -194,6 +194,17 @@ MonoBehaviour:
   - {fileID: 709474184, guid: c0aaa71cf8db24049b8a12c0f96cca9e, type: 3}
   - {fileID: 1956777688, guid: c0aaa71cf8db24049b8a12c0f96cca9e, type: 3}
   - {fileID: 1709005326, guid: c0aaa71cf8db24049b8a12c0f96cca9e, type: 3}
+  hurtFrames:
+  - {fileID: -1143876938, guid: 37a79a5b17483c44ab58d36bcd1f8606, type: 3}
+  - {fileID: -726809965, guid: 37a79a5b17483c44ab58d36bcd1f8606, type: 3}
+  - {fileID: 1151662676, guid: 37a79a5b17483c44ab58d36bcd1f8606, type: 3}
+  - {fileID: 997477813, guid: 37a79a5b17483c44ab58d36bcd1f8606, type: 3}
+  hitBits:
+  - {fileID: -1154210970, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
+  - {fileID: -2082165828, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
+  - {fileID: -2003191252, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
+  - {fileID: -556054774, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
+  - {fileID: 578362928, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
   framesPerSecond: 10
   health: 50
   moveSpeed: 1.8
@@ -202,3 +213,5 @@ MonoBehaviour:
   attackCooldown: 1.5
   attackImpactFrame: 2
   deathEffect: {fileID: 7821038115477053973, guid: ac646d99384f4144bbf08fd1db89a9f4, type: 3}
+  minXp: 5
+  maxXp: 10

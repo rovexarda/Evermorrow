@@ -16,6 +16,11 @@ public class MainMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         controlsWindow.SetActive(false);
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // A browser game cannot close itself, so the Quit button is hidden there
+        var quit = GameObject.Find("QuitButton");
+        if (quit != null) quit.SetActive(false);
+#endif
         StartCoroutine(Fade(1f, 0f));
     }
 
