@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Shown when the player dies: a short summary and a button that starts the game over
+// Shown when the player dies: a short summary, a button that starts the game over and one back to the main menu
 public class DeathScreen : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
@@ -16,6 +16,8 @@ public class DeathScreen : MonoBehaviour
     [SerializeField] private RectTransform ribbon;
     [SerializeField] private RectTransform summary;
     [SerializeField] private RectTransform retryButton;
+    [SerializeField] private RectTransform menuButton;
+    [SerializeField] private string menuScene = "MainMenu";
     [SerializeField] private TMP_Text phaseText;              // "Night 2"
     [SerializeField] private TMP_Text skullsText;             // "Skulls defeated: 7"
 
@@ -51,6 +53,7 @@ public class DeathScreen : MonoBehaviour
         ribbon.gameObject.SetActive(false);
         summary.gameObject.SetActive(false);
         retryButton.gameObject.SetActive(false);
+        if (menuButton != null) menuButton.gameObject.SetActive(false);
         cover.alpha = 0f;
         panel.SetActive(true);
 
@@ -62,6 +65,7 @@ public class DeathScreen : MonoBehaviour
         yield return Pop(ribbon);
         yield return Pop(summary);
         yield return Pop(retryButton);
+        if (menuButton != null) yield return Pop(menuButton);
     }
 
     void HidePlayer()
@@ -92,14 +96,22 @@ public class DeathScreen : MonoBehaviour
     {
         if (isRestarting) return;
         isRestarting = true;
-        StartCoroutine(Restart());
+        StartCoroutine(Load(SceneManager.GetActiveScene().name));
     }
 
-    IEnumerator Restart()
+    // Called by the Main Menu button
+    public void GoToMenu()
+    {
+        if (isRestarting) return;
+        isRestarting = true;
+        StartCoroutine(Load(menuScene));
+    }
+
+    IEnumerator Load(string scene)
     {
         GameAudio.Play(a => a.buttonClick);
         yield return new WaitForSecondsRealtime(0.15f);   // let the click be heard
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(scene);
     }
 }

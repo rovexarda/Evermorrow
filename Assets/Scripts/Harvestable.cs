@@ -19,8 +19,12 @@ public class Harvestable : MonoBehaviour
         if (IsDepleted) return;
 
         durability--;
+        int amount = 1;
+        int yield = Perks.Rank(PerkId.DoubleYield);   // 50%, 75%, 100% chance of one more
+        if (yield > 0 && Random.value < 0.25f + 0.25f * yield) amount++;
+        if (IsDepleted && kind == Kind.Tree && Perks.Has(PerkId.Lumberjack)) amount += 3;
         if (GameManager.Instance != null)
-            GameManager.Instance.CollectResource(kind == Kind.Tree ? "Wood" : "Gold", 1);
+            GameManager.Instance.CollectResource(kind == Kind.Tree ? "Wood" : "Gold", amount);
 
         StopAllCoroutines();
         if (IsDepleted)

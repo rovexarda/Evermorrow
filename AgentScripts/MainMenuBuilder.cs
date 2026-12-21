@@ -128,12 +128,12 @@ public static class MainMenuBuilder
         var header = paper.Find("Header").GetComponent<TMP_Text>(); header.text = "Controls"; header.rectTransform.anchoredPosition = new Vector2(0, 240);
         ((RectTransform)paper.Find("CloseButton")).anchoredPosition = new Vector2(470, 282);
         var cell = paper.Find("VolumeText").GetComponent<TMP_Text>();
-        string[,] rows = { { "WASD", "Move" }, { "Space (hold)", "Chop trees, mine gold" }, { "Left click", "Knife by day, sword by night" }, { "Right click (hold)", "Shield at night" }, { "B", "Build a tower from the shop" }, { "Esc", "Pause" } };
-        for (int i = 0; i < 6; i++) for (int k = 0; k < 2; k++)
+        string[,] rows = { { "WASD", "Move" }, { "Space (hold)", "Chop trees, mine gold" }, { "Left click", "Knife by day, sword by night" }, { "Right click (hold)", "Shield at night" }, { "Esc", "Pause" } };
+        for (int i = 0; i < 5; i++) for (int k = 0; k < 2; k++)
         {
             var t = Object.Instantiate(cell, paper); t.name = (k == 0 ? "Key" : "Action") + (i + 1); t.text = rows[i, k]; t.fontSize = 48; t.alignment = TextAlignmentOptions.Left; t.textWrappingMode = TextWrappingModes.NoWrap;
             if (k == 0) t.color = new Color32(0xA8, 0x32, 0x2E, 255);
-            t.rectTransform.sizeDelta = new Vector2(k == 0 ? 360 : 560, 70); t.rectTransform.anchoredPosition = new Vector2(k == 0 ? -290 : 190, 135 - i * 72);
+            t.rectTransform.sizeDelta = new Vector2(k == 0 ? 360 : 560, 70); t.rectTransform.anchoredPosition = new Vector2(k == 0 ? -290 : 190, 125 - i * 82);
         }
         Object.DestroyImmediate(cell.gameObject);
 

@@ -32,14 +32,27 @@ public static class SunriseScreenBuilder
         var title = ribbon.Find("Title").GetComponent<TMP_Text>(); title.text = "Night 1 Survived"; title.fontSize = 112; title.textWrappingMode = TextWrappingModes.NoWrap; title.overflowMode = TextOverflowModes.Overflow;
         var tr = title.rectTransform; tr.anchorMin = tr.anchorMax = tr.pivot = Middle; tr.sizeDelta = new Vector2(760, 130); tr.anchoredPosition = new Vector2(0, 12); Outline(title, 5);
 
-        var skulls = Place(Rect("Skulls", panel), 660, 842, 330, 64);
+        var skulls = Place(Rect("Skulls", panel), 510, 842, 330, 64);
         var icon = Place(Rect("Icon", skulls), 31, 32, 62, 51); Picture(icon, AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI Elements/Hud/HudSkull.png"));
         var skullsText = Label(skulls, title, "Count", "12 defeated", 76, 260);
 
-        var health = Place(Rect("Health", panel), 1160, 842, 520, 64);
+        var health = Place(Rect("Health", panel), 1250, 842, 520, 64);
         var bar = Clone(window.Find("Content/CharacterPanel/CampHealthBar"), health, "Bar", 150, 32, 0, 0); bar.sizeDelta = ((RectTransform)window.Find("Content/CharacterPanel/CampHealthBar")).sizeDelta;
         foreach (var t in bar.GetComponentsInChildren<TMP_Text>(true)) Object.DestroyImmediate(t.gameObject);
         var healthText = Label(health, title, "Value", "100 health", 322, 260);
+
+        var gain = Place(Rect("XpGain", panel), 850, 842, 230, 64); var gainText = Label(gain, title, "Value", "+94 XP", 0, 230);
+
+        // "Level 1 [======    ] 94/100": the health bar, twice as long and blue
+        var level = Place(Rect("Level", panel), 960, 742, 1180, 64);
+        var levelName = Place(Rect("Name", level), 110, 32, 220, 64); var levelText = Label(levelName, title, "Text", "Level 1", 0, 220);
+        var xpBar = Clone(bar, level, "Bar", 584, 32, 704, 64); const float Longer = 320;
+        var middle = (RectTransform)xpBar.Find("Middle"); middle.sizeDelta += new Vector2(Longer, 0); ((RectTransform)xpBar.Find("Right")).anchoredPosition += new Vector2(Longer, 0);
+        var xpFill = xpBar.Find("Fill").GetComponent<Image>(); xpFill.rectTransform.sizeDelta += new Vector2(Longer, 0); xpFill.sprite = Load("XpFill");
+        var xpText = Label(level, title, "Value", "94/100", 960, 220);
+
+        var levelUp = Place(Rect("LevelUp", panel), 960, 590, 900, 170); var upText = Label(levelUp, title, "Text", "Level Up!", 0, 900, 144, 170);
+        upText.color = new Color32(255, 214, 90, 255);
 
         var button = Clone(canvas.Find("PauseMenu/Panel/Column/ResumeButton"), panel, "StartDayButton", 960, 965, 440, 128);
         var b = button.GetComponent<Button>(); while (b.onClick.GetPersistentEventCount() > 0) UnityEventTools.RemovePersistentListener(b.onClick, 0); UnityEventTools.AddPersistentListener(b.onClick, screen.StartDay);
@@ -50,7 +63,9 @@ public static class SunriseScreenBuilder
         Set("cycle", Object.FindFirstObjectByType<DayNightCycle>()); Set("panel", panel.gameObject); Set("shade", shade.gameObject.AddComponent<CanvasGroup>()); Set("sunlight", sunlight.gameObject.AddComponent<CanvasGroup>());
         Set("rays", rays); Set("ribbon", ribbon); Set("title", title); Set("skulls", skulls); Set("skullIcon", icon); Set("skullsText", skullsText);
         Set("health", health); Set("healthFill", bar.Find("Fill").GetComponent<Image>()); Set("healthText", healthText); Set("startButton", button);
+        Set("xpGain", gain); Set("xpGainText", gainText); Set("level", level); Set("levelName", levelName); Set("levelText", levelText); Set("xpFill", xpFill); Set("xpText", xpText); Set("levelUp", levelUp);
         so.ApplyModifiedPropertiesWithoutUndo();
+        var manager = Object.FindFirstObjectByType<GameManager>().gameObject; if (!manager.GetComponent<PlayerLevel>()) manager.AddComponent<PlayerLevel>();
         panel.gameObject.SetActive(false);
         EditorSceneManager.MarkSceneDirty(scene);
         return "built, bar " + bar.sizeDelta + ", saved " + EditorSceneManager.SaveScene(scene);
@@ -65,10 +80,10 @@ public static class SunriseScreenBuilder
     }
     static void Picture(RectTransform r, Sprite s) { if (!s) throw new System.Exception("missing sprite " + r.name); var i = r.gameObject.AddComponent<Image>(); i.sprite = s; i.raycastTarget = false; }
 
-    static TMP_Text Label(Transform parent, TMP_Text source, string name, string value, float x, float w)
+    static TMP_Text Label(Transform parent, TMP_Text source, string name, string value, float x, float w, float size = 64, float h = 64)
     {
-        var t = Object.Instantiate(source, parent); t.name = name; t.text = value; t.fontSize = 64; t.alignment = TextAlignmentOptions.CaplineLeft; t.raycastTarget = false;
-        Place(t.rectTransform, x + w / 2, 30, w, 64); Outline(t, 3); return t;
+        var t = Object.Instantiate(source, parent); t.name = name; t.text = value; t.fontSize = size; t.alignment = size > 64 ? TextAlignmentOptions.Center : TextAlignmentOptions.CaplineLeft; t.raycastTarget = false;
+        Place(t.rectTransform, x + w / 2, h / 2 - 2, w, h); Outline(t, size > 64 ? 6 : 3); return t;
     }
 
     static void Outline(TMP_Text source, float distance)

@@ -10,11 +10,15 @@ public class PlayerRole : MonoBehaviour
 
     private Animator animator;
     private PlayerController controller;
+    private Rigidbody2D body;
+    private Vector3 nightStartPosition;   // in front of the castle, where the game starts
 
     void Awake()
     {
         animator = GetComponent<Animator>();
         controller = GetComponent<PlayerController>();
+        body = GetComponent<Rigidbody2D>();
+        nightStartPosition = transform.position;
     }
 
     void OnEnable()
@@ -32,7 +36,24 @@ public class PlayerRole : MonoBehaviour
     void Start() => BecomeWorker();   // the game starts in the morning
 
     void BecomeWorker() => SetRole(true);
-    void BecomeSoldier() => SetRole(false);
+    void BecomeSoldier()
+    {
+        SetRole(false);
+        MoveToCastle();
+    }
+
+    // Every night starts in front of the castle, not where the day ended
+    void MoveToCastle()
+    {
+        transform.position = nightStartPosition;
+        if (body != null)
+        {
+            body.position = nightStartPosition;
+            body.linearVelocity = Vector2.zero;
+        }
+        var follow = Camera.main != null ? Camera.main.GetComponent<CameraFollow>() : null;
+        if (follow != null) follow.SnapToTarget();
+    }
 
     void SetRole(bool worker)
     {

@@ -52,7 +52,7 @@ public class PauseMenu : MonoBehaviour
     }
 
     // Not while the dusk menu or the sunrise screen is open, or after the player died
-    bool CanPause() => !cycle.WaitingForNight && !cycle.WaitingForDay && GameManager.Instance != null && !GameManager.Instance.IsDead;
+    bool CanPause() => !TutorialScreen.IsOpen && !cycle.WaitingForNight && !cycle.WaitingForDay && GameManager.Instance != null && !GameManager.Instance.IsDead;
 
     void Pause()
     {

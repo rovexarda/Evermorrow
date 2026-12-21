@@ -17,8 +17,8 @@ public class DuskMenu : MonoBehaviour
     [SerializeField] private TMP_Text meatText;
 
     [Header("Heal")]
-    [SerializeField] private int healMeatCost = 3;     // meat spent per heal
-    [SerializeField] private int healAmount = 25;      // health gained per heal
+    [SerializeField] private int healMeatCost = 5;     // meat spent per heal
+    [SerializeField] private int healAmount = 10;      // health gained per heal
     [SerializeField] private Button healButton;
     [SerializeField] private TMP_Text healCostText;
     [SerializeField] private Image healthFill;
@@ -81,6 +81,13 @@ public class DuskMenu : MonoBehaviour
         StartCoroutine(PlayOpen());
     }
 
+    // Called by the shop: the camp is hidden while a tower is placed on the map
+    public void ShowCamp(bool show)
+    {
+        panel.SetActive(show);
+        if (show) RefreshCamp();
+    }
+
     // Called by the Heal button: spend meat, get health back
     public void Heal()
     {
@@ -89,14 +96,16 @@ public class DuskMenu : MonoBehaviour
 
         GameAudio.Play(a => a.heal);
         gm.meatCount -= healMeatCost;
-        gm.currentHealth = Mathf.Min(gm.currentHealth + healAmount, gm.maxHealth);
+        gm.currentHealth = Mathf.Min(gm.currentHealth + HealAmount, gm.maxHealth);
         RefreshCamp();
     }
 
+    int HealAmount => Perks.Has(PerkId.HeartyMeal) ? healAmount * 2 : healAmount;   // Hearty Meal perk
+
     bool CanHeal(GameManager gm) => gm.meatCount >= healMeatCost && gm.currentHealth < gm.maxHealth;
 
-    // Writes the current numbers into the camp screen (the shop calls it after a purchase)
-    public void RefreshCamp()
+    // Writes the current numbers into the camp screen
+    void RefreshCamp()
     {
         var gm = GameManager.Instance;
         if (gm == null) return;
@@ -108,7 +117,7 @@ public class DuskMenu : MonoBehaviour
         healthFill.fillAmount = (float)gm.currentHealth / gm.maxHealth;
         healthText.text = $"{gm.currentHealth}/{gm.maxHealth}";
 
-        healCostText.text = $"{healMeatCost}  >  +{healAmount} HP";   // e.g. "3  >  +25 HP"
+        healCostText.text = $"{healMeatCost}  >  +{HealAmount} HP";   // e.g. "5  >  +10 HP"
         healButton.interactable = CanHeal(gm);                        // grey when no meat or full health
     }
 

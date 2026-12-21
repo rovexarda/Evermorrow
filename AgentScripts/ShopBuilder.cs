@@ -45,14 +45,15 @@ public static class ShopBuilder
 
         var placer = new GameObject("TowerPlacer").AddComponent<TowerPlacer>();
         var ghost = Tower("Ghost", towerArt, idle[0], out _); ghost.transform.SetParent(placer.transform, false); ghost.GetComponent<SortingGroup>().sortingOrder = 20;
+        var area = new GameObject("Area"); area.transform.SetParent(ghost.transform, false); area.transform.localPosition = new Vector3(0, 0.9f, 0); var areaArt = Art(area, AreaSprite(), towerArt, -1);
 
         var font = content.Find("Subtitle").GetComponent<TMP_Text>();
-        var hint = Rect("BuildHint", canvas, 0, 0, 640, 80); hint.anchorMin = hint.anchorMax = hint.pivot = new Vector2(0.5f, 0); hint.anchoredPosition = new Vector2(0, 28); hint.SetSiblingIndex(canvas.Find("HUD").GetSiblingIndex() + 1);
+        var hint = Rect("BuildHint", canvas, 0, 0, 1180, 80); hint.anchorMin = hint.anchorMax = hint.pivot = new Vector2(0.5f, 0); hint.anchoredPosition = new Vector2(0, 28); hint.SetSiblingIndex(canvas.Find("HUD").GetSiblingIndex() + 1);
         var back = hint.gameObject.AddComponent<Image>(); back.color = new Color32(22, 28, 46, 190); back.raycastTarget = false;
-        var hintText = Label(hint, font, "Text", "Archer Tower x1    B: Build", 48, new Color32(255, 250, 235, 255), 320, 38, 640, 60, TextAlignmentOptions.Center);
+        Label(hint, font, "Text", "WASD: Move the map      Left Click: Build      Esc: Cancel", 48, new Color32(255, 250, 235, 255), 590, 38, 1180, 60, TextAlignmentOptions.Center);
 
-        so = new SerializedObject(placer); Set(so, "towerPrefab", tower.GetComponent<ArcherTower>()); Set(so, "ghost", ghost);
-        Set(so, "ground", spawner.FindProperty("ground").objectReferenceValue); Set(so, "hint", hint.gameObject); Set(so, "hintText", hintText); so.ApplyModifiedPropertiesWithoutUndo();
+        so = new SerializedObject(placer); Set(so, "towerPrefab", tower.GetComponent<ArcherTower>()); Set(so, "ghost", ghost); Set(so, "ghostArea", areaArt);
+        Set(so, "ground", spawner.FindProperty("ground").objectReferenceValue); Set(so, "hint", hint.gameObject); so.ApplyModifiedPropertiesWithoutUndo();
 
         // ---------- shop ----------
         var shop = dusk.gameObject.AddComponent<ShopMenu>();
@@ -73,16 +74,16 @@ public static class ShopBuilder
         var buy = Button(source, paper, "BuyButton", "Buy", 7, 300, 64, shop.BuyTower); buy.GetComponent<Image>().sprite = Load("Sliced/BigRedButton_Regular_Sliced.png");
         var b = buy.GetComponent<Button>(); var st = b.spriteState; st.pressedSprite = Load("Sliced/BigRedButton_Pressed_Sliced.png"); b.spriteState = st;
         buy.anchoredPosition = new Vector2(550, -460);
-        var owned = Label(paper, font, "OwnedText", "After the camp, press B to build it", 48, Brown, 680, 550, 560, 60, TextAlignmentOptions.Left);
+        Label(paper, font, "InfoText", "You choose where to build it", 48, Brown, 680, 550, 560, 60, TextAlignmentOptions.Left);
 
         so = new SerializedObject(shop); Set(so, "duskMenu", dusk.GetComponent<DuskMenu>()); Set(so, "towerPlacer", placer); Set(so, "shopWindow", window.gameObject); Set(so, "buyButton", b); Set(so, "buyLook", buy.gameObject.AddComponent<CanvasGroup>());
-        Set(so, "woodPriceText", wood); Set(so, "goldPriceText", gold); Set(so, "ownedText", owned); so.ApplyModifiedPropertiesWithoutUndo();
+        Set(so, "woodPriceText", wood); Set(so, "goldPriceText", gold); so.ApplyModifiedPropertiesWithoutUndo();
         window.gameObject.SetActive(false); hint.gameObject.SetActive(false); ghost.SetActive(false);
 
-        // ---------- "B" in both controls lists ----------
-        AddKeyRow(canvas.Find("ControlsWindow/Paper"));
+        // ---------- both controls lists: the B key is gone ----------
+        RemoveBuildKey(canvas.Find("ControlsWindow/Paper"));
         var menu = EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", OpenSceneMode.Additive);
-        AddKeyRow(menu.GetRootGameObjects().First(g => g.name == "Canvas").transform.Find("ControlsWindow/Paper"));
+        RemoveBuildKey(menu.GetRootGameObjects().First(g => g.name == "Canvas").transform.Find("ControlsWindow/Paper"));
         EditorSceneManager.MarkSceneDirty(menu); EditorSceneManager.SaveScene(menu); EditorSceneManager.CloseScene(menu, true);
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -112,15 +113,23 @@ public static class ShopBuilder
         return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.rect.x).ToArray();
     }
 
-    static void AddKeyRow(Transform paper)
+    // older scenes have "B  Build a tower from the shop" as the fifth line
+    static void RemoveBuildKey(Transform paper)
     {
-        if (paper.Find("Key6")) return;
-        foreach (var (name, text) in new[] { ("Key", "B"), ("Action", "Build a tower from the shop") })
+        if (!paper.Find("Key6")) return;
+        foreach (var name in new[] { "Key", "Action" })
         {
-            var esc = paper.Find(name + "5").GetComponent<TMP_Text>(); esc.name = name + "6";
-            var row = Object.Instantiate(esc, paper); row.name = name + "5"; row.text = text;
-            for (int i = 1; i <= 6; i++) { var r = (RectTransform)paper.Find(name + i); r.anchoredPosition = new Vector2(r.anchoredPosition.x, 135 - (i - 1) * 72); }
+            Object.DestroyImmediate(paper.Find(name + "5").gameObject); paper.Find(name + "6").name = name + "5";
+            for (int i = 1; i <= 5; i++) { var r = (RectTransform)paper.Find(name + i); r.anchoredPosition = new Vector2(r.anchoredPosition.x, 125 - (i - 1) * 82); }
         }
+    }
+
+    static Sprite AreaSprite()
+    {
+        const string path = "Assets/Sprites/Menu/TowerArea.png"; AssetDatabase.ImportAsset(path);
+        var i = (TextureImporter)AssetImporter.GetAtPath(path); i.textureType = TextureImporterType.Sprite; i.spriteImportMode = SpriteImportMode.Single; i.spritePixelsPerUnit = 64; i.filterMode = FilterMode.Point; i.mipmapEnabled = false;
+        i.textureCompression = TextureImporterCompression.Uncompressed; i.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
 
     static void Set(SerializedObject so, string field, Object value) { if (!value) throw new System.Exception("missing " + field); so.FindProperty(field).objectReferenceValue = value; }

@@ -54,7 +54,7 @@ public class WorkerActions : MonoBehaviour
             Harvestable target = FindClosestHarvestable();
             if (target != null) StartGathering(target);
         }
-        else if (Input.GetMouseButtonDown(0) && !TowerPlacer.UsesMouse && Time.time >= nextSwingTime)
+        else if (Input.GetMouseButtonDown(0) && Time.time >= nextSwingTime)
         {
             StartCoroutine(Swing());
         }
@@ -88,7 +88,8 @@ public class WorkerActions : MonoBehaviour
         Sprite[] frames = isTree ? axeFrames : pickaxeFrames;
         int impactFrame = isTree ? axeImpactFrame : pickaxeImpactFrame;
 
-        int step = (int)((Time.time - gatherStartTime) * toolFramesPerSecond);
+        float fps = toolFramesPerSecond * (1f + 0.3f * Perks.Rank(PerkId.SharpTools));
+        int step = (int)((Time.time - gatherStartTime) * fps);
         int frame = step % frames.Length;
         spriteRenderer.sprite = frames[frame];
 

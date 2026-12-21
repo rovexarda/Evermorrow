@@ -13,4 +13,10 @@ public class CameraFollow : MonoBehaviour
         Vector3 targetPosition = target.position + offset;
         transform.position = Vector3.Lerp(transform.position, targetPosition, smoothing * Time.deltaTime);
     }
+
+    // Jump straight to the target (used when the player is moved instantly)
+    public void SnapToTarget()
+    {
+        if (target != null) transform.position = target.position + offset;
+    }
 }

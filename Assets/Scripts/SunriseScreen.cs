@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Shown when the night is survived: the sun rises over the battlefield, a ribbon unfolds,
-// the results count up and a button starts the next day.
+// the results count up, the XP bar fills and a button starts the next day.
 public class SunriseScreen : MonoBehaviour
 {
     [SerializeField] private DayNightCycle cycle;
@@ -20,9 +20,17 @@ public class SunriseScreen : MonoBehaviour
     [SerializeField] private RectTransform skulls;
     [SerializeField] private RectTransform skullIcon;
     [SerializeField] private TMP_Text skullsText;        // "12 defeated"
+    [SerializeField] private RectTransform xpGain;
+    [SerializeField] private TMP_Text xpGainText;        // "+94 XP"
     [SerializeField] private RectTransform health;
     [SerializeField] private Image healthFill;
     [SerializeField] private TMP_Text healthText;        // "62 health"
+    [SerializeField] private RectTransform level;
+    [SerializeField] private RectTransform levelName;
+    [SerializeField] private TMP_Text levelText;         // "Level 1"
+    [SerializeField] private Image xpFill;
+    [SerializeField] private TMP_Text xpText;            // "94/100"
+    [SerializeField] private RectTransform levelUp;      // "Level Up!"
     [SerializeField] private RectTransform startButton;
 
     [Header("Timing")]
@@ -30,6 +38,7 @@ public class SunriseScreen : MonoBehaviour
     [SerializeField] private float frameTime = 0.06f;
     [SerializeField] private float letterDelay = 0.035f;
     [SerializeField] private float countTime = 0.6f;
+    [SerializeField] private float barTime = 1.2f;             // to fill the whole XP bar
 
     private static readonly float[] RibbonWidths = { 0.42f, 0.42f, 0.75f, 1.08f, 0.97f, 1.00f };
     private static readonly float[] RibbonHeights = { 420f, -24f, 0f, 0f, 0f, 0f };   // above its place
@@ -84,11 +93,13 @@ public class SunriseScreen : MonoBehaviour
 
         GameManager gm = GameManager.Instance;
         int defeated = gm.skullsDefeated - skullsBefore;
+        PlayerLevel player = PlayerLevel.Instance;
+        int oldLevel = player.Level, oldXp = player.Xp, gained = player.NightXp;
+        player.AddNightXp();             // counted now, the bar below only shows it
         string message = $"Night {cycle.Day} Survived";
         foreach (TMP_Text text in titleTexts) { text.text = message; text.enabled = false; }
 
-        skulls.gameObject.SetActive(false);
-        health.gameObject.SetActive(false);
+        HideResults();
         startButton.gameObject.SetActive(false);
         MoveRibbon(0);
         shade.alpha = sunlight.alpha = 0f;
@@ -122,11 +133,18 @@ public class SunriseScreen : MonoBehaviour
             skullIcon.localScale = Vector3.one * (1f + 0.14f * Mathf.Abs(Mathf.Sin(t * Mathf.PI * 4f)));
         });
 
+        xpGainText.text = "+0 XP";
+        yield return Pop(xpGain);
+        yield return Tween(gained > 0 ? countTime : 0f, t => xpGainText.text = $"+{Mathf.RoundToInt(gained * t)} XP");
+
         ShowHealth(0f);
         yield return Pop(health);
         yield return Tween(countTime, t => ShowHealth(gm.currentHealth * EaseOut(t)));
 
-        // 4. the button pops in and keeps breathing
+        // 4. the XP bar fills, level by level
+        yield return FillXpBar(oldLevel, oldXp, gained);
+
+        // 5. the button pops in and keeps breathing
         isReady = true;
         yield return Pop(startButton);
         for (float time = 0f; ; time += Time.unscaledDeltaTime)
@@ -141,8 +159,7 @@ public class SunriseScreen : MonoBehaviour
     {
         startButton.gameObject.SetActive(false);
         yield return new WaitForSecondsRealtime(frameTime);
-        skulls.gameObject.SetActive(false);
-        health.gameObject.SetActive(false);
+        HideResults();
 
         float light = sunlight.alpha;
         yield return Tween(0.3f, t =>
@@ -153,8 +170,48 @@ public class SunriseScreen : MonoBehaviour
         });
 
         panel.SetActive(false);
+        if (LevelUpScreen.Instance != null) yield return LevelUpScreen.Instance.ChooseAll();   // one card per level gained
         Time.timeScale = 1f;
         cycle.BeginDay();
+    }
+
+    IEnumerator FillXpBar(int shownLevel, int xp, int gained)
+    {
+        ShowXp(shownLevel, xp);
+        yield return Pop(level);
+
+        while (true)
+        {
+            int needed = PlayerLevel.Instance.XpNeeded(shownLevel);
+            int from = xp;
+            xp = Mathf.Min(needed, from + gained);
+            gained -= xp - from;
+            yield return Tween(barTime * (xp - from) / needed, t => ShowXp(shownLevel, Mathf.Lerp(from, xp, t)));
+            if (xp < needed) yield break;
+
+            // level up
+            shownLevel++;
+            xp = 0;
+            GameAudio.Play(a => a.heal);
+            levelText.text = "Level " + shownLevel;
+            StartCoroutine(Pop(levelName));
+            yield return Pop(levelUp);
+            yield return new WaitForSecondsRealtime(0.35f);   // the full bar stays for a moment
+            ShowXp(shownLevel, 0f);
+        }
+    }
+
+    void ShowXp(int shownLevel, float xp)
+    {
+        int needed = PlayerLevel.Instance.XpNeeded(shownLevel);
+        levelText.text = "Level " + shownLevel;
+        xpFill.fillAmount = xp / needed;
+        xpText.text = $"{Mathf.RoundToInt(xp)}/{needed}";
+    }
+
+    void HideResults()
+    {
+        foreach (RectTransform part in new[] { skulls, xpGain, health, level, levelUp }) part.gameObject.SetActive(false);
     }
 
     // The light grows slowly, then the rays keep swaying

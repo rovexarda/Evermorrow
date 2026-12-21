@@ -12,12 +12,15 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private Tilemap ground;              // skulls only appear on land
     [SerializeField] private int firstNightMin = 10;      // the first night spawns a random number in this range
     [SerializeField] private int firstNightMax = 15;
-    [SerializeField] private int extraPerNight = 2;
+    [SerializeField] private int extraPerNightMin = 5;    // every night adds a random number in this range
+    [SerializeField] private int extraPerNightMax = 10;
     [SerializeField] private float spawnInterval = 1.5f;
+    [SerializeField, Range(0.1f, 1f)] private float spawnPart = 0.6f;   // big waves come faster: all are out in this part of the night
     [SerializeField] private float minDistance = 7f;      // just outside the screen
     [SerializeField] private float maxDistance = 11f;
 
     private readonly List<Skull> alive = new List<Skull>();
+    private int enemyCount;      // of the current night
 
     void OnEnable()
     {
@@ -35,8 +38,11 @@ public class EnemySpawner : MonoBehaviour
 
     void OnNightStarted()
     {
-        int count = Random.Range(firstNightMin, firstNightMax + 1) + (cycle.Day - 1) * extraPerNight;
-        StartCoroutine(SpawnWave(count));
+        if (enemyCount == 0) enemyCount = Random.Range(firstNightMin, firstNightMax + 1);
+        else enemyCount += Random.Range(extraPerNightMin, extraPerNightMax + 1);
+
+        float interval = Mathf.Min(spawnInterval, cycle.TimeLeft * spawnPart / enemyCount);
+        StartCoroutine(SpawnWave(enemyCount, interval));
     }
 
     void RemoveSkulls()
@@ -47,13 +53,13 @@ public class EnemySpawner : MonoBehaviour
         alive.Clear();
     }
 
-    IEnumerator SpawnWave(int count)
+    IEnumerator SpawnWave(int count, float interval)
     {
         for (int i = 0; i < count; i++)
         {
             if (TryFindSpawnPoint(out Vector2 point))
                 alive.Add(Instantiate(skullPrefab, point, Quaternion.identity));
-            yield return new WaitForSeconds(spawnInterval);
+            yield return new WaitForSeconds(interval);
         }
 
         // destroyed skulls compare equal to null; not while the pause menu is open

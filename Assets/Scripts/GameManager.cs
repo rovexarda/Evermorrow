@@ -42,7 +42,7 @@ public class GameManager : MonoBehaviour
     {
         if (currentEnergy < maxEnergy)
         {
-            currentEnergy += 10f * Time.deltaTime;
+            currentEnergy += (10f + 2f * Perks.Rank(PerkId.BattleAdrenaline)) * Time.deltaTime;
             currentEnergy = Mathf.Clamp(currentEnergy, 0f, maxEnergy);
         }
     }
@@ -69,20 +69,35 @@ public class GameManager : MonoBehaviour
     }
 
     // Directional damage (enemy attacks, arrows): the shield can block it
-    public void TakeDamage(int damage, Vector2 attackerPosition)
+    public void TakeDamage(int damage, Vector2 attackerPosition) => TakeDamage(damage, attackerPosition, null);
+
+    public void TakeDamage(int damage, Vector2 attackerPosition, Skull attacker)
     {
+        if (IsDead) return;
+        var abilities = PlayerAbilities.Instance;
+        if (abilities != null && abilities.IsInvulnerable) return;   // dashing
+
         bool blocked = PlayerController.Instance != null && PlayerController.Instance.IsBlockedByShield(attackerPosition);
         if (blocked)
         {
+            if (abilities != null && abilities.TryParry(attacker))
+            {
+                GameAudio.Play(a => a.shield);
+                PlayerController.Instance.OnDamaged(true);
+                return;
+            }
+            int full = damage;
             damage = Mathf.RoundToInt(damage * 0.2f); // block 80% of frontal damage
             currentEnergy = Mathf.Max(0f, currentEnergy - 10f);
-            Debug.Log("Blocked from the front with the shield! Reduced damage: " + damage);
+            if (abilities != null) abilities.OnBlocked(full - damage, attacker);
         }
-        else if (PlayerController.IsGuarding)
+        else if (PlayerController.IsGuarding && Perks.Has(PerkId.FullGuard))
         {
-            Debug.Log("Hit from behind! The shield did not help, full damage: " + damage);
+            damage = Mathf.RoundToInt(damage * 0.4f);   // the shield also covers the back
+            blocked = true;
         }
 
+        if (abilities != null) damage = abilities.AbsorbWithArmor(damage);
         ReduceHealth(damage, blocked);
     }
 
@@ -103,6 +118,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("Health left: " + currentHealth);
         if (PlayerController.Instance != null) PlayerController.Instance.OnDamaged(blocked);
 
+        if (PlayerAbilities.Instance != null) PlayerAbilities.Instance.OnHealthLost(damage, blocked);
+
+        if (currentHealth <= 0 && PlayerAbilities.Instance != null && PlayerAbilities.Instance.TryRevive()) return;
         if (currentHealth <= 0)
         {
             IsDead = true;

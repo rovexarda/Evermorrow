@@ -42,3 +42,7 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Large media kept only on this computer (teaser videos, soundtracks, raw recordings)
+/ArtSource/**/*.mp4
+/ArtSource/**/*.wav

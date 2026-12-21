@@ -1,62 +1,86 @@
-using TMPro;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-// Lets the player put the towers bought in the shop on the map:
-// B shows a see-through tower under the mouse (green = fits, red = blocked), left click builds it.
+// The placement screen, opened by the shop while the game is frozen at dusk: WASD moves the view over the map,
+// a see-through tower follows the mouse (green = fits, red = blocked), left click builds it, Esc cancels.
+// Every tower owns a round area and the areas may not overlap, so there is always room to walk between towers.
 public class TowerPlacer : MonoBehaviour
 {
     [SerializeField] private ArcherTower towerPrefab;
-    [SerializeField] private GameObject ghost;             // see-through tower
+    [SerializeField] private GameObject ghost;             // see-through tower with its area
+    [SerializeField] private SpriteRenderer ghostArea;     // also copied to show the areas of the built towers
     [SerializeField] private Tilemap ground;
     [SerializeField] private Vector2 footOffset = new Vector2(0f, 0.9f);   // centre of the tower's foot
     [SerializeField] private Vector2 footSize = new Vector2(1.7f, 1f);
+    [SerializeField] private float areaRadius = 1.5f;
+    [SerializeField] private float viewSpeed = 14f;
+    [SerializeField] private float timeAfterBuilding = 0.7f;   // time to see the new tower
+    [SerializeField] private GameObject hint;              // the keys, at the bottom of the screen
 
-    [Header("Hint at the bottom of the screen")]
-    [SerializeField] private GameObject hint;
-    [SerializeField] private TMP_Text hintText;
-
-    public int TowersToBuild { get; private set; }
-
-    // True while a click belongs to the placement, so the player does not swing
-    public static bool UsesMouse => instance != null && (instance.isPlacing || Time.frameCount == instance.builtFrame);
+    public bool IsPlacing { get; private set; }
 
     private static readonly Color Fits = new Color(0.55f, 1f, 0.55f, 0.7f);
     private static readonly Color Blocked = new Color(1f, 0.35f, 0.35f, 0.7f);
+    private static readonly Color TakenArea = new Color(1f, 0.85f, 0.4f, 0.8f);
 
-    private static TowerPlacer instance;
+    private readonly List<GameObject> takenAreas = new List<GameObject>();
     private SpriteRenderer[] ghostParts;
-    private bool isPlacing;
-    private int builtFrame = -1;
+    private Action<bool> whenDone;       // true = a tower was built
+    private Camera view;
+    private Vector3 viewHome;
 
     void Awake()
     {
-        instance = this;
         ghostParts = ghost.GetComponentsInChildren<SpriteRenderer>(true);
-        SetPlacing(false);
+        ghostArea.transform.localScale = Vector3.one * (areaRadius * 2f / ghostArea.sprite.bounds.size.x);
+        ghost.SetActive(false);
         hint.SetActive(false);
     }
 
     // Called by the shop
-    public void AddTower() => TowersToBuild++;
+    public void Begin(Action<bool> done)
+    {
+        if (view != null) return;        // already open
+        whenDone = done;
+        view = Camera.main;
+        viewHome = view.transform.position;
+        IsPlacing = true;
+
+        foreach (ArcherTower tower in ArcherTower.All) ShowTakenArea(tower);
+        ghost.SetActive(true);
+        hint.SetActive(true);
+        MoveGhost(MousePosition());
+    }
 
     void Update()
     {
-        bool canBuild = TowersToBuild > 0 && Time.timeScale != 0f && !GameManager.Instance.IsDead;
-        hint.SetActive(canBuild);
-        if (!canBuild)
-        {
-            if (isPlacing) SetPlacing(false);
-            return;
-        }
+        if (!IsPlacing) return;
 
-        if (Input.GetKeyDown(KeyCode.B)) SetPlacing(!isPlacing);
-        hintText.text = isPlacing ? "Left Click: Build    B: Cancel" : $"Archer Tower x{TowersToBuild}    B: Build";
-        if (!isPlacing) return;
+        MoveView(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
+        bool fits = MoveGhost(MousePosition());
 
-        Vector2 mouse = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        bool fits = MoveGhost(mouse);
-        if (fits && Input.GetMouseButtonDown(0)) Build();
+        if (Input.GetKeyDown(KeyCode.Escape)) Finish(false);
+        else if (fits && Input.GetMouseButtonDown(0)) StartCoroutine(Build());
+    }
+
+    // The game is frozen, so the camera does not follow the player and can be moved freely
+    void MoveView(Vector2 direction)
+    {
+        Bounds land = ground.localBounds;
+        Vector3 position = view.transform.position + (Vector3)(direction.normalized * viewSpeed * Time.unscaledDeltaTime);
+        position.x = Mathf.Clamp(position.x, land.min.x, land.max.x);
+        position.y = Mathf.Clamp(position.y, land.min.y, land.max.y);
+        view.transform.position = position;
+    }
+
+    Vector2 MousePosition()
+    {
+        Vector3 mouse = Input.mousePosition;
+        mouse.z = -view.transform.position.z;   // the perspective camera needs the distance to the map
+        return view.ScreenToWorldPoint(mouse);
     }
 
     // Puts the see-through tower under the mouse; returns true if a tower fits there
@@ -71,17 +95,11 @@ public class TowerPlacer : MonoBehaviour
         return fits;
     }
 
-    void Build()
-    {
-        Instantiate(towerPrefab, ghost.transform.position, Quaternion.identity);
-        GameAudio.Play(a => a.treeFall);
-        TowersToBuild--;
-        builtFrame = Time.frameCount;
-        SetPlacing(false);
-    }
-
     bool Fit(Vector2 position)
     {
+        foreach (ArcherTower tower in ArcherTower.All)
+            if (Vector2.Distance(tower.transform.position, position) < areaRadius * 2f) return false;
+
         Vector2 centre = position + footOffset;
         for (int x = -1; x <= 1; x++)
             for (int y = -1; y <= 1; y++)
@@ -92,9 +110,37 @@ public class TowerPlacer : MonoBehaviour
         return true;
     }
 
-    void SetPlacing(bool placing)
+    IEnumerator Build()
     {
-        isPlacing = placing;
-        ghost.SetActive(placing);
+        IsPlacing = false;               // a second click must not build another one
+        Instantiate(towerPrefab, ghost.transform.position, Quaternion.identity);
+        GameAudio.Play(a => a.treeFall);
+        HideMarks();
+        yield return new WaitForSecondsRealtime(timeAfterBuilding);
+        Finish(true);
+    }
+
+    void Finish(bool built)
+    {
+        IsPlacing = false;
+        HideMarks();
+        view.transform.position = viewHome;
+        view = null;
+        whenDone(built);
+    }
+
+    void ShowTakenArea(ArcherTower tower)
+    {
+        SpriteRenderer area = Instantiate(ghostArea, tower.transform.position + (Vector3)footOffset, Quaternion.identity);
+        area.color = TakenArea;
+        takenAreas.Add(area.gameObject);
+    }
+
+    void HideMarks()
+    {
+        ghost.SetActive(false);
+        hint.SetActive(false);
+        foreach (GameObject area in takenAreas) Destroy(area);
+        takenAreas.Clear();
     }
 }

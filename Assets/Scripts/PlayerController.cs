@@ -7,6 +7,10 @@ public class PlayerController : MonoBehaviour
     public static bool IsGuarding = false;
     public bool CanFight { get; set; } = true;
     public bool CanMove { get; set; } = true;
+    public bool Locked { get; set; }          // an ability animation is playing (dash, slam...)
+    public float GuardStartTime { get; private set; }
+    public bool FacingLeft => spriteRenderer != null && spriteRenderer.flipX;
+    public Vector2 MoveInput => moveDirection;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -70,6 +74,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return;   // game is paused (menu open)
+        if (Locked) { moveDirection = Vector2.zero; IsGuarding = false; return; }
         moveDirection.x = Input.GetAxisRaw("Horizontal");
         moveDirection.y = Input.GetAxisRaw("Vertical");
         moveDirection = moveDirection.normalized;
@@ -78,6 +83,7 @@ public class PlayerController : MonoBehaviour
         bool isAttacking = (Time.time - lastAttackTime) < attackSlowdownDuration;
 
         // Keep the shield up while the right mouse button is held
+        bool wasGuarding = IsGuarding;
         if (CanFight && Input.GetMouseButton(1) && !isAttacking)
         {
             if (GameManager.Instance != null)
@@ -85,7 +91,7 @@ public class PlayerController : MonoBehaviour
                 if (GameManager.Instance.currentEnergy > 1f)
                 {
                     IsGuarding = true;
-                    GameManager.Instance.currentEnergy -= guardEnergyPerSecond * Time.deltaTime;
+                    GameManager.Instance.currentEnergy -= Mathf.Max(3f, guardEnergyPerSecond - 4f * Perks.Rank(PerkId.IronWall)) * Time.deltaTime;
                 }
                 else
                 {
@@ -101,6 +107,7 @@ public class PlayerController : MonoBehaviour
         {
             IsGuarding = false;
         }
+        if (IsGuarding && !wasGuarding) GuardStartTime = Time.time;
 
         // Lock the facing direction while attacking or guarding
         if (!isAttacking && !IsGuarding)
@@ -132,21 +139,29 @@ public class PlayerController : MonoBehaviour
             comboStep = 0;
         }
 
-        if (CanFight && Input.GetMouseButtonDown(0) && !TowerPlacer.UsesMouse)
+        if (CanFight && Input.GetMouseButtonDown(0))
         {
             Attack();
         }
     }
 
+    public float MoveSpeed => (moveSpeed + 0.7f * Perks.Rank(PerkId.FleetFoot))
+                              * (PlayerAbilities.Instance != null ? PlayerAbilities.Instance.SpeedMultiplier : 1f);
+
+    public Vector2 ClampToBounds(Vector2 position) =>
+        new Vector2(Mathf.Clamp(position.x, minBounds.x, maxBounds.x), Mathf.Clamp(position.y, minBounds.y, maxBounds.y));
+
     void FixedUpdate()
     {
+        if (Locked) return;   // the ability moves the player itself
         bool isAttacking = (Time.time - lastAttackTime) < attackSlowdownDuration;
 
-        float currentSpeed = moveSpeed;
+        float speed = MoveSpeed;
+        float currentSpeed = speed;
         if (IsGuarding)
-            currentSpeed = moveSpeed * guardSpeedMultiplier;
+            currentSpeed = speed * (guardSpeedMultiplier + 0.1f * Perks.Rank(PerkId.IronWall));
         else if (isAttacking)
-            currentSpeed = moveSpeed * attackSpeedMultiplier;
+            currentSpeed = speed * attackSpeedMultiplier;
 
         Vector2 newPosition = rb.position + moveDirection * currentSpeed * Time.fixedDeltaTime;
         newPosition.x = Mathf.Clamp(newPosition.x, minBounds.x, maxBounds.x);
@@ -189,7 +204,8 @@ public class PlayerController : MonoBehaviour
 
     private void Attack()
     {
-        if (Time.time - lastAttackTime < minTimeBetweenHits) return;
+        float gap = minTimeBetweenHits * (Berserk ? 0.75f : 1f);
+        if (Time.time - lastAttackTime < gap) return;
 
         if (GameManager.Instance != null)
         {
@@ -203,51 +219,84 @@ public class PlayerController : MonoBehaviour
 
         lastAttackTime = Time.time;
         GameAudio.Play(a => a.sword);
+        animator.speed = Berserk ? 1.3f : 1f;
 
         if (comboStep == 0)
         {
             comboStep = 1;
             animator.ResetTrigger("Attack2");
             animator.SetTrigger("Attack1");
-            StartCoroutine(HitAfterDelay(firstHitDamage));
+            StartCoroutine(HitAfterDelay(firstHitDamage, 1));
         }
         else if (comboStep == 1)
         {
-            comboStep = 0;
+            comboStep = Perks.Has(PerkId.ThirdEdge) ? 2 : 0;
             animator.ResetTrigger("Attack1");
-            animator.SetTrigger("Attack2");
-            StartCoroutine(HitAfterDelay(secondHitDamage));
+            if (Perks.Has(PerkId.Whirlwind) && PlayerAbilities.Instance != null && PlayerAbilities.Instance.PlayWhirlwind())
+                StartCoroutine(HitAfterDelay(secondHitDamage, 2));
+            else
+            {
+                animator.SetTrigger("Attack2");
+                StartCoroutine(HitAfterDelay(secondHitDamage, 2));
+            }
+        }
+        else
+        {
+            comboStep = 0;   // Third Edge: a heavy finisher
+            animator.ResetTrigger("Attack2");
+            animator.SetTrigger("Attack1");
+            StartCoroutine(FinisherGlow());
+            StartCoroutine(HitAfterDelay(Perks.Rank(PerkId.ThirdEdge) >= 2 ? 60 : 45, 3));
         }
     }
 
-    private IEnumerator HitAfterDelay(int damage)
+    bool Berserk => Perks.Has(PerkId.BerserkBlood) && GameManager.Instance != null
+                    && GameManager.Instance.currentHealth < GameManager.Instance.maxHealth * 0.5f;
+
+    IEnumerator FinisherGlow()
+    {
+        spriteRenderer.color = new Color(1f, 1f, 0.7f);
+        yield return new WaitForSeconds(0.25f);
+        spriteRenderer.color = Color.white;
+    }
+
+    private IEnumerator HitAfterDelay(int damage, int hit)
     {
         isSwinging = true;
-        yield return new WaitForSeconds(hitDelay);
+        yield return new WaitForSeconds(hitDelay * (Berserk ? 0.8f : 1f));
         isSwinging = false;
-        CheckHitArea(damage);
+        if (!CanFight) yield break;   // day came while swinging
+
+        int total = PlayerAbilities.Instance != null ? PlayerAbilities.Instance.SwordDamage(damage) : damage;
+        float push = hit == 3 ? 1.0f : 0f;
+        if (hit == 2 && Perks.Has(PerkId.Whirlwind))
+            HitArea(transform.position + Vector3.up * 0.3f, 1.7f, total, push);
+        else
+        {
+            float reach = 1f + 0.35f * Perks.Rank(PerkId.WideArc);
+            float directionSign = spriteRenderer.flipX ? -1f : 1f;
+            Vector2 hitCenter = (Vector2)transform.position + new Vector2(directionSign * (attackDistance + 0.35f * Perks.Rank(PerkId.WideArc)), 0f);
+            HitArea(hitCenter, attackRadius * reach, total, push);
+        }
+        if (hit == 2 && Perks.Has(PerkId.SwordWave) && PlayerAbilities.Instance != null) PlayerAbilities.Instance.LaunchSwordWave();
         if (hurtAfterSwing) PlayHurt();
     }
 
-    private void CheckHitArea(int damage)
+    // Damages every Skull in the circle; returns how many were hit
+    public int HitArea(Vector2 center, float radius, int damage, float push = 0f, DamageSource source = DamageSource.Sword)
     {
-        float directionSign = spriteRenderer.flipX ? -1f : 1f;
-        Vector2 hitCenter = (Vector2)transform.position + new Vector2(directionSign * attackDistance, 0f);
-
-        Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, attackRadius);
-        bool hitSomething = false;
-
-        foreach (Collider2D hit in hits)
+        int count = 0;
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, radius))
         {
-            if (hit.TryGetComponent(out Skull skull))
-            {
-                skull.TakeHit(damage, transform.position);
-                hitSomething = true;
-            }
+            if (!hit.TryGetComponent(out Skull skull) || !skull.IsAlive) continue;
+            skull.TakeHit(damage, transform.position, source);
+            if (push > 0f) skull.Push(transform.position, push);
+            count++;
         }
 
-        if (hitSomething && HitStop.Instance != null)
+        if (count > 0 && HitStop.Instance != null)
             HitStop.Instance.Play(hitStopDuration);
+        return count;
     }
 
     void OnDrawGizmosSelected()

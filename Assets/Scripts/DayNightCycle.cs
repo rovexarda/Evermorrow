@@ -12,6 +12,7 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField] private float sunriseTime = 3.5f;   // the sun rises while the sunrise screen is open
 
     public bool IsNight { get; private set; }
+    public float DayLength => dayLength + 20f * Perks.Rank(PerkId.EarlyBird);
     public int Day { get; private set; } = 1;
     public float TimeLeft { get; private set; }
 
@@ -25,7 +26,7 @@ public class DayNightCycle : MonoBehaviour
 
     void Start()
     {
-        TimeLeft = dayLength;
+        TimeLeft = DayLength;
         nightVolume.weight = 0f;
         SetNightObjects(false);
     }
@@ -82,7 +83,7 @@ public class DayNightCycle : MonoBehaviour
     {
         WaitingForNight = WaitingForDay = false;
         IsNight = !IsNight;
-        TimeLeft = IsNight ? nightLength : dayLength;
+        TimeLeft = IsNight ? nightLength : DayLength;
         SetNightObjects(IsNight);
 
         if (IsNight) NightStarted?.Invoke();

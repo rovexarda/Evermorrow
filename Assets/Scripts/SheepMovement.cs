@@ -76,7 +76,7 @@ public class SheepMovement : MonoBehaviour
 
     void Move()
     {
-        float speed = isFleeing ? fleeSpeed : walkSpeed;
+        float speed = isFleeing ? fleeSpeed * (1f - 0.2f * Perks.Rank(PerkId.ButchersHaul)) : walkSpeed;
         if (!TryStep(speed * Time.deltaTime))
         {
             Rest();
