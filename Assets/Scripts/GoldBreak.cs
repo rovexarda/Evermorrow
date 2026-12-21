@@ -36,7 +36,8 @@ public static class GoldBreak
         Object.Destroy(stone.gameObject);
     }
 
-    static void Burst(SpriteRenderer stone)
+    // also used alone for the small gold piles, which have no break frames
+    public static void Burst(SpriteRenderer stone)
     {
         Sprite[] bits = SpriteBits.Sheet("Gold/Break/Particles_GoldBreak");
         if (bits.Length < 10) return;

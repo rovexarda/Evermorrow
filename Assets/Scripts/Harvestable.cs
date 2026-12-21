@@ -66,6 +66,7 @@ public class Harvestable : MonoBehaviour
             var stone = GetComponent<SpriteRenderer>();
             Sprite[] burst = GoldBreak.FramesFor(stone.sprite);
             if (burst != null) { StartCoroutine(GoldBreak.Play(stone, burst)); return; }
+            GoldBreak.Burst(stone);   // small gold pile: just the nuggets and sparkles
         }
 
         if (depletedSprite == null)
