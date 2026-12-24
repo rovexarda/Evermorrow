@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 // The placement screen, opened by the shop while the game is frozen at dusk: WASD moves the view over the map,
 // a see-through tower follows the mouse (green = fits, red = blocked), left click builds it, Esc cancels.
+// The minimap grows into a big map with the built towers and their arrow range; clicking it moves the view there.
 // Every tower owns a round area and the areas may not overlap, so there is always room to walk between towers.
 public class TowerPlacer : MonoBehaviour
 {
@@ -21,6 +23,14 @@ public class TowerPlacer : MonoBehaviour
     [SerializeField] private GameObject hint;              // the keys, at the bottom of the screen
 
     public bool IsPlacing { get; private set; }
+    public bool IsOpen => view != null;              // also true while the new tower is shown
+
+    // For the big map
+    public bool GhostVisible => ghost.activeSelf;
+    public Vector2 GhostPosition => ghost.transform.position;
+    public bool GhostFits { get; private set; }
+    public float NewTowerRange => towerPrefab.Range;
+    public TMP_FontAsset HintFont => hint.GetComponentInChildren<TMP_Text>(true).font;
 
     private static readonly Color Fits = new Color(0.55f, 1f, 0.55f, 0.7f);
     private static readonly Color Blocked = new Color(1f, 0.35f, 0.35f, 0.7f);
@@ -31,6 +41,8 @@ public class TowerPlacer : MonoBehaviour
     private Action<bool> whenDone;       // true = a tower was built
     private Camera view;
     private Vector3 viewHome;
+    private Minimap map;
+    private bool draggingMap;            // the mouse button went down on the map
 
     void Awake()
     {
@@ -48,11 +60,13 @@ public class TowerPlacer : MonoBehaviour
         view = Camera.main;
         viewHome = view.transform.position;
         IsPlacing = true;
+        draggingMap = false;
+        map = FindFirstObjectByType<Minimap>();
 
         foreach (ArcherTower tower in ArcherTower.All) ShowTakenArea(tower);
         ghost.SetActive(true);
         hint.SetActive(true);
-        MoveGhost(MousePosition());
+        MoveGhost(WorldPoint(Input.mousePosition));
     }
 
     void Update()
@@ -60,27 +74,52 @@ public class TowerPlacer : MonoBehaviour
         if (!IsPlacing) return;
 
         MoveView(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
-        bool fits = MoveGhost(MousePosition());
-
         if (Input.GetKeyDown(KeyCode.Escape)) Finish(false);
-        else if (fits && Input.GetMouseButtonDown(0)) StartCoroutine(Build());
+        else HandleMouse(Input.mousePosition, Input.GetMouseButtonDown(0), Input.GetMouseButton(0));
+    }
+
+    // On the big map the mouse moves the view, everywhere else it places the tower
+    void HandleMouse(Vector2 mouse, bool pressed, bool held)
+    {
+        Vector2 spot = default;
+        bool onMap = map != null && map.PointAt(mouse, out spot);
+        if (pressed) draggingMap = onMap;
+        if (!held) draggingMap = false;
+
+        if (draggingMap) LookAt(spot);
+        ghost.SetActive(!onMap && !draggingMap);
+        if (!ghost.activeSelf) return;
+
+        bool fits = MoveGhost(WorldPoint(mouse));
+        if (fits && pressed) StartCoroutine(Build());
     }
 
     // The game is frozen, so the camera does not follow the player and can be moved freely
     void MoveView(Vector2 direction)
     {
+        LookAt((Vector2)view.transform.position + direction.normalized * viewSpeed * Time.unscaledDeltaTime);
+    }
+
+    void LookAt(Vector2 spot)
+    {
         Bounds land = ground.localBounds;
-        Vector3 position = view.transform.position + (Vector3)(direction.normalized * viewSpeed * Time.unscaledDeltaTime);
+        Vector3 position = new Vector3(spot.x, spot.y, view.transform.position.z);
         position.x = Mathf.Clamp(position.x, land.min.x, land.max.x);
         position.y = Mathf.Clamp(position.y, land.min.y, land.max.y);
         view.transform.position = position;
     }
 
-    Vector2 MousePosition()
+    Vector2 WorldPoint(Vector2 screen)
     {
-        Vector3 mouse = Input.mousePosition;
-        mouse.z = -view.transform.position.z;   // the perspective camera needs the distance to the map
-        return view.ScreenToWorldPoint(mouse);
+        // the perspective camera needs the distance to the map
+        return view.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -view.transform.position.z));
+    }
+
+    // The part of the map that is on the screen
+    public Rect ViewArea()
+    {
+        Vector2 min = WorldPoint(Vector2.zero), max = WorldPoint(new Vector2(view.pixelWidth, view.pixelHeight));
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
     }
 
     // Puts the see-through tower under the mouse; returns true if a tower fits there
@@ -90,7 +129,7 @@ public class TowerPlacer : MonoBehaviour
         position = new Vector2(Mathf.Round(position.x * 4f), Mathf.Round(position.y * 4f)) / 4f;
         ghost.transform.position = position;
 
-        bool fits = Fit(position);
+        bool fits = GhostFits = Fit(position);
         foreach (SpriteRenderer part in ghostParts) part.color = fits ? Fits : Blocked;
         return fits;
     }

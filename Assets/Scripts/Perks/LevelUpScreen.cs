@@ -144,9 +144,9 @@ public class LevelUpScreen : MonoBehaviour
 
         var ribbon = Box("Ribbon", root, new Vector2(0, 372), new Vector2(620, 103), headerRibbon, Color.white);
         ribbon.GetComponent<Image>().type = Image.Type.Sliced;
-        titleText = Label("Title", ribbon, new Vector2(0, 6), new Vector2(600, 90), "LEVEL " + level + "!", 72, new Color32(255, 240, 215, 255), true);
-        Label("Hint", root, new Vector2(0, 280), new Vector2(900, 60), "Choose a power", 40, new Color32(230, 220, 200, 255), false);
-        Label("Keys", root, new Vector2(0, -478), new Vector2(900, 60), "Press 1 / 2 / 3 or click", 36, new Color32(200, 190, 170, 255), false);
+        titleText = Label("Title", ribbon, new Vector2(0, 6), new Vector2(600, 90), Localization.T("LEVEL {0}!", level), 72, new Color32(255, 240, 215, 255), true);
+        Label("Hint", root, new Vector2(0, 280), new Vector2(900, 60), Localization.T("Choose a power"), 40, new Color32(230, 220, 200, 255), false);
+        Label("Keys", root, new Vector2(0, -478), new Vector2(900, 60), Localization.T("Press 1 / 2 / 3 or click"), 36, new Color32(200, 190, 170, 255), false);
 
         for (int i = 0; i < offer.Count; i++) cards.Add(BuildCard(i, offer[i]));
     }
@@ -171,8 +171,9 @@ public class LevelUpScreen : MonoBehaviour
         Sprite ribbonSprite = info.Rarity == Rarity.Common ? commonRibbon : info.Rarity == Rarity.Rare ? rareRibbon : epicRibbon;
         var ribbon = Box("Ribbon", body, new Vector2(0, 213), new Vector2(440, 90), ribbonSprite, Color.white);
         ribbon.GetComponent<Image>().type = Image.Type.Sliced;
-        float nameSize = info.Name.Length <= 12 ? 50 : info.Name.Length <= 15 ? 42 : 36;
-        Label("Name", ribbon, new Vector2(0, 4), new Vector2(330, 70), info.Name, nameSize, new Color32(255, 245, 225, 255), true);
+        string name = Localization.T(info.Name);
+        float nameSize = name.Length <= 12 ? 50 : name.Length <= 15 ? 42 : 36;
+        Label("Name", ribbon, new Vector2(0, 4), new Vector2(330, 70), name, nameSize, new Color32(255, 245, 225, 255), true);
 
         Sprite picture = art != null && (int)id < art.Length ? art[(int)id] : null;
         if (picture != null)
@@ -181,19 +182,19 @@ public class LevelUpScreen : MonoBehaviour
             pic.GetComponent<Image>().preserveAspect = true;
         }
 
-        string text = info.Text[Mathf.Min(rank, info.Text.Length - 1)];
+        string text = Localization.T(info.Text[Mathf.Min(rank, info.Text.Length - 1)]);
         var desc = Label("Text", body, new Vector2(0, -105), new Vector2(340, 110), text, 34, new Color32(70, 50, 40, 255), false);
         desc.textWrappingMode = TextWrappingModes.Normal;
         desc.enableAutoSizing = true; desc.fontSizeMin = 26; desc.fontSizeMax = 34;
 
         if (!string.IsNullOrEmpty(info.NewKey))
-            Label("NewKey", body, new Vector2(0, -172), new Vector2(340, 40), "NEW KEY: " + info.NewKey, 30, new Color32(170, 60, 40, 255), false);
+            Label("NewKey", body, new Vector2(0, -172), new Vector2(340, 40), Localization.T("NEW KEY: {0}", info.NewKey), 30, new Color32(170, 60, 40, 255), false);
         if (info.MaxRank > 1)
             Label("Rank", body, new Vector2(-150, -224), new Vector2(80, 40), (rank + 1) + "/" + info.MaxRank, 30, new Color32(120, 95, 70, 255), false);
 
         var tag = Box("Rarity", body, new Vector2(0, -224), new Vector2(160, 40), badge, rarity);
         tag.GetComponent<Image>().type = Image.Type.Sliced;
-        Label("Text", tag, new Vector2(0, 2), new Vector2(160, 40), info.Rarity.ToString().ToUpperInvariant(), 32, Color.white, false);
+        Label("Text", tag, new Vector2(0, 2), new Vector2(160, 40), Localization.T(info.Rarity.ToString().ToUpperInvariant()), 32, Color.white, false);
 
         Label("Number", holder, new Vector2(0, -320), new Vector2(80, 60), (index + 1).ToString(), 44, new Color32(255, 230, 170, 255), true);
 

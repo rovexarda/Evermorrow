@@ -4,23 +4,25 @@ using UnityEngine;
 
 public enum DamageSource { Sword, Arrow, Ability, Burn }
 
-// A night enemy: walks to the player, swings its sword when close, dies after enough sword hits
+// A night enemy: walks to the player, swings its sword when close, dies after enough sword hits.
+// Other enemies (Gnoll, Minotaur) derive from it, so towers, perks and the minimap treat them all the same.
 [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
 public class Skull : MonoBehaviour
 {
     [Header("Frames")]
     [SerializeField] private Sprite[] idleFrames;
-    [SerializeField] private Sprite[] runFrames;
-    [SerializeField] private Sprite[] attackFrames;
+    [SerializeField] protected Sprite[] runFrames;
+    [SerializeField] protected Sprite[] attackFrames;
     [SerializeField] private Sprite[] hurtFrames;          // short recoil when hit
+    [SerializeField] private Sprite[] stunFrames;          // optional, loops while stunned
     [SerializeField] private Sprite[] hitBits;             // bone chips and sparks that fly off
-    [SerializeField] private float framesPerSecond = 10f;
+    [SerializeField] protected float framesPerSecond = 10f;
 
     [Header("Combat")]
     [SerializeField] private int health = 50;
     [SerializeField] private float moveSpeed = 1.8f;
-    [SerializeField] private float attackRange = 0.9f;
-    [SerializeField] private int attackDamage = 8;
+    [SerializeField] protected float attackRange = 0.9f;
+    [SerializeField] protected int attackDamage = 8;
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private int attackImpactFrame = 2;   // the frame where the sword lands
     [SerializeField] private GameObject deathEffect;
@@ -34,6 +36,9 @@ public class Skull : MonoBehaviour
     public static Transform Decoy;                                   // while set, Skulls chase it instead of the player
 
     public bool IsAlive => health > 0;
+    protected bool IsStunned => Time.time < stunnedUntil;
+    protected float SpeedFactor => Time.time < slowUntil ? slowFactor : 1f;
+    private bool HasStunFrames => stunFrames != null && stunFrames.Length > 0;
 
     private float slowUntil, slowFactor = 1f;
     private float stunnedUntil;
@@ -42,8 +47,8 @@ public class Skull : MonoBehaviour
     private float markedUntil;
     private float flashEnd;
 
-    private Rigidbody2D body;
-    private SpriteRenderer spriteRenderer;
+    protected Rigidbody2D body;
+    protected SpriteRenderer spriteRenderer;
     private Transform player;
 
     private bool isAttacking;
@@ -53,7 +58,7 @@ public class Skull : MonoBehaviour
 
     private const float HurtLength = 0.3f;
     private float hurtStart = -10f;
-    private Vector2 feetOffset;
+    protected Vector2 feetOffset;
     private bool lineClear = true;
     private float nextLineCheck;
 
@@ -86,13 +91,13 @@ public class Skull : MonoBehaviour
         if (PlayerController.Instance != null) player = PlayerController.Instance.transform;
     }
 
-    void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         if (player == null || isAttacking || health <= 0) return;
         if (GameManager.Instance != null && GameManager.Instance.IsDead) return;   // nothing left to attack
         if (Time.time < stunnedUntil) return;
 
-        float speed = moveSpeed * (Time.time < slowUntil ? slowFactor : 1f);
+        float speed = moveSpeed * SpeedFactor;
         if (Time.time < fleeUntil)
         {
             Vector2 away = (body.position - fleeFrom).normalized;
@@ -100,8 +105,7 @@ public class Skull : MonoBehaviour
             return;
         }
 
-        Vector2 toPlayer = (Vector2)Target().position - body.position;
-        if (toPlayer.magnitude <= attackRange)
+        if (InReach(Target().position))
         {
             if (Time.time >= nextAttackTime) StartCoroutine(Attack());
             return;
@@ -121,6 +125,7 @@ public class Skull : MonoBehaviour
     {
         if (isAttacking || health <= 0) return;
 
+        if (IsStunned && HasStunFrames) { Play(stunFrames); return; }
         bool playerDead = GameManager.Instance != null && GameManager.Instance.IsDead;
         float hurtTime = Time.time - hurtStart;
         if (hurtTime < HurtLength)
@@ -133,7 +138,7 @@ public class Skull : MonoBehaviour
         if (Time.time < stunnedUntil) { Play(idleFrames); return; }
         bool fleeing = Time.time < fleeUntil;
         Transform target = player != null ? Target() : null;
-        bool chasing = fleeing || (target != null && !playerDead && Vector2.Distance(target.position, transform.position) > attackRange);
+        bool chasing = fleeing || (target != null && !playerDead && !InReach(target.position));
         Play(chasing ? runFrames : idleFrames);
         if (fleeing) spriteRenderer.flipX = fleeFrom.x > transform.position.x;
         else if (target != null) spriteRenderer.flipX = target.position.x < transform.position.x;
@@ -141,7 +146,7 @@ public class Skull : MonoBehaviour
     }
 
     // Loops a set of frames
-    void Play(Sprite[] frames)
+    protected void Play(Sprite[] frames)
     {
         if (frames == null || frames.Length == 0) return;
         if (frames != currentFrames) { currentFrames = frames; animationTime = 0f; }
@@ -152,23 +157,35 @@ public class Skull : MonoBehaviour
     IEnumerator Attack()
     {
         isAttacking = true;
-        GameAudio.Play(a => a.skullSwing);
+        yield return AttackMoves();
+        nextAttackTime = Time.time + attackCooldown;
+        isAttacking = false;
+    }
+
+    protected virtual IEnumerator AttackMoves()
+    {
+        AttackStarted();
         float frameTime = 1f / framesPerSecond;
 
         for (int i = 0; i < attackFrames.Length; i++)
         {
             spriteRenderer.sprite = attackFrames[i];
-            if (i == attackImpactFrame && player != null && Decoy == null && Time.time >= stunnedUntil &&
-                Vector2.Distance(player.position, transform.position) <= attackRange + 0.3f &&
-                GameManager.Instance != null)
-            {
-                GameManager.Instance.TakeDamage(attackDamage, transform.position, this);
-            }
+            if (i == attackImpactFrame && player != null && Time.time >= stunnedUntil) Strike();
             yield return new WaitForSeconds(frameTime);
         }
+    }
 
-        nextAttackTime = Time.time + attackCooldown;
-        isAttacking = false;
+    // Close enough to attack from here
+    protected virtual bool InReach(Vector2 target) => Vector2.Distance(target, body.position) <= attackRange;
+
+    protected virtual void AttackStarted() => GameAudio.Play(a => a.skullSwing);
+
+    // The impact frame of the attack
+    protected virtual void Strike()
+    {
+        if (Decoy != null || GameManager.Instance == null) return;
+        if (Vector2.Distance(player.position, transform.position) <= attackRange + 0.3f)
+            GameManager.Instance.TakeDamage(attackDamage, transform.position, this);
     }
 
     // Called by the player's sword and the arrows of the towers
@@ -183,7 +200,7 @@ public class Skull : MonoBehaviour
         if (health <= 0)
         {
             // counted here, not in Die(): skulls that crumble at dawn are not kills
-            if (GameManager.Instance != null) GameManager.Instance.skullsDefeated++;
+            if (GameManager.Instance != null) CountKill(GameManager.Instance);
             if (PlayerLevel.Instance != null) PlayerLevel.Instance.CollectXp(Random.Range(minXp, maxXp + 1));
             Killed?.Invoke(this, source);
             Die();
@@ -192,16 +209,22 @@ public class Skull : MonoBehaviour
 
         if (source == DamageSource.Burn) return;   // embers: no sound, no push
         GameAudio.Play(a => a.skullHit);
-        if (hurtFrames != null && hurtFrames.Length > 0 && !isAttacking)
+        if (hurtFrames != null && hurtFrames.Length > 0 && !isAttacking && !(IsStunned && HasStunFrames))
         {
             hurtStart = Time.time;   // the first hurt frame is the white flash
             HitBits(attackerPosition);
         }
-        else StartCoroutine(Flash());
+        else
+        {
+            if (HasStunFrames) HitBits(attackerPosition);
+            StartCoroutine(Flash());
+        }
         Push(attackerPosition, 0.3f);   // small knockback
     }
 
-    public void Push(Vector2 from, float distance)
+    protected virtual void CountKill(GameManager gm) => gm.skullsDefeated++;
+
+    public virtual void Push(Vector2 from, float distance)
     {
         if (health <= 0) return;
         Vector2 away = ((Vector2)transform.position - from).normalized;
@@ -212,7 +235,7 @@ public class Skull : MonoBehaviour
     public void Stun(float seconds) => stunnedUntil = Time.time + seconds;
     public void Flee(Vector2 from, float seconds) { fleeFrom = from; fleeUntil = Time.time + seconds; }
 
-    Transform Target() => Decoy != null ? Decoy : player;
+    protected Transform Target() => Decoy != null ? Decoy : player;
 
     // a few bone chips and a spark burst away from whoever struck
     void HitBits(Vector2 attackerPosition)

@@ -25,7 +25,7 @@ public class ArcherTower : MonoBehaviour
 
     private int shots;   // every 5th arrow is a fire arrow (Fire Arrows perk)
 
-    float Range => range + Perks.Rank(PerkId.WarDrum);
+    public float Range => range + Perks.Rank(PerkId.WarDrum);
 
     float Cooldown()
     {

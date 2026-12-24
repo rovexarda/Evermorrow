@@ -19,5 +19,8 @@
  "night_start": 0.37,
  "day_start": 0.145,
  "game_over": 0.6,
- "bow_shot": 0.3
+ "bow_shot": 0.3,
+ "bone_throw": 0.4,
+ "minotaur_growl": 0.5,
+ "hammer_slam": 0.6
 }

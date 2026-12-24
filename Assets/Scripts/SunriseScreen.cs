@@ -19,7 +19,14 @@ public class SunriseScreen : MonoBehaviour
     [SerializeField] private TMP_Text title;             // "Night 1 Survived"
     [SerializeField] private RectTransform skulls;
     [SerializeField] private RectTransform skullIcon;
-    [SerializeField] private TMP_Text skullsText;        // "12 defeated"
+    [SerializeField] private TMP_Text skullsText;        // "12 defeated", only "12" on nights with Gnolls
+    [SerializeField] private EnemySpawner spawner;
+    [SerializeField] private RectTransform gnolls;
+    [SerializeField] private RectTransform gnollIcon;
+    [SerializeField] private TMP_Text gnollsText;        // "4"
+    [SerializeField] private RectTransform minotaurs;
+    [SerializeField] private RectTransform minotaurIcon;
+    [SerializeField] private TMP_Text minotaursText;     // "1"
     [SerializeField] private RectTransform xpGain;
     [SerializeField] private TMP_Text xpGainText;        // "+94 XP"
     [SerializeField] private RectTransform health;
@@ -49,13 +56,16 @@ public class SunriseScreen : MonoBehaviour
     private Vector2 ribbonSize;
     private Vector2 ribbonPlace;
     private TMP_Text[] titleTexts;      // the title and the copies of its outline
-    private int skullsBefore;           // kills before this night
+    private float skullsX, gnollsX;     // their places in the row without Minotaurs
+    private int skullsBefore, gnollsBefore, minotaursBefore;   // kills before this night
     private bool isReady;
 
     void Awake()
     {
         ribbonSize = ribbon.sizeDelta;
         ribbonPlace = ribbon.anchoredPosition;
+        skullsX = skulls.anchoredPosition.x;
+        gnollsX = gnolls.anchoredPosition.x;
         titleTexts = ribbon.GetComponentsInChildren<TMP_Text>(true);
     }
 
@@ -73,7 +83,13 @@ public class SunriseScreen : MonoBehaviour
         cycle.NightEnded -= OnNightEnded;
     }
 
-    void OnNightStarted() => skullsBefore = GameManager.Instance.skullsDefeated;
+    void OnNightStarted()
+    {
+        skullsBefore = GameManager.Instance.skullsDefeated;
+        gnollsBefore = GameManager.Instance.gnollsDefeated;
+        minotaursBefore = GameManager.Instance.minotaursDefeated;
+    }
+
     void OnNightEnded() => StartCoroutine(Show());
 
     // Called by the Start Day button
@@ -92,11 +108,16 @@ public class SunriseScreen : MonoBehaviour
         Time.timeScale = 0f;
 
         GameManager gm = GameManager.Instance;
-        int defeated = gm.skullsDefeated - skullsBefore;
+        int skullKills = gm.skullsDefeated - skullsBefore, gnollKills = gm.gnollsDefeated - gnollsBefore;
+        int minotaurKills = gm.minotaursDefeated - minotaursBefore;
+        bool withGnolls = spawner.HasGnolls(cycle.Day), withMinotaurs = spawner.HasMinotaurs(cycle.Day);
+        // the third counter needs room in the row
+        skulls.anchoredPosition = new Vector2(skullsX - (withMinotaurs ? 75f : 0f), skulls.anchoredPosition.y);
+        gnolls.anchoredPosition = new Vector2(gnollsX - (withMinotaurs ? 110f : 0f), gnolls.anchoredPosition.y);
         PlayerLevel player = PlayerLevel.Instance;
         int oldLevel = player.Level, oldXp = player.Xp, gained = player.NightXp;
         player.AddNightXp();             // counted now, the bar below only shows it
-        string message = $"Night {cycle.Day} Survived";
+        string message = Localization.T("Night {0} Survived", cycle.Day);
         foreach (TMP_Text text in titleTexts) { text.text = message; text.enabled = false; }
 
         HideResults();
@@ -121,17 +142,9 @@ public class SunriseScreen : MonoBehaviour
         yield return Tween(titleTime, t => DropLetters(t * titleTime));
 
         // 3. the results count up
-        ShowSkulls(0);
-        yield return Pop(skulls);
-        int shown = 0;
-        yield return Tween(defeated > 0 ? countTime : 0f, t =>
-        {
-            int now = Mathf.RoundToInt(defeated * t);
-            if (now != shown) GameAudio.Play(a => a.pick);
-            shown = now;
-            ShowSkulls(now);
-            skullIcon.localScale = Vector3.one * (1f + 0.14f * Mathf.Abs(Mathf.Sin(t * Mathf.PI * 4f)));
-        });
+        yield return CountKills(skulls, skullIcon, skullsText, skullKills, withGnolls ? "{0}" : "{0} defeated");
+        if (withGnolls) yield return CountKills(gnolls, gnollIcon, gnollsText, gnollKills, "{0}");
+        if (withMinotaurs) yield return CountKills(minotaurs, minotaurIcon, minotaursText, minotaurKills, "{0}");
 
         xpGainText.text = "+0 XP";
         yield return Pop(xpGain);
@@ -193,7 +206,7 @@ public class SunriseScreen : MonoBehaviour
             shownLevel++;
             xp = 0;
             GameAudio.Play(a => a.heal);
-            levelText.text = "Level " + shownLevel;
+            levelText.text = Localization.T("Level {0}", shownLevel);
             StartCoroutine(Pop(levelName));
             yield return Pop(levelUp);
             yield return new WaitForSecondsRealtime(0.35f);   // the full bar stays for a moment
@@ -204,14 +217,14 @@ public class SunriseScreen : MonoBehaviour
     void ShowXp(int shownLevel, float xp)
     {
         int needed = PlayerLevel.Instance.XpNeeded(shownLevel);
-        levelText.text = "Level " + shownLevel;
+        levelText.text = Localization.T("Level {0}", shownLevel);
         xpFill.fillAmount = xp / needed;
         xpText.text = $"{Mathf.RoundToInt(xp)}/{needed}";
     }
 
     void HideResults()
     {
-        foreach (RectTransform part in new[] { skulls, xpGain, health, level, levelUp }) part.gameObject.SetActive(false);
+        foreach (RectTransform part in new[] { skulls, gnolls, minotaurs, xpGain, health, level, levelUp }) part.gameObject.SetActive(false);
     }
 
     // The light grows slowly, then the rays keep swaying
@@ -256,12 +269,25 @@ public class SunriseScreen : MonoBehaviour
         }
     }
 
-    void ShowSkulls(int count) => skullsText.text = count + " defeated";
+    IEnumerator CountKills(RectTransform part, RectTransform icon, TMP_Text label, int kills, string format)
+    {
+        label.text = Localization.T(format, 0);
+        yield return Pop(part);
+        int shown = 0;
+        yield return Tween(kills > 0 ? countTime : 0f, t =>
+        {
+            int now = Mathf.RoundToInt(kills * t);
+            if (now != shown) GameAudio.Play(a => a.pick);
+            shown = now;
+            label.text = Localization.T(format, now);
+            icon.localScale = Vector3.one * (1f + 0.14f * Mathf.Abs(Mathf.Sin(t * Mathf.PI * 4f)));
+        });
+    }
 
     void ShowHealth(float value)
     {
         healthFill.fillAmount = value / GameManager.Instance.maxHealth;
-        healthText.text = Mathf.RoundToInt(value) + " health";
+        healthText.text = Localization.T("{0} health", Mathf.RoundToInt(value));
     }
 
     IEnumerator Pop(RectTransform part)

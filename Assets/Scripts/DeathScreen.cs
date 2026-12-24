@@ -47,8 +47,8 @@ public class DeathScreen : MonoBehaviour
         yield return new WaitForSecondsRealtime(pauseBeforeScreen);
         Time.timeScale = 0f;
 
-        phaseText.text = (cycle.IsNight ? "Night " : "Day ") + cycle.Day;
-        skullsText.text = "Skulls defeated: " + gameManager.skullsDefeated;
+        phaseText.text = Localization.T(cycle.IsNight ? "Night {0}" : "Day {0}", cycle.Day);
+        skullsText.text = Localization.T("Enemies defeated: {0}", gameManager.EnemiesDefeated);
 
         ribbon.gameObject.SetActive(false);
         summary.gameObject.SetActive(false);

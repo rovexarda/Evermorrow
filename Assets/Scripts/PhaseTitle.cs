@@ -27,8 +27,8 @@ public class PhaseTitle : MonoBehaviour
         cycle.DayStarted -= ShowDay;
     }
 
-    void ShowNight() => Show(string.Format(nightText, cycle.Day));
-    void ShowDay() => Show(string.Format(dayText, cycle.Day));
+    void ShowNight() => Show(Localization.T(nightText, cycle.Day));
+    void ShowDay() => Show(Localization.T(dayText, cycle.Day));
 
     void Show(string message)
     {

@@ -32,6 +32,9 @@ public class GameAudio : MonoBehaviour
     public Sound skullHit;
     public Sound skullDie;
     public Sound bowShot;
+    public Sound boneThrow;
+    public Sound minotaurGrowl;
+    public Sound hammerSlam;
 
     [Header("Menu and Phases")]
     public Sound buttonClick;

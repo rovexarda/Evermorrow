@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
 
     [Header("This Run")]
     public int skullsDefeated = 0;
+    public int gnollsDefeated = 0;
+    public int minotaursDefeated = 0;
+    public int EnemiesDefeated => skullsDefeated + gnollsDefeated + minotaursDefeated;
 
     public bool IsDead { get; private set; }
     public event Action PlayerDied;        // the death screen listens to this

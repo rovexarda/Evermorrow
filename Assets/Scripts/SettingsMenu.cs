@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Sound on/off button and the small settings window. Choices are remembered between sessions.
+// Sound on/off button and the small settings window. The main menu's window also has the language button. Choices are remembered between sessions.
 public class SettingsMenu : MonoBehaviour
 {
     private const string VolumeKey = "MasterVolume";
@@ -51,6 +51,14 @@ public class SettingsMenu : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+    // Called by the Language button of the main menu
+    public void SwitchLanguage()
+    {
+        GameAudio.Play(a => a.buttonClick);
+        Localization.SetLanguage(Localization.Next);
+        Apply();   // the percent sign changes sides
+    }
+
     void SetVolume(float value)
     {
         volume = Mathf.Round(value * 100f) / 100f; // whole percents, so "0%" is really silent
@@ -64,7 +72,7 @@ public class SettingsMenu : MonoBehaviour
         AudioListener.volume = muted ? 0f : volume;
 
         volumeSlider.SetValueWithoutNotify(volume);
-        volumeText.text = Mathf.RoundToInt(volume * 100f) + "%";
+        volumeText.text = Localization.T("{0}%", Mathf.RoundToInt(volume * 100f));
         mutedMark.SetActive(muted);
 
         PlayerPrefs.SetFloat(VolumeKey, volume);

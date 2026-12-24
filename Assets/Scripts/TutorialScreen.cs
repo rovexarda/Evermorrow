@@ -40,8 +40,8 @@ public class TutorialScreen : MonoBehaviour
         new Note(162, 150, 460, "Move the warrior with WASD"),
         new Note(780, 150, 470, "Left click to swing your sword. Keep clicking for a combo"),
         new Note(1404, 150, 450, "Hold right click to raise your shield and block"),
-        new Note(162, 630, 770, "Skulls come out of the dark. Your archer towers shoot them"),
-        new Note(1088, 630, 770, "Survive until sunrise. Skulls give XP, and every level up lets you pick a power card"),
+        new Note(162, 630, 770, "Enemies come out of the dark. Your archer towers shoot them"),
+        new Note(1088, 630, 770, "Survive until sunrise. Enemies give XP, and every level up lets you pick a power card"),
     };
 
     static readonly Color Ink = new Color32(78, 46, 24, 255);
@@ -111,19 +111,19 @@ public class TutorialScreen : MonoBehaviour
         shade.GetComponent<Image>().raycastTarget = true;   // clicks do not reach the game or other menus
 
         var paper = Box("Sheet", view, new Vector2(0, 25), new Vector2(1920, 1080), sheet, Color.white);
-        Label("Title", paper, new Vector2(0, 540 - 62), new Vector2(480, 70), title, 60, Ink, TextAlignmentOptions.Center);
+        Label("Title", paper, new Vector2(0, 540 - 62), new Vector2(480, 70), Localization.T(title), 60, Ink, TextAlignmentOptions.Center);
         for (int i = 0; i < notes.Length; i++)
         {
             Note n = notes[i];
             var label = Label("Note" + (i + 1), paper, new Vector2(n.X - 960 + n.Width / 2f, 540 - n.Y), new Vector2(n.Width, 110),
-                              n.Text, 46, Ink, TextAlignmentOptions.Left);
+                              Localization.T(n.Text), 46, Ink, TextAlignmentOptions.Left);
             label.textWrappingMode = TextWrappingModes.Normal;
             label.enableAutoSizing = true;
             label.fontSizeMin = 30;
             label.fontSizeMax = 46;
         }
 
-        hint = Label("Hint", view, new Vector2(0, -505), new Vector2(1200, 60), "Press any key or click to continue", 44, Color.white, TextAlignmentOptions.Center);
+        hint = Label("Hint", view, new Vector2(0, -505), new Vector2(1200, 60), Localization.T("Press any key or click to continue"), 44, Color.white, TextAlignmentOptions.Center);
         hint.alpha = 0f;
         return paper;
     }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-// Spawns Skulls around the player when night starts; more each night.
+// Spawns Skulls around the player when night starts; more each night. Later nights mix in Gnolls and Minotaurs.
 // The night ends early when all of them are dead; if time runs out first, the rest crumble.
 public class EnemySpawner : MonoBehaviour
 {
@@ -14,13 +14,26 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private int firstNightMax = 15;
     [SerializeField] private int extraPerNightMin = 5;    // every night adds a random number in this range
     [SerializeField] private int extraPerNightMax = 10;
+    [SerializeField] private int slowGrowthNight = 6;     // from this night on fewer Skulls are added: the Minotaurs make up for it
+    [SerializeField] private int slowGrowthMin = 2;
+    [SerializeField] private int slowGrowthMax = 4;
+    [Header("Gnolls come in addition to the Skulls")]
+    [SerializeField] private Gnoll gnollPrefab;
+    [SerializeField] private int firstGnollNight = 3;
+    [SerializeField] private int firstGnollCount = 4;
+    [SerializeField] private int extraGnollsPerNight = 2;
+    [Header("Minotaurs: few but dangerous")]
+    [SerializeField] private Minotaur minotaurPrefab;
+    [SerializeField] private int firstMinotaurNight = 6;
+    [SerializeField] private int nightsPerExtraMinotaur = 2;   // 1 on night 6, 2 on night 8, 3 on night 10
+    [Header("Spawning")]
     [SerializeField] private float spawnInterval = 1.5f;
     [SerializeField, Range(0.1f, 1f)] private float spawnPart = 0.6f;   // big waves come faster: all are out in this part of the night
     [SerializeField] private float minDistance = 7f;      // just outside the screen
     [SerializeField] private float maxDistance = 11f;
 
     private readonly List<Skull> alive = new List<Skull>();
-    private int enemyCount;      // of the current night
+    private int enemyCount;      // Skulls of the current night
 
     void OnEnable()
     {
@@ -39,10 +52,32 @@ public class EnemySpawner : MonoBehaviour
     void OnNightStarted()
     {
         if (enemyCount == 0) enemyCount = Random.Range(firstNightMin, firstNightMax + 1);
+        else if (cycle.Day >= slowGrowthNight) enemyCount += Random.Range(slowGrowthMin, slowGrowthMax + 1);
         else enemyCount += Random.Range(extraPerNightMin, extraPerNightMax + 1);
 
-        float interval = Mathf.Min(spawnInterval, cycle.TimeLeft * spawnPart / enemyCount);
-        StartCoroutine(SpawnWave(enemyCount, interval));
+        List<Skull> wave = BuildWave(enemyCount, GnollCount(cycle.Day), MinotaurCount(cycle.Day));
+        float interval = Mathf.Min(spawnInterval, cycle.TimeLeft * spawnPart / wave.Count);
+        StartCoroutine(SpawnWave(wave, interval));
+    }
+
+    public bool HasGnolls(int night) => GnollCount(night) > 0;
+
+    int GnollCount(int night) =>
+        gnollPrefab == null || night < firstGnollNight ? 0 : firstGnollCount + extraGnollsPerNight * (night - firstGnollNight);
+
+    public bool HasMinotaurs(int night) => MinotaurCount(night) > 0;
+
+    int MinotaurCount(int night) =>
+        minotaurPrefab == null || night < firstMinotaurNight ? 0 : 1 + (night - firstMinotaurNight) / nightsPerExtraMinotaur;
+
+    // The prefabs of the night in the order they appear: Gnolls at random places between the Skulls, Minotaurs not among the first
+    List<Skull> BuildWave(int skulls, int gnolls, int minotaurs)
+    {
+        var wave = new List<Skull>();
+        for (int i = 0; i < skulls; i++) wave.Add(skullPrefab);
+        for (int i = 0; i < gnolls; i++) wave.Insert(Random.Range(0, wave.Count + 1), gnollPrefab);
+        for (int i = 0; i < minotaurs; i++) wave.Insert(Random.Range(wave.Count / 4, wave.Count + 1), minotaurPrefab);
+        return wave;
     }
 
     void RemoveSkulls()
@@ -53,12 +88,14 @@ public class EnemySpawner : MonoBehaviour
         alive.Clear();
     }
 
-    IEnumerator SpawnWave(int count, float interval)
+    IEnumerator SpawnWave(List<Skull> wave, float interval)
     {
-        for (int i = 0; i < count; i++)
+        yield return null;   // let the player move to the castle and the NavGrid rebuild first
+
+        foreach (Skull prefab in wave)
         {
             if (TryFindSpawnPoint(out Vector2 point))
-                alive.Add(Instantiate(skullPrefab, point, Quaternion.identity));
+                alive.Add(Instantiate(prefab, point, Quaternion.identity));
             yield return new WaitForSeconds(interval);
         }
 
@@ -70,12 +107,13 @@ public class EnemySpawner : MonoBehaviour
     bool TryFindSpawnPoint(out Vector2 point)
     {
         Vector2 center = PlayerController.Instance.transform.position;
-        for (int attempt = 0; attempt < 30; attempt++)
+        for (int attempt = 0; attempt < 60; attempt++)
         {
             point = center + Random.insideUnitCircle.normalized * Random.Range(minDistance, maxDistance);
             bool onLand = ground == null || ground.HasTile(ground.WorldToCell(point));
             bool free = Physics2D.OverlapCircle(point + Vector2.up * 0.27f, 0.4f) == null;
-            if (onLand && free) return true;
+            // high ground is grass too, but its cliffs close it off: only use points a Skull can walk out of
+            if (onLand && free && NavGrid.Instance.CanReach(point, center)) return true;
         }
         point = Vector2.zero;
         return false;

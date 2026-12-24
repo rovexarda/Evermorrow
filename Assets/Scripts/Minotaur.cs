@@ -1,0 +1,139 @@
+using System.Collections;
+using UnityEngine;
+
+// A slow, tough night enemy. It winds up, charges in a straight line and swings its hammer at the end.
+// If the swing misses, or the charge ends at a wall, it stands stunned for a moment: the time to strike back.
+public class Minotaur : Skull
+{
+    [Header("Charge")]
+    [SerializeField] private float windupTime = 0.9f;
+    [SerializeField] private float chargeSpeed = 7f;
+    [SerializeField] private float chargeDistance = 6.5f;
+    [SerializeField] private float swingDistance = 1.2f;     // swings when the target is this close
+    [SerializeField] private float swingReach = 1.6f;        // hits the player within this distance
+    [SerializeField] private float stunTime = 2.2f;
+    [SerializeField] private float knockback = 0.25f;        // part of the usual push it takes
+    [SerializeField] private int swingFrame = 5;             // attack frames before this one are the wind-up
+
+    private static readonly Color WindupTint = new Color(1f, 0.62f, 0.55f);
+
+    private bool seesTarget;
+    private float nextLook;
+    private bool isCharging;
+    private bool isStanding;   // winding up or swinging
+
+    // Only starts a charge along a free way
+    protected override bool InReach(Vector2 target)
+    {
+        if (!base.InReach(target)) return false;
+        if (Time.time >= nextLook)
+        {
+            seesTarget = Vector2.Distance(target, body.position) <= swingDistance || NavGrid.Instance.ClearPath(Feet, target);
+            nextLook = Time.time + 0.15f;
+        }
+        return seesTarget;
+    }
+
+    private Vector2 Feet => body.position + feetOffset;
+
+    private static bool PlayerDead => GameManager.Instance != null && GameManager.Instance.IsDead;
+
+    // Stunned, winding up or swinging it stands like a rock: neither hits nor other enemies move it
+    private bool IsPlanted => IsStunned || isStanding;
+
+    protected override void FixedUpdate()
+    {
+        var wanted = IsPlanted ? RigidbodyConstraints2D.FreezeAll : RigidbodyConstraints2D.FreezeRotation;
+        if (body.constraints != wanted)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.constraints = wanted;
+        }
+        base.FixedUpdate();
+    }
+
+    protected override IEnumerator AttackMoves()
+    {
+        isStanding = true;
+        yield return ChargeAndSwing();
+        isStanding = isCharging = false;
+    }
+
+    private IEnumerator ChargeAndSwing()
+    {
+        // 1. the wind-up: hammer raised, eyes on the target
+        GameAudio.Play(a => a.minotaurGrowl);
+        for (float t = 0f; t < windupTime; t += Time.deltaTime)
+        {
+            if (IsStunned) { spriteRenderer.color = Color.white; yield break; }
+            spriteRenderer.sprite = attackFrames[Mathf.Min((int)(t / windupTime * swingFrame), swingFrame - 1)];
+            spriteRenderer.color = Color.Lerp(Color.white, WindupTint, t / windupTime);
+            FaceTo(Target().position.x - body.position.x);
+            yield return null;
+        }
+        spriteRenderer.color = Color.white;
+
+        // 2. the charge: the direction does not change any more
+        Vector2 direction = ((Vector2)Target().position - body.position).normalized;
+        bool hitWall = false;
+        isCharging = true;
+        isStanding = false;
+        yield return new WaitForFixedUpdate();   // the body is free to move again
+        for (float gone = 0f; gone < chargeDistance && !IsStunned && !PlayerDead;)
+        {
+            if (Vector2.Distance(Target().position, body.position) <= swingDistance) break;
+            if (!NavGrid.Instance.ClearPath(Feet, Feet + direction * 0.4f)) { hitWall = true; break; }
+
+            float step = chargeSpeed * SpeedFactor * Time.fixedDeltaTime;
+            body.MovePosition(body.position + direction * step);
+            gone += step;
+            spriteRenderer.sprite = runFrames[(int)(gone * 4f) % runFrames.Length];
+            yield return new WaitForFixedUpdate();
+        }
+        isCharging = false;
+        isStanding = true;
+        if (IsStunned || PlayerDead) yield break;
+
+        // 3. the hammer
+        float frameTime = 1f / framesPerSecond;
+        spriteRenderer.sprite = attackFrames[swingFrame];
+        yield return new WaitForSeconds(frameTime * 0.7f);
+        GameAudio.Play(a => a.hammerSlam);
+        spriteRenderer.sprite = attackFrames[swingFrame + 1];
+        bool hit = !hitWall && HitPlayer();
+        yield return new WaitForSeconds(frameTime);
+
+        if (hit || IsStunned)   // stunned already: a perfect parry
+        {
+            for (int i = swingFrame + 2; i < attackFrames.Length && !IsStunned; i++)
+            {
+                spriteRenderer.sprite = attackFrames[i];
+                yield return new WaitForSeconds(frameTime);
+            }
+            yield break;
+        }
+        spriteRenderer.sprite = attackFrames[swingFrame + 2];
+        yield return new WaitForSeconds(frameTime);
+        Stun(stunTime);
+    }
+
+    bool HitPlayer()
+    {
+        var player = PlayerController.Instance;
+        if (Decoy != null || player == null || GameManager.Instance == null) return false;
+        if (Vector2.Distance(player.transform.position, body.position) > swingReach) return false;
+        if (PlayerAbilities.Instance != null && PlayerAbilities.Instance.IsInvulnerable) return false;   // dashed away
+        GameManager.Instance.TakeDamage(attackDamage, body.position, this);
+        return true;
+    }
+
+    void FaceTo(float x) => spriteRenderer.flipX = x < 0f;
+
+    protected override void CountKill(GameManager gm) => gm.minotaursDefeated++;
+
+    // Too heavy to be pushed far, and not at all while it charges or stands planted
+    public override void Push(Vector2 from, float distance)
+    {
+        if (!isCharging && !IsPlanted) base.Push(from, distance * knockback);
+    }
+}

@@ -1,0 +1,210 @@
+# Japanese texts of the game. One per line:  English text = Japanese text
+# The English side must be exactly the text in the game. {0} and {1} are numbers the game fills in, \n is a new line.
+# After using a new Japanese character here, run ArtSource/Fonts/make_japanese.py and AgentScripts/JapaneseFontBuilder.cs.
+
+# Language button in the settings (shows the current language)
+English = 日本語
+Language = 言語
+
+# Menus
+Play = プレイ
+Controls = 操作方法
+Settings = 設定
+Quit = 終了
+Volume = 音量
+Credits\nSheep sounds: Friendly Free Sounds (YouTube) = クレジット\n羊の声：Friendly Free Sounds (YouTube)
+Paused = 一時停止
+Resume = 再開
+Main Menu = タイトルへ
+Esc to Resume = Escで再開
+Leave Run? = やめますか？
+Your progress will be lost. = ここまでの進行は失われます。
+Cancel = 戻る
+Leave = やめる
+
+# Controls window
+Move = 移動
+Space (hold) = Space（長押し）
+Chop trees, mine gold = 木を切る、金を掘る
+Left click = 左クリック
+Knife by day, sword by night = 昼はナイフ、夜は剣
+Right click (hold) = 右クリック（長押し）
+Shield at night = 夜は盾
+Pause = 一時停止
+
+# Day and night
+Day {0} = {0}日目
+Night {0} = {0}日目の夜
+
+# Dusk camp and shop
+Dusk Camp = 夕暮れの野営地
+End of Day {0} = {0}日目の終わり
+Resources = 資源
+Warrior = 戦士
+{0}  >  +{1} HP = {0}  >  体力 +{1}
+Shop = 店
+Start Night = 夜を始める
+Archer Tower = 弓兵の塔
+Shoots enemies that come near = 近づく敵に矢を放つ
+Buy = 買う
+You choose where to build it = 建てる場所は自分で選べる
+WASD: Move the map      Left Click: Build      Esc: Cancel = WASD：地図を動かす      左クリック：建てる      Esc：やめる
+Click: Look there      Circle: Arrow range = クリック：そこを見る      円：矢の射程
+
+# Sunrise and death
+Night {0} Survived = {0}日目の夜を越えた
+{0} defeated = {0}体撃破
+{0} health = 体力 {0}
+Level {0} = レベル {0}
+Level Up! = レベルアップ！
+Start Day = 朝を迎える
+You Died = 力尽きた
+Enemies defeated: {0} = 倒した敵：{0}
+Try Again = もう一度
+
+# Tutorial
+Day: gather = 昼：集める
+Night: fight = 夜：戦う
+Press any key or click to continue = 何かキーを押すかクリックで続ける
+Move the worker with WASD = WASDで働き手を動かす
+Stand next to a tree or a gold rock and hold SPACE to chop wood and mine gold = 木や金の岩のそばでSPACEを押し続けると、\n木を切り、金を掘る
+Left click a sheep to hit it. It drops meat = 左クリックで羊をたたくと、肉を落とす
+When the sun sets, the camp opens: meat heals you, gold buys archer towers = 日が沈むと野営地が開く。肉で体力を回復し、金で弓兵の塔を買える
+Move the warrior with WASD = WASDで戦士を動かす
+Left click to swing your sword. Keep clicking for a combo = 左クリックで剣を振る。続けて押すとコンボになる
+Hold right click to raise your shield and block = 右クリックを押し続けると、盾を構えて攻撃を防ぐ
+Enemies come out of the dark. Your archer towers shoot them = 敵は闇の中から現れる。弓兵の塔が敵を射つ
+Survive until sunrise. Enemies give XP, and every level up lets you pick a power card = 日の出まで生き残ろう。敵を倒すとXPが入り、レベルが上がるたびに力のカードを選べる
+
+# Level-up screen
+LEVEL {0}! = レベル {0}！
+Choose a power = 力を一つ選ぼう
+Press 1 / 2 / 3 or click = 1 / 2 / 3 キーかクリックで選択
+NEW KEY: {0} = 新しいキー：{0}
+COMMON = コモン
+RARE = レア
+EPIC = エピック
+
+# Cards: sword
+Wide Arc = 大振り
+Sword reach +35%. Hit more enemies per swing. = 剣の届く範囲+35%。一振りでより多くの敵に当たる。
+Sword reach +70% in total. = 剣の届く範囲が合計+70%。
+Sword reach +105% in total. = 剣の届く範囲が合計+105%。
+Third Edge = 三の太刀
+Your combo gets a third hit: 45 damage and a big push. = コンボに三撃目が加わる。45ダメージを与え、大きく押し飛ばす。
+The third hit deals 60 damage. = 三撃目が60ダメージになる。
+Vampiric Edge = 吸血の刃
+Every 3rd kill heals you 5 health. = 敵を3体倒すごとに\n体力が5回復する。
+Leap Slam = 跳躍撃
+Press E to leap and slam. 55 damage around you. = Eキーで跳び上がり、地面を\nたたく。周囲に55ダメージ。
+Whirlwind = 旋風
+The second hit of your combo spins and hits all around you. = コンボの二撃目が回転斬りになり、周囲の敵すべてに当たる。
+Sword Wave = 剣の波動
+The second hit of your combo sends a wave forward: 20 damage. = コンボの二撃目が前方に波動を放つ。20ダメージ。
+Momentum = 勢い
+Each kill gives +10% damage, up to +50%. Lost when you get hit. = 敵を倒すごとにダメージ+10%、最大+50%。攻撃を受けると消える。
+Bone Burst = 骨爆発
+Defeated enemies burst and deal 15 damage around them. = 倒した敵が爆発し、周囲に15ダメージを与える。
+Glass Blade = ガラスの剣
++60% sword damage, but -30 max health. = 剣のダメージ+60%。ただし最大体力-30。
+Berserk Blood = 狂戦士の血
+Below half health: +50% damage and faster swings. = 体力が半分を切ると、ダメージ+50%、剣も速くなる。
+
+# Cards: shield
+Perfect Parry = 完全な受け流し
+Raise the shield just before a hit: no damage, the enemy is stunned. = 攻撃の直前に盾を構えると、ダメージを受けず、敵が気絶する。
+Spiked Rim = トゲの盾
+Blocked hits deal 18 damage back and push the enemy away. = 防いだ攻撃が18ダメージを返し、敵を押しのける。
+Blocked hits deal 30 damage back. = 防いだ攻撃が30ダメージを返す。
+Blocked hits deal 42 damage back. = 防いだ攻撃が42ダメージを返す。
+Iron Wall = 鉄壁
+The shield costs 4 less energy per second. Walk faster with it. = 盾のエネルギー消費が毎秒4減る。盾を構えたまま速く歩ける。
+The shield costs 8 less energy. Walk even faster. = 盾のエネルギー消費が8減る。さらに速く歩ける。
+The shield costs 12 less energy. Walk even faster. = 盾のエネルギー消費が12減る。さらに速く歩ける。
+Shield Bash = 盾打ち
+Lower the shield to bash: 15 damage and a big push in front. = 盾を下ろすと前方を打つ。15ダメージを与え、大きく押し飛ばす。
+Shield Bash deals 25 damage. = 盾打ちが25ダメージになる。
+Stored Anger = ためた怒り
+Damage you block is added twice to your next sword hit. = 防いだダメージの2倍が、次の剣の一撃に加わる。
+Full Guard = 全方位の守り
+The shield also blocks 60% of hits from behind. = 盾が背後からの攻撃も60%防ぐ。
+Bulldozer = ブルドーザー
+Walk with the shield up to push enemies out of your way. = 盾を構えて歩くと、行く手の敵を押しのける。
+
+# Cards: movement
+Shadow Dash = 影のダッシュ
+Press Shift to dash. No damage while dashing. = Shiftキーでダッシュ。ダッシュ中はダメージを受けない。
+Ghost Blade = 幽霊の刃
+Your dash cuts every enemy you pass through: 30 damage. = ダッシュで通り抜けた敵をすべて斬る。30ダメージ。
+Decoy = おとり
+Dashing leaves a shadow. Enemies attack it for 2 seconds. = ダッシュすると影が残り、敵は2秒間それを攻撃する。
+Fleet Foot = 俊足
+Move speed +0.7, day and night. = 昼も夜も移動速度+0.7。
+Move speed +1.4 in total. = 移動速度が合計+1.4。
+Move speed +2.1 in total. = 移動速度が合計+2.1。
+Trail of Embers = 残り火の道
+At night you leave burning embers behind: 8 damage per second. = 夜、歩いた跡に残り火を落とす。毎秒8ダメージ。
+Embers burn for 14 damage per second. = 残り火が毎秒14ダメージになる。
+Hit and Run = 一撃離脱
+Each kill makes you 30% faster for 2 seconds. = 敵を倒すたびに\n2秒間30%速くなる。
+War Cry = 雄たけび
+Press Q to shout. Nearby enemies run away for 2 seconds. = Qキーで叫ぶ。近くの敵が2秒間逃げ出す。
+
+# Cards: health and energy
+Second Wind = 起死回生
+Once a night, below 25% health: heal 30 and push enemies away. = 一晩に一度、体力が25%を切ると30回復し、敵を押しのける。
+Battle Adrenaline = 戦いの高ぶり
+Energy fills 2 faster. Each kill gives 8 energy. = エネルギーの回復が2速くなる。敵を倒すたびに8回復。
+Energy fills 4 faster. Each kill gives 16 energy. = エネルギーの回復が4速くなる。敵を倒すたびに16回復。
+Energy fills 6 faster. Each kill gives 24 energy. = エネルギーの回復が6速くなる。敵を倒すたびに24回復。
+Tough Hide = 厚い皮
+Max health +25, healed right away. = 最大体力+25。\n増えた分はすぐ回復する。
+Max health +25 again. = 最大体力がさらに+25。
+Phoenix Feather = 不死鳥の羽根
+The first time you die, you rise again with 50 health. = 最初に倒れたとき、\n体力50で復活する。
+Hearty Meal = ごちそう
+At camp, 5 meat heals 20 health instead of 10. = 野営地で肉5個の回復量が10から20になる。
+Morning Armor = 夜の鎧
+Each night starts with 25 armor that takes hits for you. = 毎晩、攻撃を肩代わりする鎧25を持って始まる。
+Each night starts with 40 armor. = 毎晩、鎧40を持って始まる。
+
+# Cards: towers
+Captain = 隊長
+Towers near you shoot twice as fast. = 近くの塔が2倍の速さで矢を射つ。
+Marked Prey = 印のついた獲物
+Enemies hit by your sword take +50% arrow damage for 3 seconds. = 剣を当てた敵は3秒間、矢のダメージが+50%になる。
+Fire Arrows = 火の矢
+Every 5th arrow explodes: 20 damage around the target. = 5本ごとに矢が爆発し、まわりに20ダメージ。
+Master Builder = 建築の達人
+Each new tower costs 1.3 times more, not 1.5. = 塔の値上がりが\n1.5倍から1.3倍になる。
+Split Shot = 分かれ矢
+Towers shoot one more arrow at another enemy. = 塔が別の敵にも矢をもう1本射つ。
+Towers shoot two more arrows. = 塔が矢をさらに2本多く射つ。
+Frost Arrows = 氷の矢
+Arrows slow enemies by 40% for 2 seconds. = 矢が当たった敵は\n2秒間、40%遅くなる。
+Arrows slow enemies by 55%. = 矢が当たった敵は55%遅くなる。
+War Drum = 戦太鼓
+Towers shoot 18% faster and reach 1 farther. = 塔の射つ速さ+18%、射程+1。
+Towers shoot faster and reach farther again. = 塔の射つ速さと射程が\nさらに上がる。
+Beacon Repair = 塔の癒やし
+Near a tower you heal 2 health and 5 energy per second. = 塔の近くで毎秒、体力2とエネルギー5が回復する。
+
+# Cards: day work
+Early Bird = 早起き
+The day lasts 20 seconds longer. = 昼が20秒長くなる。
+The day lasts 40 seconds longer in total. = 昼が合計40秒長くなる。
+Lumberjack = 木こり
+The last chop of a tree gives 3 extra wood. = 木を切り倒すと、木材が3つ多く手に入る。
+Double Yield = 二倍の収穫
+Chopping and mining: 50% chance of 1 extra. = 木や金を集めるとき、50%の確率で1つ多く手に入る。
+75% chance of 1 extra. = 75%の確率で1つ多く手に入る。
+Always 1 extra. = いつも1つ多く手に入る。
+Sharp Tools = 鋭い道具
+Chop and mine 30% faster. = 木を切り、金を掘る速さ+30%。
+Chop and mine 60% faster in total. = 木を切り、金を掘る速さが合計+60%。
+Butcher's Haul = 肉屋の取り分
+Sheep give 2 more meat and run away slower. = 羊の肉が2つ増え、\n逃げ足も遅くなる。
+Sheep give 4 more meat in total. = 羊の肉が合計4つ増える。
+Spoils of War = 戦利品
+Defeated enemies have a 35% chance to drop 3 gold. = 倒した敵が\n35%の確率で金を3つ落とす。
+50% chance to drop 3 gold. = 50%の確率で金を3つ落とす。

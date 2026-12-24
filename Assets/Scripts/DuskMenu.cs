@@ -73,7 +73,7 @@ public class DuskMenu : MonoBehaviour
 
         // the table fills the whole screen, whatever the resolution
         fullSize = ((RectTransform)window.parent).rect.size - screenMargin * 2f;
-        subtitle.text = $"End of Day {cycle.Day}";
+        subtitle.text = Localization.T("End of Day {0}", cycle.Day);
 
         RefreshCamp();
 
@@ -117,7 +117,7 @@ public class DuskMenu : MonoBehaviour
         healthFill.fillAmount = (float)gm.currentHealth / gm.maxHealth;
         healthText.text = $"{gm.currentHealth}/{gm.maxHealth}";
 
-        healCostText.text = $"{healMeatCost}  >  +{HealAmount} HP";   // e.g. "5  >  +10 HP"
+        healCostText.text = Localization.T("{0}  >  +{1} HP", healMeatCost, HealAmount);   // e.g. "5  >  +10 HP"
         healButton.interactable = CanHeal(gm);                        // grey when no meat or full health
     }
 

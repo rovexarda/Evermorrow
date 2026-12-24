@@ -1,0 +1,210 @@
+# Turkish texts of the game. One per line:  English text = Turkish text
+# The English side must be exactly the text in the game. {0} and {1} are numbers the game fills in, \n is a new line.
+
+# Language button in the settings (shows the current language)
+English = Türkçe
+Language = Dil
+
+# Menus
+Play = Oyna
+Controls = Kontroller
+Settings = Ayarlar
+Quit = Çıkış
+Volume = Ses
+{0}% = %{0}
+Credits\nSheep sounds: Friendly Free Sounds (YouTube) = Emeği Geçenler\nKoyun sesleri: Friendly Free Sounds (YouTube)
+Paused = Duraklatıldı
+Resume = Devam Et
+Main Menu = Ana Menü
+Esc to Resume = Devam etmek için Esc
+Leave Run? = Çıkılsın mı?
+Your progress will be lost. = İlerlemen kaybolacak.
+Cancel = Vazgeç
+Leave = Çık
+
+# Controls window
+Move = Hareket et
+Space (hold) = Space (basılı tut)
+Chop trees, mine gold = Ağaç kes, altın kaz
+Left click = Sol tık
+Knife by day, sword by night = Gündüz bıçak, gece kılıç
+Right click (hold) = Sağ tık (basılı tut)
+Shield at night = Gece kalkan
+Pause = Duraklat
+
+# Day and night
+Day {0} = Gün {0}
+Night {0} = Gece {0}
+
+# Dusk camp and shop
+Dusk Camp = Akşam Kampı
+End of Day {0} = Gün {0} Sonu
+Resources = Kaynaklar
+Warrior = Savaşçı
+{0}  >  +{1} HP = {0}  >  +{1} Can
+Shop = Dükkân
+Start Night = Geceye Geç
+Archer Tower = Okçu Kulesi
+Shoots enemies that come near = Yaklaşan düşmanlara ok atar
+Buy = Al
+You choose where to build it = Yerini sen seçersin
+WASD: Move the map      Left Click: Build      Esc: Cancel = WASD: Haritayı kaydır      Sol Tık: İnşa et      Esc: Vazgeç
+Click: Look there      Circle: Arrow range = Tık: Oraya bak      Daire: Ok menzili
+
+# Sunrise and death
+Night {0} Survived = Gece {0} Atlatıldı
+{0} defeated = {0} yenildi
+{0} health = {0} can
+Level {0} = Seviye {0}
+Level Up! = Seviye Atladın!
+Start Day = Güne Başla
+You Died = Öldün
+Enemies defeated: {0} = Yenilen düşman: {0}
+Try Again = Tekrar Dene
+
+# Tutorial
+Day: gather = Gündüz: topla
+Night: fight = Gece: savaş
+Press any key or click to continue = Devam etmek için bir tuşa bas ya da tıkla
+Move the worker with WASD = İşçiyi WASD ile hareket ettir
+Stand next to a tree or a gold rock and hold SPACE to chop wood and mine gold = Ağaç kesmek ve altın kazmak için yanlarında dur, SPACE tuşunu basılı tut
+Left click a sheep to hit it. It drops meat = Koyuna vurmak için sol tıkla. Et düşürür
+When the sun sets, the camp opens: meat heals you, gold buys archer towers = Güneş batınca kamp açılır: et canını doldurur, altınla okçu kulesi alırsın
+Move the warrior with WASD = Savaşçıyı WASD ile hareket ettir
+Left click to swing your sword. Keep clicking for a combo = Sol tıkla kılıç savur. Kombo için tıklamaya devam et
+Hold right click to raise your shield and block = Kalkanı kaldırmak için sağ tıkı basılı tut
+Enemies come out of the dark. Your archer towers shoot them = Düşmanlar karanlıktan gelir. Okçu kulelerin onlara ok atar
+Survive until sunrise. Enemies give XP, and every level up lets you pick a power card = Gün doğana kadar hayatta kal. Düşmanlar XP verir, her seviyede bir güç kartı seçersin
+
+# Level-up screen
+LEVEL {0}! = SEVİYE {0}!
+Choose a power = Bir güç seç
+Press 1 / 2 / 3 or click = 1 / 2 / 3 tuşuna bas ya da tıkla
+NEW KEY: {0} = YENİ TUŞ: {0}
+COMMON = YAYGIN
+RARE = NADİR
+EPIC = DESTANSI
+
+# Cards: sword
+Wide Arc = Geniş Savuruş
+Sword reach +35%. Hit more enemies per swing. = Kılıç menzili +%35. Her savuruşta daha çok düşmana vur.
+Sword reach +70% in total. = Kılıç menzili toplam +%70.
+Sword reach +105% in total. = Kılıç menzili toplam +%105.
+Third Edge = Üçüncü Darbe
+Your combo gets a third hit: 45 damage and a big push. = Kombona üçüncü vuruş eklenir: 45 hasar ve güçlü itiş.
+The third hit deals 60 damage. = Üçüncü vuruş 60 hasar verir.
+Vampiric Edge = Vampir Kılıcı
+Every 3rd kill heals you 5 health. = Her 3. öldürmede 5 can kazanırsın.
+Leap Slam = Sıçrayıp Çak
+Press E to leap and slam. 55 damage around you. = E ile sıçrayıp yere çak. Çevrene 55 hasar.
+Whirlwind = Kasırga
+The second hit of your combo spins and hits all around you. = Kombonun ikinci vuruşu döner ve çevrendeki herkese vurur.
+Sword Wave = Kılıç Dalgası
+The second hit of your combo sends a wave forward: 20 damage. = Kombonun ikinci vuruşu ileri bir dalga yollar: 20 hasar.
+Momentum = İvme
+Each kill gives +10% damage, up to +50%. Lost when you get hit. = Her öldürme +%10 hasar verir, en çok +%50. Darbe alınca sıfırlanır.
+Bone Burst = Kemik Patlaması
+Defeated enemies burst and deal 15 damage around them. = Yenilen düşmanlar patlar ve çevresine 15 hasar verir.
+Glass Blade = Cam Kılıç
++60% sword damage, but -30 max health. = +%60 kılıç hasarı, ama -30 azami can.
+Berserk Blood = Çılgın Kan
+Below half health: +50% damage and faster swings. = Canın yarının altındayken: +%50 hasar ve daha hızlı savuruş.
+
+# Cards: shield
+Perfect Parry = Kusursuz Savuşturma
+Raise the shield just before a hit: no damage, the enemy is stunned. = Kalkanı darbeden hemen önce kaldır: hasar almazsın, düşman sersemler.
+Spiked Rim = Dikenli Kalkan
+Blocked hits deal 18 damage back and push the enemy away. = Engellenen darbeler 18 hasar geri verir ve düşmanı iter.
+Blocked hits deal 30 damage back. = Engellenen darbeler 30 hasar geri verir.
+Blocked hits deal 42 damage back. = Engellenen darbeler 42 hasar geri verir.
+Iron Wall = Demir Duvar
+The shield costs 4 less energy per second. Walk faster with it. = Kalkan saniyede 4 daha az enerji harcar. Kalkanla daha hızlı yürürsün.
+The shield costs 8 less energy. Walk even faster. = Kalkan 8 daha az enerji harcar. Daha da hızlı yürürsün.
+The shield costs 12 less energy. Walk even faster. = Kalkan 12 daha az enerji harcar. Daha da hızlı yürürsün.
+Shield Bash = Kalkan Darbesi
+Lower the shield to bash: 15 damage and a big push in front. = Kalkanı indirince darbe vurur: önüne 15 hasar ve güçlü itiş.
+Shield Bash deals 25 damage. = Kalkan Darbesi 25 hasar verir.
+Stored Anger = Biriken Öfke
+Damage you block is added twice to your next sword hit. = Engellediğin hasarın iki katı sonraki kılıç vuruşuna eklenir.
+Full Guard = Tam Koruma
+The shield also blocks 60% of hits from behind. = Kalkan arkadan gelen darbelerin de %60'ını engeller.
+Bulldozer = Buldozer
+Walk with the shield up to push enemies out of your way. = Kalkan havada yürüyerek düşmanları yolundan it.
+
+# Cards: movement
+Shadow Dash = Gölge Atılışı
+Press Shift to dash. No damage while dashing. = Shift ile atıl. Atılırken hasar almazsın.
+Ghost Blade = Hayalet Kılıç
+Your dash cuts every enemy you pass through: 30 damage. = Atılışın içinden geçtiğin her düşmanı keser: 30 hasar.
+Decoy = Yem
+Dashing leaves a shadow. Enemies attack it for 2 seconds. = Atılınca bir gölge bırakırsın. Düşmanlar 2 saniye ona saldırır.
+Fleet Foot = Çevik Ayak
+Move speed +0.7, day and night. = Hareket hızı +0,7, gece gündüz.
+Move speed +1.4 in total. = Hareket hızı toplam +1,4.
+Move speed +2.1 in total. = Hareket hızı toplam +2,1.
+Trail of Embers = Kor İzi
+At night you leave burning embers behind: 8 damage per second. = Gece arkanda yanan korlar bırakırsın: saniyede 8 hasar.
+Embers burn for 14 damage per second. = Korlar saniyede 14 hasar verir.
+Hit and Run = Vur Kaç
+Each kill makes you 30% faster for 2 seconds. = Her öldürme seni 2 saniye %30 hızlandırır.
+War Cry = Savaş Narası
+Press Q to shout. Nearby enemies run away for 2 seconds. = Q ile nara at. Yakındaki düşmanlar 2 saniye kaçar.
+
+# Cards: health and energy
+Second Wind = İkinci Nefes
+Once a night, below 25% health: heal 30 and push enemies away. = Gecede bir kez, can %25'in altındayken: 30 can kazan ve düşmanları it.
+Battle Adrenaline = Savaş Adrenalini
+Energy fills 2 faster. Each kill gives 8 energy. = Enerji 2 daha hızlı dolar. Her öldürme 8 enerji verir.
+Energy fills 4 faster. Each kill gives 16 energy. = Enerji 4 daha hızlı dolar. Her öldürme 16 enerji verir.
+Energy fills 6 faster. Each kill gives 24 energy. = Enerji 6 daha hızlı dolar. Her öldürme 24 enerji verir.
+Tough Hide = Kalın Deri
+Max health +25, healed right away. = Azami can +25, hemen dolar.
+Max health +25 again. = Azami can yine +25.
+Phoenix Feather = Anka Tüyü
+The first time you die, you rise again with 50 health. = İlk ölümünde 50 canla yeniden dirilirsin.
+Hearty Meal = Doyurucu Yemek
+At camp, 5 meat heals 20 health instead of 10. = Kampta 5 et, 10 yerine 20 can verir.
+Morning Armor = Gece Zırhı
+Each night starts with 25 armor that takes hits for you. = Her geceye, darbeleri senin yerine alan 25 zırhla başlarsın.
+Each night starts with 40 armor. = Her geceye 40 zırhla başlarsın.
+
+# Cards: towers
+Captain = Kaptan
+Towers near you shoot twice as fast. = Yakınındaki kuleler iki kat hızlı ateş eder.
+Marked Prey = İşaretli Av
+Enemies hit by your sword take +50% arrow damage for 3 seconds. = Kılıcınla vurduğun düşmanlar 3 saniye +%50 ok hasarı alır.
+Fire Arrows = Ateşli Oklar
+Every 5th arrow explodes: 20 damage around the target. = Her 5. ok patlar: hedefin çevresine 20 hasar.
+Master Builder = Usta Mimar
+Each new tower costs 1.3 times more, not 1.5. = Her yeni kule 1,5 değil, 1,3 kat pahalanır.
+Split Shot = Çoklu Atış
+Towers shoot one more arrow at another enemy. = Kuleler başka bir düşmana bir ok daha atar.
+Towers shoot two more arrows. = Kuleler iki ok daha atar.
+Frost Arrows = Buz Okları
+Arrows slow enemies by 40% for 2 seconds. = Oklar düşmanları 2 saniye %40 yavaşlatır.
+Arrows slow enemies by 55%. = Oklar düşmanları %55 yavaşlatır.
+War Drum = Savaş Davulu
+Towers shoot 18% faster and reach 1 farther. = Kuleler %18 daha hızlı atar, menzilleri 1 artar.
+Towers shoot faster and reach farther again. = Kuleler yine daha hızlı ve daha uzağa atar.
+Beacon Repair = Kule Şifası
+Near a tower you heal 2 health and 5 energy per second. = Kule yakınında saniyede 2 can ve 5 enerji kazanırsın.
+
+# Cards: day work
+Early Bird = Erkenci Kuş
+The day lasts 20 seconds longer. = Gündüz 20 saniye uzar.
+The day lasts 40 seconds longer in total. = Gündüz toplam 40 saniye uzar.
+Lumberjack = Oduncu
+The last chop of a tree gives 3 extra wood. = Ağacın son darbesi 3 odun fazla verir.
+Double Yield = Çifte Ürün
+Chopping and mining: 50% chance of 1 extra. = Kesip kazarken: %50 ihtimalle 1 fazla.
+75% chance of 1 extra. = %75 ihtimalle 1 fazla.
+Always 1 extra. = Her zaman 1 fazla.
+Sharp Tools = Keskin Aletler
+Chop and mine 30% faster. = %30 daha hızlı kes ve kaz.
+Chop and mine 60% faster in total. = Toplam %60 daha hızlı kes ve kaz.
+Butcher's Haul = Kasap Payı
+Sheep give 2 more meat and run away slower. = Koyunlar 2 et fazla verir ve daha yavaş kaçar.
+Sheep give 4 more meat in total. = Koyunlar toplam 4 et fazla verir.
+Spoils of War = Savaş Ganimeti
+Defeated enemies have a 35% chance to drop 3 gold. = Yenilen düşmanlar %35 ihtimalle 3 altın düşürür.
+50% chance to drop 3 gold. = %50 ihtimalle 3 altın düşürürler.

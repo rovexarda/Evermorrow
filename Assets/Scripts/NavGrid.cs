@@ -119,7 +119,7 @@ public class NavGrid : MonoBehaviour
     {
         Vector2Int start = CellOf(target);
         if (!Inside(start)) return;
-        if (!Open(start)) start = NearestOpen(start);
+        if (!Open(start)) start = NearestOpen(start, target);
         if (start == fieldTarget && Time.time < nextRefresh) return;
         fieldTarget = start;
         nextRefresh = Time.time + RefreshTime;
@@ -152,16 +152,40 @@ public class NavGrid : MonoBehaviour
         }
     }
 
-    Vector2Int NearestOpen(Vector2Int c)
+    // The closest open cell on the same side of the walls as 'target' (not across a cliff edge)
+    Vector2Int NearestOpen(Vector2Int c, Vector2 target)
     {
-        for (int r = 1; r < 6; r++)
-            for (int dy = -r; dy <= r; dy++)
-                for (int dx = -r; dx <= r; dx++)
-                {
-                    var n = new Vector2Int(c.x + dx, c.y + dy);
-                    if (Open(n)) return n;
-                }
-        return c;
+        Vector2Int best = c;
+        float bestDistance = float.MaxValue;
+        for (int dy = -5; dy <= 5; dy++)
+            for (int dx = -5; dx <= 5; dx++)
+            {
+                var n = new Vector2Int(c.x + dx, c.y + dy);
+                if (!Open(n)) continue;
+                float d = (CellCenter(n.x, n.y) - target).sqrMagnitude;
+                if (d >= bestDistance || WallBetween(target, CellCenter(n.x, n.y))) continue;
+                bestDistance = d;
+                best = n;
+            }
+        return best;
+    }
+
+    // True when something solid stands on the line from 'a' to 'b'
+    public bool WallBetween(Vector2 a, Vector2 b)
+    {
+        int count = Physics2D.Linecast(a, b, solidFilter, castBuffer);
+        for (int i = 0; i < count; i++)
+            if (IsSolid(castBuffer[i].collider)) return true;
+        return false;
+    }
+
+    // True when a Skull standing at 'from' can walk to 'target' (false inside closed-off high ground)
+    public bool CanReach(Vector2 from, Vector2 target)
+    {
+        if (!built) Build();
+        RefreshField(target);
+        Vector2Int cell = CellOf(from);
+        return Open(cell) && distance[cell.y * width + cell.x] != Unreached;
     }
 
     // True when a body of the Skull's size can walk straight from 'from' to 'to'
