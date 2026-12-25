@@ -199,12 +199,19 @@ MonoBehaviour:
   - {fileID: -726809965, guid: 37a79a5b17483c44ab58d36bcd1f8606, type: 3}
   - {fileID: 1151662676, guid: 37a79a5b17483c44ab58d36bcd1f8606, type: 3}
   - {fileID: 997477813, guid: 37a79a5b17483c44ab58d36bcd1f8606, type: 3}
+  stunFrames: []
   hitBits:
   - {fileID: -1154210970, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
   - {fileID: -2082165828, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
   - {fileID: -2003191252, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
   - {fileID: -556054774, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
   - {fileID: 578362928, guid: 7de2c982985f2744aabd4e4fc3f16aeb, type: 3}
+  hitPieces:
+  - {fileID: 1045045094, guid: bc1e8a1eb4516394584d4efa481de2a7, type: 3}
+  - {fileID: -1076796745, guid: bc1e8a1eb4516394584d4efa481de2a7, type: 3}
+  - {fileID: -1807642553, guid: bc1e8a1eb4516394584d4efa481de2a7, type: 3}
+  hitMaterial: 0
+  numberHeight: 1.2
   framesPerSecond: 10
   health: 50
   moveSpeed: 1.8

@@ -8,7 +8,7 @@ public class SpriteBits : MonoBehaviour
     static readonly Dictionary<string, Sprite[]> sheets = new Dictionary<string, Sprite[]>();
 
     Vector2 velocity;
-    float gravity, life, age, phase;
+    float gravity, life, age, phase, spin;
     bool flutter;
     SpriteRenderer sr;
 
@@ -24,7 +24,7 @@ public class SpriteBits : MonoBehaviour
 
     public static int FrameIndex(string name) => int.Parse(name.Substring(name.LastIndexOf('_') + 1));
 
-    public static void Spawn(SpriteRenderer near, Sprite sprite, Vector2 at, Vector2 velocity, float gravity, float life, bool flutter = false, float size = 1f)
+    public static void Spawn(SpriteRenderer near, Sprite sprite, Vector2 at, Vector2 velocity, float gravity, float life, bool flutter = false, float size = 1f, float spin = 0f)
     {
         var go = new GameObject("SpriteBit");
         go.transform.position = at;
@@ -39,6 +39,7 @@ public class SpriteBits : MonoBehaviour
         bit.gravity = gravity;
         bit.life = life;
         bit.flutter = flutter;
+        bit.spin = spin;
         bit.phase = Random.value * 6f;
     }
 
@@ -50,6 +51,7 @@ public class SpriteBits : MonoBehaviour
         velocity *= 1f - 1.5f * dt;
         Vector2 sway = flutter ? new Vector2(Mathf.Sin((age + phase) * 9f) * 0.6f, 0f) : Vector2.zero;
         transform.position += (Vector3)((velocity + sway) * dt);
+        if (spin != 0f) transform.Rotate(0f, 0f, spin * dt);
         Color c = sr.color;
         c.a = 1f - Mathf.Clamp01((age - life * 0.5f) / (life * 0.5f));
         sr.color = c;

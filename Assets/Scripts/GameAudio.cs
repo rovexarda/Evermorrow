@@ -26,8 +26,10 @@ public class GameAudio : MonoBehaviour
 
     [Header("Night")]
     public Sound sword;
+    public Sound hitThud;             // the weight under every hit of the player
     public Sound shield;
     public Sound playerHurt;
+    public Sound heartbeat;
     public Sound skullSwing;
     public Sound skullHit;
     public Sound skullDie;

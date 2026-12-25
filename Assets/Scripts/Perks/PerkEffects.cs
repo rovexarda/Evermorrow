@@ -16,15 +16,17 @@ public static class Fx
     }
 
     // Plays the frames once, then disappears
-    public static void Play(Sprite[] frames, Vector2 position, float fps, float scale)
+    public static SpriteRenderer Play(Sprite[] frames, Vector2 position, float fps, float scale, bool flip = false)
     {
-        if (frames == null || frames.Length == 0) return;
+        if (frames == null || frames.Length == 0) return null;
         var go = new GameObject("Fx");
         go.transform.position = position;
         go.transform.localScale = Vector3.one * scale;
         var r = go.AddComponent<SpriteRenderer>();
+        r.flipX = flip;
         Layer(r, 5);
         go.AddComponent<FrameFx>().Init(frames, fps);
+        return r;
     }
 
     // A circle that grows and fades

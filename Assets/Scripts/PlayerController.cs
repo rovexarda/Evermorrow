@@ -29,11 +29,23 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float attackRadius = 1.1f;
     [SerializeField] private float attackDistance = 0.8f;
     [SerializeField] private float hitDelay = 0.18f;          // when the sword lands
-    [SerializeField] private float hitStopDuration = 0.08f;
+    [SerializeField] private float[] hitStops = { 0.06f, 0.1f, 0.13f };    // how long the 1st, 2nd and 3rd hit stop the game
+    [SerializeField] private float killHitStopBonus = 0.05f;   // a deadly hit stops the game a bit longer
+    [SerializeField] private float[] hitPush = { 0.45f, 0.8f, 1.4f };     // knockback of the 1st, 2nd and 3rd hit
+    [SerializeField] private float[] hitShake = { 0.09f, 0.15f, 0.22f };  // camera shake, in world units
+    [SerializeField] private float[] hitStagger = { 0.55f, 0.7f, 0.9f };  // how long the enemy cannot act
+    [SerializeField] private Sprite[] hitFlash;                 // drawn where the sword lands
+    [SerializeField] private Sprite[] slashArc;                 // bright arc behind the falling blade
+    [SerializeField] private Sprite[] slashArcUp;               // behind the rising blade of the 2nd hit
+    [SerializeField] private float[] slashSize = { 1f, 1.2f, 1.35f };     // of the 1st, 2nd and 3rd hit
+    [SerializeField] private float lungeDistance = 0.22f;      // a small step into every swing
+    [SerializeField] private float lungeTime = 0.12f;
+    [SerializeField] private float clickMemory = 0.2f;         // a click just before the next swing is possible still counts
 
     [Header("Taking Damage")]
     [SerializeField] private float hurtHitStopDuration = 0.1f;
     [SerializeField] private float blockHitStopDuration = 0.05f;
+    [SerializeField] private float hurtShake = 0.25f;
     [SerializeField] private float hurtDuration = 0.33f;      // length of the hurt animation
 
     [Header("Slowdown While Attacking")]
@@ -56,7 +68,9 @@ public class PlayerController : MonoBehaviour
     private float nextStepTime;
     private float hurtEndTime;
     private bool isSwinging;          // the sword has not landed yet
+    private int swingHit;             // the 1st, 2nd or 3rd hit of the combo
     private bool hurtAfterSwing;
+    private float clickTime = -10f;
 
     void Awake()
     {
@@ -139,8 +153,10 @@ public class PlayerController : MonoBehaviour
             comboStep = 0;
         }
 
-        if (CanFight && Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0)) clickTime = Time.time;
+        if (CanFight && Time.time - clickTime <= clickMemory && CanSwing)
         {
+            clickTime = -10f;
             Attack();
         }
     }
@@ -164,6 +180,7 @@ public class PlayerController : MonoBehaviour
             currentSpeed = speed * attackSpeedMultiplier;
 
         Vector2 newPosition = rb.position + moveDirection * currentSpeed * Time.fixedDeltaTime;
+        if (Time.time - lastAttackTime < lungeTime) newPosition += (FacingLeft ? Vector2.left : Vector2.right) * (lungeDistance / lungeTime * Time.fixedDeltaTime);
         newPosition.x = Mathf.Clamp(newPosition.x, minBounds.x, maxBounds.x);
         newPosition.y = Mathf.Clamp(newPosition.y, minBounds.y, maxBounds.y);
         rb.MovePosition(newPosition);
@@ -189,6 +206,7 @@ public class PlayerController : MonoBehaviour
     {
         if (HitStop.Instance != null)
             HitStop.Instance.Play(blocked ? blockHitStopDuration : hurtHitStopDuration);
+        CameraFollow.Shake(blocked ? hurtShake * 0.4f : hurtShake);
 
         if (blocked || !CanFight) return;   // the shield stays up; the worker has no hurt animation
         if (isSwinging) hurtAfterSwing = true;
@@ -204,8 +222,7 @@ public class PlayerController : MonoBehaviour
 
     private void Attack()
     {
-        float gap = minTimeBetweenHits * (Berserk ? 0.75f : 1f);
-        if (Time.time - lastAttackTime < gap) return;
+        if (!CanSwing) return;
 
         if (GameManager.Instance != null)
         {
@@ -250,6 +267,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    bool CanSwing => Time.time - lastAttackTime >= minTimeBetweenHits * (Berserk ? 0.75f : 1f);
+
     bool Berserk => Perks.Has(PerkId.BerserkBlood) && GameManager.Instance != null
                     && GameManager.Instance.currentHealth < GameManager.Instance.maxHealth * 0.5f;
 
@@ -263,39 +282,77 @@ public class PlayerController : MonoBehaviour
     private IEnumerator HitAfterDelay(int damage, int hit)
     {
         isSwinging = true;
+        swingHit = hit;
         yield return new WaitForSeconds(hitDelay * (Berserk ? 0.8f : 1f));
         isSwinging = false;
         if (!CanFight) yield break;   // day came while swinging
 
         int total = PlayerAbilities.Instance != null ? PlayerAbilities.Instance.SwordDamage(damage) : damage;
-        float push = hit == 3 ? 1.0f : 0f;
-        if (hit == 2 && Perks.Has(PerkId.Whirlwind))
-            HitArea(transform.position + Vector3.up * 0.3f, 1.7f, total, push);
-        else
-        {
-            float reach = 1f + 0.35f * Perks.Rank(PerkId.WideArc);
-            float directionSign = spriteRenderer.flipX ? -1f : 1f;
-            Vector2 hitCenter = (Vector2)transform.position + new Vector2(directionSign * (attackDistance + 0.35f * Perks.Rank(PerkId.WideArc)), 0f);
-            HitArea(hitCenter, attackRadius * reach, total, push);
-        }
+        SwordArea(hit, out Vector2 center, out float radius);
+        ShowSlash(hit);
+        HitArea(center, radius, total, hitPush[hit - 1], hitShake[hit - 1], DamageSource.Sword, hitStagger[hit - 1], hitStops[hit - 1]);
         if (hit == 2 && Perks.Has(PerkId.SwordWave) && PlayerAbilities.Instance != null) PlayerAbilities.Instance.LaunchSwordWave();
         if (hurtAfterSwing) PlayHurt();
     }
 
-    // Damages every Skull in the circle; returns how many were hit
-    public int HitArea(Vector2 center, float radius, int damage, float push = 0f, DamageSource source = DamageSource.Sword)
+    // The arc follows the player; the second swing goes upwards, and Wide Arc makes it as large as the reach
+    private void ShowSlash(int hit)
+    {
+        if (hit == 2 && Perks.Has(PerkId.Whirlwind)) return;   // has its own drawing
+        float wide = 0.35f * Perks.Rank(PerkId.WideArc);
+        var offset = new Vector2((FacingLeft ? -1f : 1f) * (0.14f + 0.5f * wide), 0.47f);
+        SpriteRenderer arc = Fx.Play(hit == 2 ? slashArcUp : slashArc, (Vector2)transform.position + offset, 22f, slashSize[hit - 1] * (1f + wide), FacingLeft);
+        if (arc == null) return;
+        if (hit == 3) arc.color = new Color(1f, 0.85f, 0.45f);
+        arc.transform.SetParent(transform, true);
+    }
+
+    // The circle that a hit of the combo reaches
+    private void SwordArea(int hit, out Vector2 center, out float radius)
+    {
+        if (hit == 2 && Perks.Has(PerkId.Whirlwind))
+        {
+            center = transform.position + Vector3.up * 0.3f;
+            radius = 1.7f;
+            return;
+        }
+        int wide = Perks.Rank(PerkId.WideArc);
+        center = (Vector2)transform.position + (FacingLeft ? Vector2.left : Vector2.right) * (attackDistance + 0.35f * wide);
+        radius = attackRadius * (1f + 0.35f * wide);
+    }
+
+    // The sword is on its way and will hit this enemy
+    public bool IsStriking(Skull enemy)
+    {
+        if (!isSwinging) return false;
+        SwordArea(swingHit, out Vector2 center, out float radius);
+        return Vector2.Distance(enemy.GetComponent<Collider2D>().ClosestPoint(center), center) <= radius;
+    }
+
+    // Damages every Skull in the circle and staggers it; returns how many were hit
+    public int HitArea(Vector2 center, float radius, int damage, float push = 0f, float shake = 0.15f,
+                       DamageSource source = DamageSource.Sword, float stagger = 0.8f, float stop = 0.1f)
     {
         int count = 0;
+        bool killed = false;
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, radius))
         {
             if (!hit.TryGetComponent(out Skull skull) || !skull.IsAlive) continue;
+            Vector2 chest = (Vector2)skull.transform.position + Vector2.up * 0.4f;
+            Vector2 toPlayer = (Vector2)transform.position + Vector2.up * 0.4f - chest;
+            Fx.Play(hitFlash, chest + Vector2.ClampMagnitude(toPlayer, 0.25f), 20f, stop >= 0.1f ? 1.4f : 1f, FacingLeft);
+            skull.Stagger(stagger);
             skull.TakeHit(damage, transform.position, source);
             if (push > 0f) skull.Push(transform.position, push);
+            killed |= !skull.IsAlive;
             count++;
         }
 
-        if (count > 0 && HitStop.Instance != null)
-            HitStop.Instance.Play(hitStopDuration);
+        if (count == 0) return 0;
+        GameAudio.Play(a => a.hitThud);
+        CameraFollow.Kick((FacingLeft ? Vector2.left : Vector2.right) * (killed ? shake * 1.5f : shake));
+        if (HitStop.Instance != null) HitStop.Instance.Play(stop + (killed ? killHitStopBonus : 0f));
+        CameraFollow.Shake(killed ? shake * 1.5f : shake);
         return count;
     }
 

@@ -52,6 +52,11 @@ public class LevelUpScreen : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    // The run progress in the pause menu uses the same look
+    public Sprite Paper => paper;
+    public Sprite Badge => badge;
+    public Sprite Art(PerkId id) => art != null && (int)id < art.Length ? art[(int)id] : null;
+
     public static Color RarityColor(Rarity r) => r == Rarity.Common ? CommonColor : r == Rarity.Rare ? RareColor : EpicColor;
 
     // Shows one choice per level gained; the game stays frozen meanwhile
@@ -63,15 +68,20 @@ public class LevelUpScreen : MonoBehaviour
         {
             List<PerkId> offer = perks.Offer(3);
             if (offer.Count == 0) yield break;   // everything is taken
-            yield return Choose(perks.TotalPicks + 2, offer);
+            yield return Ask(Localization.T("LEVEL {0}!", perks.TotalPicks + 2), Localization.T("Choose a power"), offer, false);
+            perks.Take(Answer);
         }
     }
 
-    IEnumerator Choose(int level, List<PerkId> offer)
+    // The card picked last
+    public PerkId Answer { get; private set; }
+
+    // Shows up to three cards and waits for one. owned: cards the player has, shown with the rank they have now
+    public IEnumerator Ask(string title, string hint, List<PerkId> offer, bool owned)
     {
         gameObject.SetActive(true);
         Clear();
-        BuildScreen(level, offer);
+        BuildScreen(title, hint, offer, owned);
         hovered = -1;
         chosen = -1;
 
@@ -81,7 +91,7 @@ public class LevelUpScreen : MonoBehaviour
         while (chosen < 0) yield return null;
         accepting = false;
 
-        Perks.Instance.Take(cards[chosen].Id);
+        Answer = cards[chosen].Id;
         GameAudio.Play(a => a.heal);
         for (int i = 0; i < cards.Count; i++)
             if (i != chosen) cards[i].Rect.gameObject.SetActive(false);
@@ -137,25 +147,25 @@ public class LevelUpScreen : MonoBehaviour
         cards.Clear();
     }
 
-    void BuildScreen(int level, List<PerkId> offer)
+    void BuildScreen(string title, string hint, List<PerkId> offer, bool owned)
     {
         var shade = Box("Shade", root, Vector2.zero, Vector2.zero, null, new Color(0f, 0f, 0f, 0.82f));
         shade.anchorMin = Vector2.zero; shade.anchorMax = Vector2.one;
 
         var ribbon = Box("Ribbon", root, new Vector2(0, 372), new Vector2(620, 103), headerRibbon, Color.white);
         ribbon.GetComponent<Image>().type = Image.Type.Sliced;
-        titleText = Label("Title", ribbon, new Vector2(0, 6), new Vector2(600, 90), Localization.T("LEVEL {0}!", level), 72, new Color32(255, 240, 215, 255), true);
-        Label("Hint", root, new Vector2(0, 280), new Vector2(900, 60), Localization.T("Choose a power"), 40, new Color32(230, 220, 200, 255), false);
+        titleText = Label("Title", ribbon, new Vector2(0, 6), new Vector2(600, 90), title, 72, new Color32(255, 240, 215, 255), true);
+        Label("Hint", root, new Vector2(0, 280), new Vector2(900, 60), hint, 40, new Color32(230, 220, 200, 255), false);
         Label("Keys", root, new Vector2(0, -478), new Vector2(900, 60), Localization.T("Press 1 / 2 / 3 or click"), 36, new Color32(200, 190, 170, 255), false);
 
-        for (int i = 0; i < offer.Count; i++) cards.Add(BuildCard(i, offer[i]));
+        for (int i = 0; i < offer.Count; i++) cards.Add(BuildCard(i, offer[i], owned));
     }
 
-    Card BuildCard(int index, PerkId id)
+    Card BuildCard(int index, PerkId id, bool owned)
     {
         PerkInfo info = PerkCatalog.Get(id);
         Color rarity = RarityColor(info.Rarity);
-        int rank = Perks.Rank(id);   // the card offers rank + 1
+        int rank = Perks.Rank(id) - (owned ? 1 : 0);   // a new card offers the next rank
 
         var holder = Box("Card" + (index + 1), root, new Vector2(CardX[index], CardY), CardSize, null, Color.clear);
         var card = new Card { Id = id, Rect = holder };
@@ -175,7 +185,7 @@ public class LevelUpScreen : MonoBehaviour
         float nameSize = name.Length <= 12 ? 50 : name.Length <= 15 ? 42 : 36;
         Label("Name", ribbon, new Vector2(0, 4), new Vector2(330, 70), name, nameSize, new Color32(255, 245, 225, 255), true);
 
-        Sprite picture = art != null && (int)id < art.Length ? art[(int)id] : null;
+        Sprite picture = Art(id);
         if (picture != null)
         {
             var pic = Box("Art", body, new Vector2(0, 45), new Vector2(300, 200), picture, Color.white);
@@ -207,14 +217,14 @@ public class LevelUpScreen : MonoBehaviour
         return card;
     }
 
-    static void AddEvent(EventTrigger trigger, EventTriggerType type, System.Action action)
+    public static void AddEvent(EventTrigger trigger, EventTriggerType type, System.Action action)
     {
         var entry = new EventTrigger.Entry { eventID = type };
         entry.callback.AddListener(_ => action());
         trigger.triggers.Add(entry);
     }
 
-    RectTransform Box(string name, Transform parent, Vector2 position, Vector2 size, Sprite sprite, Color color)
+    public static RectTransform Box(string name, Transform parent, Vector2 position, Vector2 size, Sprite sprite, Color color)
     {
         var go = new GameObject(name, typeof(RectTransform));
         var rect = (RectTransform)go.transform;
@@ -232,7 +242,7 @@ public class LevelUpScreen : MonoBehaviour
         return rect;
     }
 
-    TMP_Text Label(string name, Transform parent, Vector2 position, Vector2 size, string text, float fontSize, Color color, bool outline)
+    public TMP_Text Label(string name, Transform parent, Vector2 position, Vector2 size, string text, float fontSize, Color color, bool outline)
     {
         var rect = Box(name, parent, position, size, null, Color.clear);
         var label = rect.gameObject.AddComponent<TextMeshProUGUI>();

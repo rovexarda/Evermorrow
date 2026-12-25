@@ -90,7 +90,7 @@ public class EnemySpawner : MonoBehaviour
 
     IEnumerator SpawnWave(List<Skull> wave, float interval)
     {
-        yield return null;   // let the player move to the castle and the NavGrid rebuild first
+        yield return null;   // let the player move to the start and the NavGrid rebuild first
 
         foreach (Skull prefab in wave)
         {

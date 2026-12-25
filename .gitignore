@@ -46,3 +46,6 @@ desktop.ini
 # Large media kept only on this computer (teaser videos, soundtracks, raw recordings)
 /ArtSource/**/*.mp4
 /ArtSource/**/*.wav
+
+# API keys: never commit
+/.env

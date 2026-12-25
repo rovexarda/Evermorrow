@@ -99,7 +99,7 @@ public static class PerkCatalog
         Add(PerkId.Captain, "Captain", R, Tw, null, null, true, "Towers near you shoot twice as fast.");
         Add(PerkId.MarkedPrey, "Marked Prey", C, Tw, null, null, true, "Enemies hit by your sword take +50% arrow damage for 3 seconds.");
         Add(PerkId.FireArrows, "Fire Arrows", R, Tw, null, null, true, "Every 5th arrow explodes: 20 damage around the target.");
-        Add(PerkId.MasterBuilder, "Master Builder", R, Tw, "Each new tower costs 1.3 times more, not 1.5.");
+        Add(PerkId.MasterBuilder, "Master Builder", R, Tw, null, null, true, "Each new tower costs 1.3 times more, not 1.5.");
         Add(PerkId.SplitShot, "Split Shot", R, Tw, null, null, true, "Towers shoot one more arrow at another enemy.", "Towers shoot two more arrows.");
         Add(PerkId.FrostArrows, "Frost Arrows", R, Tw, null, null, true, "Arrows slow enemies by 40% for 2 seconds.", "Arrows slow enemies by 55%.");
         Add(PerkId.WarDrum, "War Drum", C, Tw, null, null, true, "Towers shoot 18% faster and reach 1 farther.", "Towers shoot faster and reach farther again.", "Towers shoot faster and reach farther again.");

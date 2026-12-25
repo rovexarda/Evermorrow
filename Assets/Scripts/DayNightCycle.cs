@@ -15,6 +15,7 @@ public class DayNightCycle : MonoBehaviour
     public float DayLength => dayLength + 20f * Perks.Rank(PerkId.EarlyBird);
     public int Day { get; private set; } = 1;
     public float TimeLeft { get; private set; }
+    public float Passed => 1f - TimeLeft / (IsNight ? nightLength : DayLength);   // of this day or night, 0 to 1
 
     public event Action NightStarted;
     public event Action DayStarted;

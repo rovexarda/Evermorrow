@@ -147,7 +147,7 @@ public class PlayerAbilities : MonoBehaviour
 
     public int SwordDamage(int damage)
     {
-        float multiplier = 1f + 0.1f * momentumStacks;
+        float multiplier = 1f + 0.1f * momentumStacks + PotionBelt.DamageBonus;
         if (Perks.Has(PerkId.GlassBlade)) multiplier += 0.6f;
         var gm = GameManager.Instance;
         if (Perks.Has(PerkId.BerserkBlood) && gm != null && gm.currentHealth < gm.maxHealth * 0.5f) multiplier += 0.5f;
@@ -178,7 +178,7 @@ public class PlayerAbilities : MonoBehaviour
         controller.Locked = true;
         yield return PlayFrames(heavyAttackFrames, framesPerSecond, true, heavyImpactFrame, () =>
         {
-            controller.HitArea(transform.position + Vector3.up * 0.2f, 2.5f, SwordDamage(55), 1.2f, DamageSource.Ability);
+            controller.HitArea(transform.position + Vector3.up * 0.2f, 2.5f, SwordDamage(55), 1.2f, 0.3f, DamageSource.Ability);
             Fx.Play(dustFrames, transform.position, 12f, 2.2f);
             GameAudio.Play(a => a.treeFall);
         });
@@ -206,7 +206,7 @@ public class PlayerAbilities : MonoBehaviour
         void Bash()
         {
             Vector2 center = (Vector2)transform.position + Facing * 0.9f + Vector2.up * 0.2f;
-            controller.HitArea(center, 1.1f, damage, 2.5f, DamageSource.Ability);
+            controller.HitArea(center, 1.1f, damage, 2.5f, 0.2f, DamageSource.Ability);
             GameAudio.Play(a => a.shield);
         }
         if (shieldBashFrames != null && shieldBashFrames.Length > 0)

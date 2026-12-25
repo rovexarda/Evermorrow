@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // Bottom-right map of the island: one texel per ground tile, redrawn a few times a second.
 // On the tower placement screen it grows into a big map: arrow ranges, the visible area, click to look there.
-// White = player, red = skulls, green = trees, yellow = gold, pink = sheep, blue = castle and towers.
+// White = player, red = skulls, green = trees, yellow = gold, pink = sheep, blue = towers, framed orange = fox trader.
 public class Minimap : MonoBehaviour
 {
     const int Scale = 3;             // screen pixels per texel (canvas is 1920x1080)
@@ -26,6 +26,7 @@ public class Minimap : MonoBehaviour
     static readonly Color32 SheepDot = new Color32(255, 186, 214, 255);
     static readonly Color32 BuildingDot = new Color32(70, 110, 230, 255);
     static readonly Color32 SkullDot = new Color32(235, 40, 40, 255);
+    static readonly Color32 FoxDot = new Color32(255, 104, 16, 255);   // much redder than the gold
     static readonly Color32 PlayerDot = new Color32(255, 255, 255, 255);
     static readonly Color32 RangeFill = new Color32(120, 200, 255, 70);
     static readonly Color32 RangeEdge = new Color32(215, 240, 255, 230);
@@ -42,7 +43,7 @@ public class Minimap : MonoBehaviour
     float nextRedraw;
     Harvestable[] resources;
     Sheep[] sheep;
-    Transform castle;
+    FoxSpawner foxSpawner;
 
     TowerPlacer placer;
     Canvas canvas;
@@ -93,8 +94,7 @@ public class Minimap : MonoBehaviour
 
         resources = FindObjectsByType<Harvestable>(FindObjectsSortMode.None);
         sheep = FindObjectsByType<Sheep>(FindObjectsSortMode.None);
-        var c = GameObject.Find("Castle");
-        if (c != null) castle = c.transform;
+        foxSpawner = FindFirstObjectByType<FoxSpawner>();
     }
 
     void BuildBaseMap()
@@ -357,9 +357,9 @@ public class Minimap : MonoBehaviour
         }
         foreach (var s in sheep)
             if (!big && s != null && s.isActiveAndEnabled) Dot(s.transform.position, SheepDot, 0);
-        if (castle != null) Box(castle.position, BuildingDot, 3, 2);
         foreach (var tower in ArcherTower.All) Dot(tower.transform.position, BuildingDot, 1);
         foreach (var skull in Skull.All) Dot(skull.transform.position, SkullDot, 1);
+        if (foxSpawner != null && foxSpawner.Fox != null) Box(foxSpawner.Fox.transform.position, FoxDot, 1, 1, true);
         if (PlayerController.Instance != null) Box(PlayerController.Instance.transform.position, PlayerDot, 1, 1, true);
 
         texture.SetPixels32(pixels);

@@ -229,6 +229,12 @@ MonoBehaviour:
   - {fileID: -244666767, guid: 010638d665b505840b6ec080f2a3f5b0, type: 3}
   - {fileID: -785291676, guid: 010638d665b505840b6ec080f2a3f5b0, type: 3}
   - {fileID: 1971545117, guid: 010638d665b505840b6ec080f2a3f5b0, type: 3}
+  hitPieces:
+  - {fileID: -1866960287, guid: 90fc9766db0cc7643a5203c53d1146e1, type: 3}
+  - {fileID: -2145045018, guid: 90fc9766db0cc7643a5203c53d1146e1, type: 3}
+  - {fileID: -52861159, guid: 90fc9766db0cc7643a5203c53d1146e1, type: 3}
+  hitMaterial: 2
+  numberHeight: 2
   framesPerSecond: 10
   health: 220
   moveSpeed: 1.4
@@ -245,5 +251,6 @@ MonoBehaviour:
   swingDistance: 1.2
   swingReach: 1.6
   stunTime: 2.2
+  hitDelay: 0.5
   knockback: 0.25
   swingFrame: 5

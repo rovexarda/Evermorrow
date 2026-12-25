@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Sound on/off button and the small settings window. The main menu's window also has the language button. Choices are remembered between sessions.
+// Sound on/off button and the small settings window with the volume and the damage numbers. The main menu's window also has the language button. Choices are remembered between sessions.
 public class SettingsMenu : MonoBehaviour
 {
     private const string VolumeKey = "MasterVolume";
@@ -11,6 +11,7 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private GameObject settingsWindow;
     [SerializeField] private Slider volumeSlider;
     [SerializeField] private TMP_Text volumeText;     // "80%"
+    [SerializeField] private TMP_Text damageNumbersText;   // "On" or "Off"
     [SerializeField] private GameObject mutedMark;    // red cross on the sound button
 
     private float volume;
@@ -41,6 +42,7 @@ public class SettingsMenu : MonoBehaviour
     {
         GameAudio.Play(a => a.buttonClick);
         settingsWindow.SetActive(true);
+        Apply();
     }
 
     // Called by the close button of the settings window
@@ -59,6 +61,14 @@ public class SettingsMenu : MonoBehaviour
         Apply();   // the percent sign changes sides
     }
 
+    // Called by the Damage Numbers button
+    public void ToggleDamageNumbers()
+    {
+        GameAudio.Play(a => a.buttonClick);
+        DamageNumber.Enabled = !DamageNumber.Enabled;
+        Apply();
+    }
+
     void SetVolume(float value)
     {
         volume = Mathf.Round(value * 100f) / 100f; // whole percents, so "0%" is really silent
@@ -74,6 +84,7 @@ public class SettingsMenu : MonoBehaviour
         volumeSlider.SetValueWithoutNotify(volume);
         volumeText.text = Localization.T("{0}%", Mathf.RoundToInt(volume * 100f));
         mutedMark.SetActive(muted);
+        if (damageNumbersText != null) damageNumbersText.text = Localization.T(DamageNumber.Enabled ? "On" : "Off");
 
         PlayerPrefs.SetFloat(VolumeKey, volume);
         PlayerPrefs.SetInt(MutedKey, muted ? 1 : 0);

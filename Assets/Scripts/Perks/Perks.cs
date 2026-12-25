@@ -25,10 +25,11 @@ public class Perks : MonoBehaviour
     // Levels gained but not chosen yet
     public int PendingPicks => PlayerLevel.Instance == null ? 0 : Mathf.Max(0, PlayerLevel.Instance.Level - 1 - TotalPicks);
 
-    public void Take(PerkId id)
+    // extra: from the fox trader, does not use up the card of a level
+    public void Take(PerkId id, bool extra = false)
     {
         ranks[id] = Rank(id) + 1;
-        TotalPicks++;
+        if (!extra) TotalPicks++;
 
         var gm = GameManager.Instance;
         if (gm != null)
@@ -37,6 +38,32 @@ public class Perks : MonoBehaviour
             if (id == PerkId.GlassBlade) { gm.maxHealth = Mathf.Max(10, gm.maxHealth - 30); gm.currentHealth = Mathf.Min(gm.currentHealth, gm.maxHealth); }
         }
         Taken?.Invoke(id);
+    }
+
+    // Loses one rank of a card and what it did to the health
+    public void GiveAway(PerkId id)
+    {
+        if (Rank(id) == 0) return;
+        ranks[id]--;
+        var gm = GameManager.Instance;
+        if (gm == null) return;
+        if (id == PerkId.ToughHide) gm.maxHealth -= 25;
+        if (id == PerkId.GlassBlade) gm.maxHealth += 30;
+        gm.currentHealth = Mathf.Min(gm.currentHealth, gm.maxHealth);
+    }
+
+    // Cards the player can give away, up to count of them by chance; not one that another card of the player needs
+    public List<PerkId> Tradable(int count = int.MaxValue)
+    {
+        var owned = new List<PerkId>();
+        foreach (var perk in PerkCatalog.All)
+        {
+            if (!Has(perk.Id)) continue;
+            bool needed = Rank(perk.Id) == 1 && PerkCatalog.All.Exists(p => p.Requires == perk.Id && Has(p.Id));
+            if (!needed) owned.Add(perk.Id);
+        }
+        while (owned.Count > count) owned.RemoveAt(UnityEngine.Random.Range(0, owned.Count));
+        return owned;
     }
 
     public bool CanOffer(PerkInfo perk)
@@ -48,10 +75,10 @@ public class Perks : MonoBehaviour
     }
 
     // Up to count different perks, rarer ones less often
-    public List<PerkId> Offer(int count)
+    public List<PerkId> Offer(int count, PerkId? except = null)
     {
         var pool = new List<PerkInfo>();
-        foreach (var perk in PerkCatalog.All) if (CanOffer(perk)) pool.Add(perk);
+        foreach (var perk in PerkCatalog.All) if (perk.Id != except && CanOffer(perk)) pool.Add(perk);
 
         var picked = new List<PerkId>();
         while (picked.Count < count && pool.Count > 0)

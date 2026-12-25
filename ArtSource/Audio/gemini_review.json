@@ -1,0 +1,450 @@
+{
+ "step": [
+  {
+   "model": "gemini-helium",
+   "hear": "Four snappy, boxy low-mid knocks sounding like wood taps, not grass.",
+   "fault": "hard percussive attack; too distracting for rapid grass footsteps",
+   "score": 3,
+   "fix": "Remove the hard knock; use soft low-passed noise brushes for subtle grass rustling."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Soft, discrete grass rustle and step clicks",
+   "fault": "none",
+   "score": 9,
+   "fix": "Apply pitch and volume randomization in engine to eliminate mechanical repetition."
+  }
+ ],
+ "chop": [
+  {
+   "model": "gemini-helium",
+   "hear": "Clean punchy woody hits, slightly hollow like a woodblock.",
+   "fault": "none",
+   "score": 6,
+   "fix": "Layer a subtle dry wood-splinter transient and slightly deeper trunk resonance for heft."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Crisp axe impacts striking wood trunk.",
+   "fault": "None",
+   "score": 9,
+   "fix": "Excellent punchy wood chop; ensure pitch variation to prevent repetition fatigue."
+  }
+ ],
+ "tree_fall": [
+  {
+   "model": "gemini-helium",
+   "hear": "Two harsh, downward-sweeping noisy synth zaps with glitchy crackle.",
+   "fault": "harsh synthetic noise distortion; zero organic wood texture",
+   "score": 2,
+   "fix": "Replace with organic wood creak and snap falling into a deep earthy thud and leaf rustle."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Heavy wooden crack followed by a leafy rustle thud.",
+   "fault": "Only one variation; foliage rustle misfits ground slam.",
+   "score": 6,
+   "fix": "Separate the foliage rustle into an optional layer so the thud can fit slams/towers."
+  }
+ ],
+ "pick": [
+  {
+   "model": "gemini-helium",
+   "hear": "Clean, high-pitched metallic bell-like pings across four slightly varied pitches.",
+   "fault": "none",
+   "score": 7,
+   "fix": "Layer a brief crisp rocky crunch so pickaxe hits sound less like pure bells."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Bright metallic tinks with a faint resonant ring.",
+   "fault": "Lacks stone impact body for mining ore.",
+   "score": 7,
+   "fix": "Layer a small stone crack sound behind the tink for mining, keep clean for UI."
+  }
+ ],
+ "gold_break": [
+  {
+   "model": "gemini-helium",
+   "hear": "Short, bright, rising sparkle chime arpeggio; no rock crunch.",
+   "fault": "none",
+   "score": 5,
+   "fix": "Layer a crisp stone crack and crumble before the coin chime, or split both uses."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Crisp stone shatter blended with a bright coin jingle.",
+   "fault": "Only two variations provided.",
+   "score": 8,
+   "fix": "Provide a third variation and lengthen the coin spill tail slightly for better satisfaction."
+  }
+ ],
+ "knife": [
+  {
+   "model": "gemini-helium",
+   "hear": "Three crisp, airy, high-frequency white-noise swishes with snappy attacks.",
+   "fault": "none",
+   "score": 7,
+   "fix": "Add a faint metallic zing or bandpass sweep to hint at a small blade."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Fast, sharp metallic blade swoosh in air.",
+   "fault": "None",
+   "score": 8,
+   "fix": "Great swing; consider layering a soft wool or flesh snip sound for impact."
+  }
+ ],
+ "sheep_hit": [
+  {
+   "model": "gemini-helium",
+   "hear": "Two real sheep bleats: first high and long, second lower.",
+   "fault": "first variant slightly long and dry; abrupt ending cut",
+   "score": 8,
+   "fix": "Trim the first bleat shorter, round its tail fade, and add subtle reverb to soften it."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Short, startled real sheep bleats",
+   "fault": "Lacks impact layer",
+   "score": 8,
+   "fix": "Layer a subtle, soft hit transient underneath to emphasize the hit event."
+  }
+ ],
+ "sheep_die": [
+  {
+   "model": "gemini-helium",
+   "hear": "Two realistic vibrato sheep bleats; bright, comedic, and slightly abruptly cut.",
+   "fault": "abrupt edit cuts on start/end edges; mismatched organic realism",
+   "score": 6,
+   "fix": "Smoothly fade edges and add subtle bitcrush or low-pass to blend with pixel-art audio."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Standard raw sheep bleat recording",
+   "fault": "Lacks audio cues indicating pain or death",
+   "score": 6,
+   "fix": "Process with downward pitch glide and layer a faint thud to signal death clearly."
+  }
+ ],
+ "sword": [
+  {
+   "model": "gemini-helium",
+   "hear": "Piercing metallic blade-draw shing with sharp ringing high-pitched tail.",
+   "fault": "harsh piercing high-frequency ringing causes listener fatigue",
+   "score": 3,
+   "fix": "Replace piercing ring with a quick, warm air whoosh rolled off gently above 4 kHz."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Sharp, clean metallic blade swishes through air.",
+   "fault": "none",
+   "score": 9,
+   "fix": "Add subtle pitch variation between sweeps to prevent repetition fatigue during rapid combat."
+  }
+ ],
+ "hit_thud": [
+  {
+   "model": "gemini-helium",
+   "hear": "Two short, tight, muffled low-mid percussive body thud variants.",
+   "fault": "none",
+   "score": 8,
+   "fix": "Boost subtle 80-120 Hz punch and trim boxy mid-ring so it adds cleaner impact weight."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Low impact thud with solid sub-bass weight",
+   "fault": "none",
+   "score": 8,
+   "fix": "Attenuate extreme sub frequencies slightly to prevent mix clutter during fast combat."
+  }
+ ],
+ "shield": [
+  {
+   "model": "gemini-helium",
+   "hear": "Three clean, resonant, hollow metallic clangs resembling tubular bells or pipes.",
+   "fault": "excessive musical ring; lacks harsh impact transient",
+   "score": 5,
+   "fix": "Add sharp metal scrape on attack; create a separate sound for the war cry."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "High-pitched digital UI blip tone.",
+   "fault": "Completely incorrect asset, sounds like UI ping.",
+   "score": 2,
+   "fix": "Replace with heavy metallic shield impact, bash thud, and vocal war cry layers."
+  }
+ ],
+ "player_hurt": [
+  {
+   "model": "gemini-helium",
+   "hear": "Two very short, muted, cartoonish downward low-pitched synth bloops.",
+   "fault": "none",
+   "score": 4,
+   "fix": "Add a sharp mid-high transient crunch, faint armor clink, or brief grunt for instant combat visibility."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Low 8-bit chiptune synth thud tone.",
+   "fault": "Stylistic mismatch, lacks physical impact feedback.",
+   "score": 3,
+   "fix": "Replace retro synth with armor impact sound layered with a subtle knight grunt."
+  }
+ ],
+ "heartbeat": [
+  {
+   "model": "gemini-helium",
+   "hear": "Clean deep sub-bass double thump forming a muted lub-dub heartbeat.",
+   "fault": "almost pure sub-bass; lacks audible harmonics on small speakers",
+   "score": 7,
+   "fix": "Add gentle saturation or subtle 120-200 Hz body so the beat reads on phone and laptop speakers."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Deep low-frequency double pulse heartbeat",
+   "fault": "none",
+   "score": 9,
+   "fix": "Keep ducked under main game SFX to prevent low-end build-up during intense combat."
+  }
+ ],
+ "skull_swing": [
+  {
+   "model": "gemini-helium",
+   "hear": "Short scratchy high-passed noise swipes like tearing paper.",
+   "fault": "excessive harsh treble hiss; only two variants",
+   "score": 4,
+   "fix": "Bandpass lower around 800-2500 Hz, soften the attack, and add two more distinct variants."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Quiet metallic swoosh cutting through air.",
+   "fault": "None",
+   "score": 9,
+   "fix": "Perfectly balanced for a subtle enemy melee swing; keep as is."
+  }
+ ],
+ "skull_hit": [
+  {
+   "model": "gemini-helium",
+   "hear": "Four super-short, hollow, high-mid synthetic clicks resembling plastic woodblock pops.",
+   "fault": "overly clicky synthetic transient; causes ear fatigue when spammed",
+   "score": 4,
+   "fix": "Replace with varied dry bone clacks and short low-mid thuds to reduce clicky fatigue."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Short crisp bone clatter and crackle transients",
+   "fault": "none",
+   "score": 9,
+   "fix": "Maintain slight pitch variation per trigger to prevent repetition in dense fights."
+  }
+ ],
+ "skull_die": [
+  {
+   "model": "gemini-helium",
+   "hear": "Three fast rising bubbly synth zips like cartoon springs.",
+   "fault": "none",
+   "score": 2,
+   "fix": "Replace rising synth zips with dry rattling bone clicks, brittle clatter, and a downward scatter decay."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Crisp dry bone snaps rattling together upon impact.",
+   "fault": "none",
+   "score": 8,
+   "fix": "Layer a subtle low-frequency thud under the clicks to give the collapse more weight."
+  }
+ ],
+ "bow_shot": [
+  {
+   "model": "gemini-helium",
+   "hear": "Short, hollow low-mid plucks like soft muted rubber pops.",
+   "fault": "none",
+   "score": 4,
+   "fix": "Add a crisp brief bowstring snap and soft airy arrow whoosh, keeping the tail subtle."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Sharp pluck and short bowstring release transient",
+   "fault": "none",
+   "score": 8,
+   "fix": "Tame bright transient harshness so frequent distant tower shots remain unobtrusive."
+  }
+ ],
+ "bone_throw": [
+  {
+   "model": "gemini-helium",
+   "hear": "Four sharp, raspy, quick tearing noise bursts like harsh whips.",
+   "fault": "harsh high-mid static rasp; lacks spinning modulation",
+   "score": 5,
+   "fix": "Soften harsh noise and add rhythmic amplitude wobble to convey a spinning bone."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Rapid spinning whoosh with subtle wooden friction",
+   "fault": "none",
+   "score": 8,
+   "fix": "Layer a subtle bone rattle or pitch flutter to better indicate a spinning bone."
+  }
+ ],
+ "minotaur_growl": [
+  {
+   "model": "gemini-helium",
+   "hear": "Two harsh, distorted, buzzing static sweeps resembling an engine or rip.",
+   "fault": "heavy harsh digital distortion; unconvincing synthetic buzz",
+   "score": 3,
+   "fix": "Replace static buzz with formant-filtered low growl or pitched-down organic roar."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Deep, rumbling beastly growls with heavy low end.",
+   "fault": "none",
+   "score": 9,
+   "fix": "Add a slight pitch rise toward the end to sound more like a charging wind-up."
+  }
+ ],
+ "hammer_slam": [
+  {
+   "model": "gemini-helium",
+   "hear": "Three snappy, short low-mid thuds with noisy punch, somewhat boxy.",
+   "fault": "abruptly short decay; lacks sub-bass weight",
+   "score": 6,
+   "fix": "Extend decay with deep sub-bass boom and gritty stone debris tail for giant weight."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Heavy low-end impact crash with earthy thud.",
+   "fault": "None",
+   "score": 9,
+   "fix": "Solid weight; enhance with deeper sub-bass rumble and ground debris particles."
+  }
+ ],
+ "button_click": [
+  {
+   "model": "gemini-helium",
+   "hear": "Two crisp, tight, hollow wooden pop-knock UI click variants.",
+   "fault": "none",
+   "score": 9,
+   "fix": "Slightly dampen the hollow ring for a flatter, warmer solid-wood tap feel."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "High-pitched woodblock clicks with tonal resonance",
+   "fault": "Too tonal and synth-like for rustic UI",
+   "score": 7,
+   "fix": "Dampen tonal pitch resonance and favor a drier, organic wooden latch click."
+  }
+ ],
+ "heal": [
+  {
+   "model": "gemini-helium",
+   "hear": "Three warm, bright ascending retro three-note chimes, pleasant and clean.",
+   "fault": "none",
+   "score": 8,
+   "fix": "Add a gentle low warm pad or softer top-note attack for extra cozy depth."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Bright, two-tone synth chime power-up sound",
+   "fault": "Sounds somewhat generic and overly digital",
+   "score": 7,
+   "fix": "Blend warm organic acoustic bell or harp textures to better match cozy-dark tone."
+  }
+ ],
+ "menu_open": [
+  {
+   "model": "gemini-helium",
+   "hear": "Three snappy, high-frequency air whoosh or cloth-flick sound variants.",
+   "fault": "none",
+   "score": 6,
+   "fix": "Soften the airy hiss and add a subtle low wooden slide or gentle camp latch clack."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Soft fabric swoosh and air movement.",
+   "fault": "Lacks wooden acoustic texture.",
+   "score": 6,
+   "fix": "Layer wooden friction slide and faint latch click to match wooden evening menu theme."
+  }
+ ],
+ "night_start": [
+  {
+   "model": "gemini-helium",
+   "hear": "Sharp low hit into bright, high-pitched, shimmering glassy chime.",
+   "fault": "none",
+   "score": 4,
+   "fix": "Lower pitch significantly; replace bright glassy shimmer with dark brass, low horn, or minor drone."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Low ominous brass sting fading into dark ambient reverb.",
+   "fault": "None",
+   "score": 9,
+   "fix": "Great ominous atmosphere; no changes required."
+  }
+ ],
+ "day_start": [
+  {
+   "model": "gemini-helium",
+   "hear": "Fast twinkling high-pitched rising chiptune arpeggio like a level-up chime.",
+   "fault": "none",
+   "score": 4,
+   "fix": "Slow the phrase, drop an octave, and use warm sustained flute or harp tones with light reverb."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Short, cheerful ascending synth chime stingers.",
+   "fault": "Synth timbre feels overly electronic for cozy fantasy.",
+   "score": 7,
+   "fix": "Re-render using organic instruments like acoustic guitar, brass, or warm chimes."
+  }
+ ],
+ "game_over": [
+  {
+   "model": "gemini-helium",
+   "hear": "Four gentle, descending clean bell-like synth notes in minor.",
+   "fault": "none",
+   "score": 6,
+   "fix": "Use warmer medieval tones like muted lute or strings, adding a low resonant ending chord."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Mournful descending synth-organ chords fading away.",
+   "fault": "Reverb tail cuts off slightly abruptly at the end.",
+   "score": 8,
+   "fix": "Extend the audio file tail to let the natural reverb decay completely."
+  }
+ ],
+ "day_loop": [
+  {
+   "model": "gemini-helium",
+   "hear": "Calm, cozy plucked-harp and bell melody; loop seam flows cleanly.",
+   "fault": "none",
+   "score": 7,
+   "fix": "Swap generic synth plucks for warmer acoustic lute or flute textures with gentle room reverb."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Upbeat acoustic folk guitar melody; seamless loop transition.",
+   "fault": "None",
+   "score": 10,
+   "fix": "Fits cozy daytime gathering perfectly; keep as is."
+  }
+ ],
+ "night_loop": [
+  {
+   "model": "gemini-helium",
+   "hear": "Brooding retro synth pads, slow bass pulse, melancholic minor melody.",
+   "fault": "audible loop seam with chopped reverb tail and abrupt restart",
+   "score": 7,
+   "fix": "Wrap the final reverb tail into the start for a seamless loop, and add subtle tense percussion."
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "hear": "Tense low ambient string and bass drone; seamless loop.",
+   "fault": "None",
+   "score": 8,
+   "fix": "Fits dark tension well; could add subtle rhythmic percussion for battle momentum."
+  }
+ ]
+}

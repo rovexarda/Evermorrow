@@ -11,7 +11,7 @@ public class PlayerRole : MonoBehaviour
     private Animator animator;
     private PlayerController controller;
     private Rigidbody2D body;
-    private Vector3 nightStartPosition;   // in front of the castle, where the game starts
+    private Vector3 nightStartPosition;   // where the game starts
 
     void Awake()
     {
@@ -39,11 +39,11 @@ public class PlayerRole : MonoBehaviour
     void BecomeSoldier()
     {
         SetRole(false);
-        MoveToCastle();
+        MoveToStart();
     }
 
-    // Every night starts in front of the castle, not where the day ended
-    void MoveToCastle()
+    // Every night starts where the game began, not where the day ended
+    void MoveToStart()
     {
         transform.position = nightStartPosition;
         if (body != null)

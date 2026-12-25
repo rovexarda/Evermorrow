@@ -7,7 +7,7 @@ using UnityEngine;
 // (PPU, filter, compression, pivot) and slices it into equal frames.
 public static class SpriteSheetImport
 {
-    public static string Import(string path, string referencePath, int frameSize)
+    public static string Import(string path, string referencePath, int frameSize, int gridFrames = 0)
     {
         AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
         var imp = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -26,14 +26,16 @@ public static class SpriteSheetImport
         var refRect = refDp.GetSpriteRects()[0];
 
         var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-        int count = tex.width / frameSize;
+        // gridFrames: number of frames of a sheet with several rows (left to right, top to bottom); 0 = one row
+        int columns = tex.width / frameSize, count = gridFrames > 0 ? gridFrames : columns;
+        int rowHeight = gridFrames > 0 ? frameSize : tex.height;
         string baseName = System.IO.Path.GetFileNameWithoutExtension(path);
         var rects = new List<SpriteRect>();
         for (int i = 0; i < count; i++)
             rects.Add(new SpriteRect
             {
                 name = $"{baseName}_{i}",
-                rect = new Rect(i * frameSize, 0, frameSize, tex.height),
+                rect = new Rect(i % columns * frameSize, tex.height - (i / columns + 1) * rowHeight, frameSize, rowHeight),
                 alignment = refRect.alignment,
                 pivot = refRect.pivot,
                 spriteID = GUID.Generate()

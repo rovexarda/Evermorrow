@@ -12,6 +12,7 @@ public class Minotaur : Skull
     [SerializeField] private float swingDistance = 1.2f;     // swings when the target is this close
     [SerializeField] private float swingReach = 1.6f;        // hits the player within this distance
     [SerializeField] private float stunTime = 2.2f;
+    [SerializeField] private float hitDelay = 0.5f;          // a hit during the wind-up sets it back by this time
     [SerializeField] private float knockback = 0.25f;        // part of the usual push it takes
     [SerializeField] private int swingFrame = 5;             // attack frames before this one are the wind-up
 
@@ -21,6 +22,8 @@ public class Minotaur : Skull
     private float nextLook;
     private bool isCharging;
     private bool isStanding;   // winding up or swinging
+    private bool isWindingUp;
+    private float windup;      // seconds of the wind-up that are done
 
     // Only starts a charge along a free way
     protected override bool InReach(Vector2 target)
@@ -56,15 +59,17 @@ public class Minotaur : Skull
     {
         isStanding = true;
         yield return ChargeAndSwing();
-        isStanding = isCharging = false;
+        isStanding = isCharging = isWindingUp = false;
     }
 
     private IEnumerator ChargeAndSwing()
     {
         // 1. the wind-up: hammer raised, eyes on the target
         GameAudio.Play(a => a.minotaurGrowl);
-        for (float t = 0f; t < windupTime; t += Time.deltaTime)
+        isWindingUp = true;
+        for (windup = 0f; windup < windupTime; windup += Time.deltaTime)
         {
+            float t = windup;
             if (IsStunned) { spriteRenderer.color = Color.white; yield break; }
             spriteRenderer.sprite = attackFrames[Mathf.Min((int)(t / windupTime * swingFrame), swingFrame - 1)];
             spriteRenderer.color = Color.Lerp(Color.white, WindupTint, t / windupTime);
@@ -72,6 +77,7 @@ public class Minotaur : Skull
             yield return null;
         }
         spriteRenderer.color = Color.white;
+        isWindingUp = false;
 
         // 2. the charge: the direction does not change any more
         Vector2 direction = ((Vector2)Target().position - body.position).normalized;
@@ -130,6 +136,18 @@ public class Minotaur : Skull
     void FaceTo(float x) => spriteRenderer.flipX = x < 0f;
 
     protected override void CountKill(GameManager gm) => gm.minotaursDefeated++;
+
+    // Hits hold it back while it walks or winds up, but nothing breaks off the charge and the hammer
+    public override void Stagger(float seconds)
+    {
+        if (isWindingUp)
+        {
+            windup = Mathf.Max(0f, windup - hitDelay);
+            Squash(0.1f);
+        }
+        else if (!isCharging && !IsPlanted) base.Stagger(seconds * 0.7f);
+        else Squash(0.1f);
+    }
 
     // Too heavy to be pushed far, and not at all while it charges or stands planted
     public override void Push(Vector2 from, float distance)

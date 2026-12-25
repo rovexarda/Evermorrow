@@ -1,0 +1,7778 @@
+{
+ "step": {
+  "chosen": "new3",
+  "scores": {
+   "old": {
+    "score": [
+     2,
+     4
+    ],
+    "why": [
+     "Sharp high-pitched snap; unnatural for grass and very irritating.",
+     "Too clicky and sharp; becomes fatiguing when repeated every 0.27s."
+    ]
+   },
+   "new1": {
+    "score": [
+     5,
+     3
+    ],
+    "why": [
+     "Crisp dirt-like thud, slightly too punchy for discreet grass steps.",
+     "Sounds like hard wood or clogs, wrong surface texture."
+    ]
+   },
+   "new2": {
+    "score": [
+     3,
+     9
+    ],
+    "why": [
+     "Bright and harsh like paper crinkle; fatiguing when repeated.",
+     "Perfect soft organic rustle; stays discreet and non-fatiguing."
+    ]
+   },
+   "new3": {
+    "score": [
+     8,
+     6
+    ],
+    "why": [
+     "Soft and muffled, discreet and pleasant for frequent repetition.",
+     "Soft and unobtrusive, though slightly boomy for grass surface."
+    ]
+   }
+  },
+  "loudness": 0.147,
+  "limit": 0.35,
+  "recipe": {
+   "idea": "Gentle damp earth step with soft blade-rub noise",
+   "length": 0.12,
+   "pitch_spread": 0.12,
+   "drive": 0.3,
+   "room": 0.04,
+   "layers": [
+    {
+     "type": "triangle",
+     "start": 0.0,
+     "length": 0.07,
+     "gain": 0.3,
+     "attack": 0.015,
+     "decay": 0.035,
+     "freq_start": 210,
+     "freq_end": 130,
+     "sweep_time": 0.04,
+     "vibrato_hz": 0,
+     "vibrato_depth": 0,
+     "lowpass_start": 500,
+     "lowpass_end": 250,
+     "resonance": 0.1,
+     "highpass": 110,
+     "drive": 0.2,
+     "repeat": 1,
+     "repeat_gap": 0,
+     "repeat_fall": 1.0
+    },
+    {
+     "type": "noise",
+     "start": 0.01,
+     "length": 0.1,
+     "gain": 0.4,
+     "attack": 0.02,
+     "decay": 0.04,
+     "freq_start": 900,
+     "freq_end": 500,
+     "sweep_time": 0.07,
+     "vibrato_hz": 0,
+     "vibrato_depth": 0,
+     "lowpass_start": 1600,
+     "lowpass_end": 700,
+     "resonance": 0.15,
+     "highpass": 200,
+     "drive": 0.1,
+     "repeat": 1,
+     "repeat_gap": 0,
+     "repeat_fall": 1.0
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Soft lowpassed grass brush with subtle ground contact",
+    "length": 0.14,
+    "pitch_spread": 0.15,
+    "drive": 0.2,
+    "room": 0.05,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.12,
+      "gain": 0.45,
+      "attack": 0.02,
+      "decay": 0.05,
+      "freq_start": 800,
+      "freq_end": 400,
+      "sweep_time": 0.08,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 2200,
+      "lowpass_end": 800,
+      "resonance": 0.1,
+      "highpass": 180,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "sine",
+      "start": 0.005,
+      "length": 0.06,
+      "gain": 0.25,
+      "attack": 0.01,
+      "decay": 0.03,
+      "freq_start": 160,
+      "freq_end": 110,
+      "sweep_time": 0.04,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 400,
+      "lowpass_end": 200,
+      "resonance": 0.0,
+      "highpass": 120,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Dual-brush foliage rustle without hard transient",
+    "length": 0.16,
+    "pitch_spread": 0.2,
+    "drive": 0.1,
+    "room": 0.02,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.14,
+      "gain": 0.5,
+      "attack": 0.03,
+      "decay": 0.06,
+      "freq_start": 1200,
+      "freq_end": 600,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1800,
+      "lowpass_end": 900,
+      "resonance": 0.2,
+      "highpass": 220,
+      "drive": 0.1,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.02,
+      "length": 0.09,
+      "gain": 0.3,
+      "attack": 0.01,
+      "decay": 0.04,
+      "freq_start": 600,
+      "freq_end": 350,
+      "sweep_time": 0.06,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1200,
+      "lowpass_end": 500,
+      "resonance": 0.1,
+      "highpass": 150,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Gentle damp earth step with soft blade-rub noise",
+    "length": 0.12,
+    "pitch_spread": 0.12,
+    "drive": 0.3,
+    "room": 0.04,
+    "layers": [
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.07,
+      "gain": 0.3,
+      "attack": 0.015,
+      "decay": 0.035,
+      "freq_start": 210,
+      "freq_end": 130,
+      "sweep_time": 0.04,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 500,
+      "lowpass_end": 250,
+      "resonance": 0.1,
+      "highpass": 110,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.01,
+      "length": 0.1,
+      "gain": 0.4,
+      "attack": 0.02,
+      "decay": 0.04,
+      "freq_start": 900,
+      "freq_end": 500,
+      "sweep_time": 0.07,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1600,
+      "lowpass_end": 700,
+      "resonance": 0.15,
+      "highpass": 200,
+      "drive": 0.1,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "sword": {
+  "chosen": "new1",
+  "scores": {
+   "old": {
+    "score": [
+     2,
+     5
+    ],
+    "why": [
+     "Harsh metallic ring sounds like unsheathing or impact; fatiguing.",
+     "High metallic ring gets annoying and harsh on fast repeated attacks."
+    ]
+   },
+   "new1": {
+    "score": [
+     6,
+     9
+    ],
+    "why": [
+     "Decent whoosh with slightly nasal resonant sweep; serviceable.",
+     "Excellent balance of crisp air cut and subtle blade resonance."
+    ]
+   },
+   "new2": {
+    "score": [
+     8,
+     7
+    ],
+    "why": [
+     "Weighty, fuller whoosh fits knight sword well without harshness.",
+     "Punchy air swoosh, but lacks subtle metallic presence."
+    ]
+   },
+   "new3": {
+    "score": [
+     5,
+     4
+    ],
+    "why": [
+     "Fast airy swipe, too thin and sharp for knight.",
+     "Weak and soft; lacks impact energy for a knight attack."
+    ]
+   }
+  },
+  "loudness": 0.2279,
+  "limit": 1.4,
+  "recipe": {
+   "idea": "Quick warm air swoosh with lowpass filter sweep",
+   "length": 0.4,
+   "pitch_spread": 0.1,
+   "drive": 1.2,
+   "room": 0.15,
+   "layers": [
+    {
+     "type": "noise",
+     "start": 0.0,
+     "length": 0.35,
+     "gain": 0.85,
+     "attack": 0.05,
+     "decay": 0.12,
+     "freq_start": 400,
+     "freq_end": 1200,
+     "sweep_time": 0.15,
+     "vibrato_hz": 0,
+     "vibrato_depth": 0,
+     "lowpass_start": 900,
+     "lowpass_end": 3600,
+     "resonance": 0.3,
+     "highpass": 180,
+     "drive": 1.0,
+     "repeat": 1,
+     "repeat_gap": 0,
+     "repeat_fall": 1.0
+    },
+    {
+     "type": "triangle",
+     "start": 0.03,
+     "length": 0.25,
+     "gain": 0.4,
+     "attack": 0.04,
+     "decay": 0.09,
+     "freq_start": 180,
+     "freq_end": 320,
+     "sweep_time": 0.12,
+     "vibrato_hz": 0,
+     "vibrato_depth": 0,
+     "lowpass_start": 800,
+     "lowpass_end": 1600,
+     "resonance": 0.2,
+     "highpass": 140,
+     "drive": 0.5,
+     "repeat": 1,
+     "repeat_gap": 0,
+     "repeat_fall": 1.0
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Quick warm air swoosh with lowpass filter sweep",
+    "length": 0.4,
+    "pitch_spread": 0.1,
+    "drive": 1.2,
+    "room": 0.15,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.35,
+      "gain": 0.85,
+      "attack": 0.05,
+      "decay": 0.12,
+      "freq_start": 400,
+      "freq_end": 1200,
+      "sweep_time": 0.15,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 900,
+      "lowpass_end": 3600,
+      "resonance": 0.3,
+      "highpass": 180,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "triangle",
+      "start": 0.03,
+      "length": 0.25,
+      "gain": 0.4,
+      "attack": 0.04,
+      "decay": 0.09,
+      "freq_start": 180,
+      "freq_end": 320,
+      "sweep_time": 0.12,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 800,
+      "lowpass_end": 1600,
+      "resonance": 0.2,
+      "highpass": 140,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Warm heavy blade cut with low-mid thrum",
+    "length": 0.45,
+    "pitch_spread": 0.12,
+    "drive": 1.8,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.01,
+      "length": 0.38,
+      "gain": 0.9,
+      "attack": 0.06,
+      "decay": 0.14,
+      "freq_start": 300,
+      "freq_end": 1500,
+      "sweep_time": 0.16,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 700,
+      "lowpass_end": 3200,
+      "resonance": 0.35,
+      "highpass": 160,
+      "drive": 1.5,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "saw",
+      "start": 0.04,
+      "length": 0.22,
+      "gain": 0.3,
+      "attack": 0.03,
+      "decay": 0.08,
+      "freq_start": 220,
+      "freq_end": 440,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 600,
+      "lowpass_end": 1800,
+      "resonance": 0.4,
+      "highpass": 180,
+      "drive": 1.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Smooth fast sword sweep with warm high roll-off",
+    "length": 0.35,
+    "pitch_spread": 0.08,
+    "drive": 0.8,
+    "room": 0.1,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.3,
+      "gain": 0.8,
+      "attack": 0.04,
+      "decay": 0.1,
+      "freq_start": 500,
+      "freq_end": 1800,
+      "sweep_time": 0.12,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1200,
+      "lowpass_end": 3800,
+      "resonance": 0.25,
+      "highpass": 200,
+      "drive": 0.8,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "sine",
+      "start": 0.02,
+      "length": 0.2,
+      "gain": 0.45,
+      "attack": 0.03,
+      "decay": 0.07,
+      "freq_start": 260,
+      "freq_end": 520,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1000,
+      "lowpass_end": 2000,
+      "resonance": 0.1,
+      "highpass": 150,
+      "drive": 0.3,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "minotaur_growl": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     2,
+     9
+    ],
+    "why": [
+     "Sounds like a noisy blast or static burst, not growl.",
+     "Huge, menacing low-end rumble that communicates a heavy windup charge."
+    ]
+   },
+   "new1": {
+    "score": [
+     8,
+     5
+    ],
+    "why": [
+     "Deep, threatening vocal growl; very clear charge warning.",
+     "Sounds overly synthetic and pitched down rather than organic monster."
+    ]
+   },
+   "new2": {
+    "score": [
+     7,
+     8
+    ],
+    "why": [
+     "Massive intimidating low rumble, though slightly buzzy and synthetic.",
+     "Good organic beast bellow; clear and readable warning audio."
+    ]
+   },
+   "new3": {
+    "score": [
+     5,
+     7
+    ],
+    "why": [
+     "Raspier and smaller-sounding; fits smaller beast than minotaur.",
+     "Solid deep roar with clear threat presence."
+    ]
+   }
+  },
+  "loudness": 0.3215,
+  "limit": 1.12,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Pitch-rising throat growl with dynamic lowpass formant filter",
+    "length": 0.85,
+    "pitch_spread": 0.08,
+    "drive": 2.5,
+    "room": 0.25,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 0.8,
+      "gain": 0.7,
+      "attack": 0.15,
+      "decay": 0.25,
+      "freq_start": 110,
+      "freq_end": 180,
+      "sweep_time": 0.6,
+      "vibrato_hz": 12,
+      "vibrato_depth": 0.15,
+      "lowpass_start": 350,
+      "lowpass_end": 1400,
+      "resonance": 0.55,
+      "highpass": 100,
+      "drive": 2.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "triangle",
+      "start": 0.05,
+      "length": 0.75,
+      "gain": 0.6,
+      "attack": 0.1,
+      "decay": 0.2,
+      "freq_start": 165,
+      "freq_end": 270,
+      "sweep_time": 0.55,
+      "vibrato_hz": 8,
+      "vibrato_depth": 0.1,
+      "lowpass_start": 400,
+      "lowpass_end": 1600,
+      "resonance": 0.4,
+      "highpass": 120,
+      "drive": 1.5,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.1,
+      "length": 0.7,
+      "gain": 0.4,
+      "attack": 0.2,
+      "decay": 0.2,
+      "freq_start": 200,
+      "freq_end": 500,
+      "sweep_time": 0.5,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 500,
+      "lowpass_end": 1200,
+      "resonance": 0.3,
+      "highpass": 150,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Deep beastly roar with rising pitch charge windup",
+    "length": 0.9,
+    "pitch_spread": 0.1,
+    "drive": 3.0,
+    "room": 0.3,
+    "layers": [
+     {
+      "type": "square",
+      "start": 0.0,
+      "length": 0.85,
+      "gain": 0.65,
+      "attack": 0.18,
+      "decay": 0.22,
+      "freq_start": 120,
+      "freq_end": 210,
+      "sweep_time": 0.65,
+      "vibrato_hz": 16,
+      "vibrato_depth": 0.2,
+      "lowpass_start": 300,
+      "lowpass_end": 1200,
+      "resonance": 0.6,
+      "highpass": 100,
+      "drive": 2.5,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "saw",
+      "start": 0.02,
+      "length": 0.8,
+      "gain": 0.5,
+      "attack": 0.12,
+      "decay": 0.25,
+      "freq_start": 180,
+      "freq_end": 315,
+      "sweep_time": 0.6,
+      "vibrato_hz": 10,
+      "vibrato_depth": 0.12,
+      "lowpass_start": 450,
+      "lowpass_end": 1800,
+      "resonance": 0.45,
+      "highpass": 130,
+      "drive": 2.0,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Guttural wind-up snarl with organic pitch swell",
+    "length": 0.75,
+    "pitch_spread": 0.06,
+    "drive": 2.0,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 0.7,
+      "gain": 0.75,
+      "attack": 0.1,
+      "decay": 0.2,
+      "freq_start": 135,
+      "freq_end": 225,
+      "sweep_time": 0.5,
+      "vibrato_hz": 14,
+      "vibrato_depth": 0.18,
+      "lowpass_start": 400,
+      "lowpass_end": 1500,
+      "resonance": 0.5,
+      "highpass": 110,
+      "drive": 1.8,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.05,
+      "length": 0.65,
+      "gain": 0.35,
+      "attack": 0.15,
+      "decay": 0.18,
+      "freq_start": 300,
+      "freq_end": 700,
+      "sweep_time": 0.45,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 600,
+      "lowpass_end": 1600,
+      "resonance": 0.2,
+      "highpass": 180,
+      "drive": 1.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "skull_swing": {
+  "chosen": "new1",
+  "scores": {
+   "old": {
+    "score": [
+     2,
+     6
+    ],
+    "why": [
+     "Harsh metallic hiss steals focus from player's own swing.",
+     "A bit too bright and loud for a regular skeleton swing."
+    ]
+   },
+   "new1": {
+    "score": [
+     8,
+     8
+    ],
+    "why": [
+     "Clean, light airy whoosh; distinct and unobtrusive enemy swing.",
+     "Light airy swish, perfect understated secondary enemy swing."
+    ]
+   },
+   "new2": {
+    "score": [
+     5,
+     3
+    ],
+    "why": [
+     "Light and fast, though slightly chirpy and synthetic.",
+     "Odd tonal texture sounds like a processed breath or synth sound."
+    ]
+   },
+   "new3": {
+    "score": [
+     7,
+     7
+    ],
+    "why": [
+     "Soft subtle swish; pleasant, slightly duller than ideal edge.",
+     "Clean quick whoosh, fits well behind player action."
+    ]
+   }
+  },
+  "loudness": 0.252,
+  "limit": 0.448,
+  "recipe": {
+   "idea": "Subtle skeletal sword swing bandpassed 800-2200 Hz",
+   "length": 0.22,
+   "pitch_spread": 0.12,
+   "drive": 0.4,
+   "room": 0.08,
+   "layers": [
+    {
+     "type": "noise",
+     "start": 0.0,
+     "length": 0.18,
+     "gain": 0.55,
+     "attack": 0.04,
+     "decay": 0.06,
+     "freq_start": 800,
+     "freq_end": 1800,
+     "sweep_time": 0.08,
+     "vibrato_hz": 0,
+     "vibrato_depth": 0,
+     "lowpass_start": 1400,
+     "lowpass_end": 2400,
+     "resonance": 0.25,
+     "highpass": 750,
+     "drive": 0.3,
+     "repeat": 1,
+     "repeat_gap": 0,
+     "repeat_fall": 1.0
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Subtle skeletal sword swing bandpassed 800-2200 Hz",
+    "length": 0.22,
+    "pitch_spread": 0.12,
+    "drive": 0.4,
+    "room": 0.08,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.18,
+      "gain": 0.55,
+      "attack": 0.04,
+      "decay": 0.06,
+      "freq_start": 800,
+      "freq_end": 1800,
+      "sweep_time": 0.08,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1400,
+      "lowpass_end": 2400,
+      "resonance": 0.25,
+      "highpass": 750,
+      "drive": 0.3,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Soft light swoosh for enemy skeleton blade attack",
+    "length": 0.25,
+    "pitch_spread": 0.15,
+    "drive": 0.3,
+    "room": 0.05,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.2,
+      "gain": 0.5,
+      "attack": 0.05,
+      "decay": 0.07,
+      "freq_start": 650,
+      "freq_end": 1500,
+      "sweep_time": 0.09,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1200,
+      "lowpass_end": 2200,
+      "resonance": 0.2,
+      "highpass": 600,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "triangle",
+      "start": 0.02,
+      "length": 0.12,
+      "gain": 0.2,
+      "attack": 0.03,
+      "decay": 0.04,
+      "freq_start": 320,
+      "freq_end": 480,
+      "sweep_time": 0.06,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 900,
+      "lowpass_end": 1600,
+      "resonance": 0.1,
+      "highpass": 250,
+      "drive": 0.1,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Airy mid swipe with smooth attack and quiet end",
+    "length": 0.2,
+    "pitch_spread": 0.1,
+    "drive": 0.2,
+    "room": 0.06,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.17,
+      "gain": 0.45,
+      "attack": 0.04,
+      "decay": 0.05,
+      "freq_start": 900,
+      "freq_end": 2000,
+      "sweep_time": 0.07,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 1600,
+      "lowpass_end": 2500,
+      "resonance": 0.3,
+      "highpass": 800,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "skull_hit": {
+  "chosen": "new3",
+  "scores": {
+   "old": {
+    "score": [
+     5,
+     6
+    ],
+    "why": [
+     "Crisp and brittle, slightly too high-pitched and toy-like on repeat.",
+     "Slightly wet snap sound, lacks hollow bone character."
+    ]
+   },
+   "new1": {
+    "score": [
+     7,
+     5
+    ],
+    "why": [
+     "Balanced dry hollow clack; closest to bone and ear-friendly.",
+     "Too thin and plastic-sounding for bone impact."
+    ]
+   },
+   "new2": {
+    "score": [
+     4,
+     8
+    ],
+    "why": [
+     "Overly tonal woodblock pop; feels too musical for combat.",
+     "Good weight and hollow crunch texture for repetitive combat."
+    ]
+   },
+   "new3": {
+    "score": [
+     6,
+     9
+    ],
+    "why": [
+     "Mellow and pleasant on repeat, sounds more woody than bony.",
+     "Great hollow skeletal knock; clear, satisfying, and non-intrusive."
+    ]
+   }
+  },
+  "loudness": 0.2255,
+  "limit": 0.35,
+  "recipe": {
+   "idea": "Sharp bone shatter impact with body weight",
+   "length": 0.16,
+   "pitch_spread": 0.12,
+   "drive": 0.5,
+   "room": 0.06,
+   "layers": [
+    {
+     "type": "modal",
+     "start": 0.0,
+     "length": 0.14,
+     "gain": 0.95,
+     "attack": 0.001,
+     "decay": 0.045,
+     "freq_start": 600,
+     "freq_end": 600,
+     "sweep_time": 0.0,
+     "vibrato_hz": 0,
+     "vibrato_depth": 0,
+     "lowpass_start": 4500,
+     "lowpass_end": 4500,
+     "resonance": 0.25,
+     "highpass": 220,
+     "drive": 0.4,
+     "repeat": 1,
+     "repeat_gap": 0,
+     "repeat_fall": 1.0,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.045
+      },
+      {
+       "ratio": 1.38,
+       "gain": 0.65,
+       "decay": 0.035
+      },
+      {
+       "ratio": 2.05,
+       "gain": 0.5,
+       "decay": 0.025
+      },
+      {
+       "ratio": 2.95,
+       "gain": 0.35,
+       "decay": 0.015
+      }
+     ]
+    },
+    {
+     "type": "triangle",
+     "start": 0.002,
+     "length": 0.07,
+     "gain": 0.45,
+     "attack": 0.002,
+     "decay": 0.035,
+     "freq_start": 290,
+     "freq_end": 170,
+     "sweep_time": 0.025,
+     "vibrato_hz": 0,
+     "vibrato_depth": 0,
+     "lowpass_start": 700,
+     "lowpass_end": 350,
+     "resonance": 0.1,
+     "highpass": 130,
+     "drive": 0.2,
+     "repeat": 1,
+     "repeat_gap": 0,
+     "repeat_fall": 1.0
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Dry bone crackle with resonant modal bone clack",
+    "length": 0.18,
+    "pitch_spread": 0.15,
+    "drive": 0.6,
+    "room": 0.1,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.015,
+      "gain": 0.7,
+      "attack": 0.001,
+      "decay": 0.008,
+      "freq_start": 1500,
+      "freq_end": 800,
+      "sweep_time": 0.01,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 3500,
+      "lowpass_end": 1200,
+      "resonance": 0.1,
+      "highpass": 300,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.002,
+      "length": 0.15,
+      "gain": 0.85,
+      "attack": 0.002,
+      "decay": 0.05,
+      "freq_start": 520,
+      "freq_end": 520,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 4000,
+      "lowpass_end": 4000,
+      "resonance": 0.2,
+      "highpass": 200,
+      "drive": 0.4,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.05
+       },
+       {
+        "ratio": 1.46,
+        "gain": 0.6,
+        "decay": 0.04
+       },
+       {
+        "ratio": 2.18,
+        "gain": 0.45,
+        "decay": 0.03
+       },
+       {
+        "ratio": 3.12,
+        "gain": 0.3,
+        "decay": 0.02
+       }
+      ]
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.08,
+      "gain": 0.4,
+      "attack": 0.003,
+      "decay": 0.04,
+      "freq_start": 260,
+      "freq_end": 160,
+      "sweep_time": 0.03,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 600,
+      "lowpass_end": 300,
+      "resonance": 0.1,
+      "highpass": 120,
+      "drive": 0.3,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Skeleton rib impact with hollow bone thud",
+    "length": 0.2,
+    "pitch_spread": 0.18,
+    "drive": 0.8,
+    "room": 0.08,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.012,
+      "gain": 0.8,
+      "attack": 0.001,
+      "decay": 0.006,
+      "freq_start": 2000,
+      "freq_end": 1000,
+      "sweep_time": 0.008,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 4000,
+      "lowpass_end": 1500,
+      "resonance": 0.15,
+      "highpass": 250,
+      "drive": 0.6,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.003,
+      "length": 0.16,
+      "gain": 0.9,
+      "attack": 0.002,
+      "decay": 0.06,
+      "freq_start": 440,
+      "freq_end": 440,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 3500,
+      "lowpass_end": 3500,
+      "resonance": 0.2,
+      "highpass": 180,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.06
+       },
+       {
+        "ratio": 1.52,
+        "gain": 0.7,
+        "decay": 0.045
+       },
+       {
+        "ratio": 2.34,
+        "gain": 0.4,
+        "decay": 0.03
+       },
+       {
+        "ratio": 3.41,
+        "gain": 0.25,
+        "decay": 0.018
+       }
+      ]
+     },
+     {
+      "type": "sine",
+      "start": 0.0,
+      "length": 0.09,
+      "gain": 0.5,
+      "attack": 0.002,
+      "decay": 0.05,
+      "freq_start": 220,
+      "freq_end": 130,
+      "sweep_time": 0.035,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 500,
+      "lowpass_end": 250,
+      "resonance": 0.1,
+      "highpass": 110,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Sharp bone shatter impact with body weight",
+    "length": 0.16,
+    "pitch_spread": 0.12,
+    "drive": 0.5,
+    "room": 0.06,
+    "layers": [
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.14,
+      "gain": 0.95,
+      "attack": 0.001,
+      "decay": 0.045,
+      "freq_start": 600,
+      "freq_end": 600,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 4500,
+      "lowpass_end": 4500,
+      "resonance": 0.25,
+      "highpass": 220,
+      "drive": 0.4,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.045
+       },
+       {
+        "ratio": 1.38,
+        "gain": 0.65,
+        "decay": 0.035
+       },
+       {
+        "ratio": 2.05,
+        "gain": 0.5,
+        "decay": 0.025
+       },
+       {
+        "ratio": 2.95,
+        "gain": 0.35,
+        "decay": 0.015
+       }
+      ]
+     },
+     {
+      "type": "triangle",
+      "start": 0.002,
+      "length": 0.07,
+      "gain": 0.45,
+      "attack": 0.002,
+      "decay": 0.035,
+      "freq_start": 290,
+      "freq_end": 170,
+      "sweep_time": 0.025,
+      "vibrato_hz": 0,
+      "vibrato_depth": 0,
+      "lowpass_start": 700,
+      "lowpass_end": 350,
+      "resonance": 0.1,
+      "highpass": 130,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "shield": {
+  "chosen": "new1",
+  "scores": {
+   "old": {
+    "score": [
+     3,
+     2
+    ],
+    "why": [
+     "Delicate bell ping lacks shield weight, terrible for bash or cry.",
+     "High pitch UI chime, entirely wrong for a combat shield action."
+    ]
+   },
+   "new1": {
+    "score": [
+     7,
+     9
+    ],
+    "why": [
+     "Crisp heavy metallic thud fits blocks/bashes; weak for war cry.",
+     "Excellent heavy metallic clank with solid transient for blocking and bash."
+    ]
+   },
+   "new2": {
+    "score": [
+     2,
+     3
+    ],
+    "why": [
+     "Buzzy synth zap feels sci-fi, harsh and fatiguing on repeat.",
+     "Too synthetic and laser-like; lacks metallic weight and shield resonance."
+    ]
+   },
+   "new3": {
+    "score": [
+     6,
+     5
+    ],
+    "why": [
+     "Heavy punchy block/bash, slightly muddy tail; weak fit for war cry.",
+     "Dull low thud that misses the crisp metal timbre of a shield."
+    ]
+   }
+  },
+  "loudness": 0.2729,
+  "limit": 0.98,
+  "recipe": {
+   "idea": "Heavy iron buckler clang with scrape and bash thud",
+   "length": 0.72,
+   "pitch_spread": 0.08,
+   "drive": 1.4,
+   "room": 0.22,
+   "layers": [
+    {
+     "type": "noise",
+     "start": 0.0,
+     "length": 0.09,
+     "gain": 1.15,
+     "attack": 0.001,
+     "decay": 0.024,
+     "highpass": 1400,
+     "lowpass_start": 9500,
+     "lowpass_end": 3200,
+     "resonance": 0.35,
+     "drive": 1.2
+    },
+    {
+     "type": "noise",
+     "start": 0.004,
+     "length": 0.22,
+     "gain": 0.78,
+     "attack": 0.008,
+     "decay": 0.075,
+     "highpass": 1800,
+     "lowpass_start": 5800,
+     "lowpass_end": 2100,
+     "resonance": 0.58,
+     "drive": 1.0
+    },
+    {
+     "type": "triangle",
+     "start": 0.0,
+     "length": 0.28,
+     "gain": 1.05,
+     "attack": 0.002,
+     "decay": 0.11,
+     "freq_start": 235,
+     "freq_end": 105,
+     "sweep_time": 0.055,
+     "lowpass_start": 900,
+     "lowpass_end": 260,
+     "resonance": 0.25,
+     "drive": 1.8
+    },
+    {
+     "type": "modal",
+     "start": 0.0,
+     "length": 0.58,
+     "gain": 0.95,
+     "attack": 0.001,
+     "decay": 0.16,
+     "freq_start": 238,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 0.85,
+       "decay": 0.21
+      },
+      {
+       "ratio": 1.47,
+       "gain": 0.92,
+       "decay": 0.17
+      },
+      {
+       "ratio": 1.89,
+       "gain": 0.78,
+       "decay": 0.14
+      },
+      {
+       "ratio": 2.34,
+       "gain": 0.66,
+       "decay": 0.11
+      },
+      {
+       "ratio": 2.71,
+       "gain": 0.58,
+       "decay": 0.09
+      },
+      {
+       "ratio": 3.16,
+       "gain": 0.45,
+       "decay": 0.075
+      },
+      {
+       "ratio": 3.83,
+       "gain": 0.35,
+       "decay": 0.06
+      },
+      {
+       "ratio": 4.41,
+       "gain": 0.26,
+       "decay": 0.045
+      }
+     ],
+     "highpass": 140,
+     "drive": 0.9
+    },
+    {
+     "type": "modal",
+     "start": 0.002,
+     "length": 0.32,
+     "gain": 0.44,
+     "attack": 0.001,
+     "decay": 0.07,
+     "freq_start": 890,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 0.8,
+       "decay": 0.095
+      },
+      {
+       "ratio": 1.38,
+       "gain": 0.7,
+       "decay": 0.07
+      },
+      {
+       "ratio": 1.79,
+       "gain": 0.55,
+       "decay": 0.055
+      },
+      {
+       "ratio": 2.26,
+       "gain": 0.45,
+       "decay": 0.04
+      },
+      {
+       "ratio": 2.91,
+       "gain": 0.3,
+       "decay": 0.03
+      },
+      {
+       "ratio": 3.53,
+       "gain": 0.22,
+       "decay": 0.024
+      }
+     ],
+     "highpass": 600
+    },
+    {
+     "type": "noise",
+     "start": 0.045,
+     "length": 0.18,
+     "gain": 0.26,
+     "attack": 0.01,
+     "decay": 0.065,
+     "highpass": 450,
+     "lowpass_start": 1800,
+     "lowpass_end": 700,
+     "resonance": 0.3
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Heavy iron buckler clang with scrape and bash thud",
+    "length": 0.72,
+    "pitch_spread": 0.08,
+    "drive": 1.4,
+    "room": 0.22,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.09,
+      "gain": 1.15,
+      "attack": 0.001,
+      "decay": 0.024,
+      "highpass": 1400,
+      "lowpass_start": 9500,
+      "lowpass_end": 3200,
+      "resonance": 0.35,
+      "drive": 1.2
+     },
+     {
+      "type": "noise",
+      "start": 0.004,
+      "length": 0.22,
+      "gain": 0.78,
+      "attack": 0.008,
+      "decay": 0.075,
+      "highpass": 1800,
+      "lowpass_start": 5800,
+      "lowpass_end": 2100,
+      "resonance": 0.58,
+      "drive": 1.0
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.28,
+      "gain": 1.05,
+      "attack": 0.002,
+      "decay": 0.11,
+      "freq_start": 235,
+      "freq_end": 105,
+      "sweep_time": 0.055,
+      "lowpass_start": 900,
+      "lowpass_end": 260,
+      "resonance": 0.25,
+      "drive": 1.8
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.58,
+      "gain": 0.95,
+      "attack": 0.001,
+      "decay": 0.16,
+      "freq_start": 238,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.85,
+        "decay": 0.21
+       },
+       {
+        "ratio": 1.47,
+        "gain": 0.92,
+        "decay": 0.17
+       },
+       {
+        "ratio": 1.89,
+        "gain": 0.78,
+        "decay": 0.14
+       },
+       {
+        "ratio": 2.34,
+        "gain": 0.66,
+        "decay": 0.11
+       },
+       {
+        "ratio": 2.71,
+        "gain": 0.58,
+        "decay": 0.09
+       },
+       {
+        "ratio": 3.16,
+        "gain": 0.45,
+        "decay": 0.075
+       },
+       {
+        "ratio": 3.83,
+        "gain": 0.35,
+        "decay": 0.06
+       },
+       {
+        "ratio": 4.41,
+        "gain": 0.26,
+        "decay": 0.045
+       }
+      ],
+      "highpass": 140,
+      "drive": 0.9
+     },
+     {
+      "type": "modal",
+      "start": 0.002,
+      "length": 0.32,
+      "gain": 0.44,
+      "attack": 0.001,
+      "decay": 0.07,
+      "freq_start": 890,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.8,
+        "decay": 0.095
+       },
+       {
+        "ratio": 1.38,
+        "gain": 0.7,
+        "decay": 0.07
+       },
+       {
+        "ratio": 1.79,
+        "gain": 0.55,
+        "decay": 0.055
+       },
+       {
+        "ratio": 2.26,
+        "gain": 0.45,
+        "decay": 0.04
+       },
+       {
+        "ratio": 2.91,
+        "gain": 0.3,
+        "decay": 0.03
+       },
+       {
+        "ratio": 3.53,
+        "gain": 0.22,
+        "decay": 0.024
+       }
+      ],
+      "highpass": 600
+     },
+     {
+      "type": "noise",
+      "start": 0.045,
+      "length": 0.18,
+      "gain": 0.26,
+      "attack": 0.01,
+      "decay": 0.065,
+      "highpass": 450,
+      "lowpass_start": 1800,
+      "lowpass_end": 700,
+      "resonance": 0.3
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Steel kite shield parry with glancing metallic scrape",
+    "length": 0.66,
+    "pitch_spread": 0.1,
+    "drive": 1.2,
+    "room": 0.25,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.08,
+      "gain": 1.1,
+      "attack": 0.001,
+      "decay": 0.018,
+      "highpass": 2200,
+      "lowpass_start": 10000,
+      "lowpass_end": 4000,
+      "resonance": 0.4,
+      "drive": 1.1
+     },
+     {
+      "type": "noise",
+      "start": 0.005,
+      "length": 0.28,
+      "gain": 0.85,
+      "attack": 0.022,
+      "decay": 0.11,
+      "highpass": 2400,
+      "lowpass_start": 7600,
+      "lowpass_end": 2800,
+      "resonance": 0.68,
+      "drive": 1.2
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.52,
+      "gain": 0.92,
+      "attack": 0.001,
+      "decay": 0.15,
+      "freq_start": 318,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.82,
+        "decay": 0.19
+       },
+       {
+        "ratio": 1.31,
+        "gain": 0.88,
+        "decay": 0.16
+       },
+       {
+        "ratio": 1.72,
+        "gain": 0.76,
+        "decay": 0.13
+       },
+       {
+        "ratio": 2.19,
+        "gain": 0.68,
+        "decay": 0.1
+       },
+       {
+        "ratio": 2.63,
+        "gain": 0.52,
+        "decay": 0.08
+       },
+       {
+        "ratio": 3.11,
+        "gain": 0.44,
+        "decay": 0.065
+       },
+       {
+        "ratio": 3.67,
+        "gain": 0.32,
+        "decay": 0.05
+       },
+       {
+        "ratio": 4.29,
+        "gain": 0.25,
+        "decay": 0.04
+       },
+       {
+        "ratio": 4.94,
+        "gain": 0.18,
+        "decay": 0.032
+       }
+      ],
+      "highpass": 180,
+      "drive": 0.8
+     },
+     {
+      "type": "sine",
+      "start": 0.0,
+      "length": 0.26,
+      "gain": 0.88,
+      "attack": 0.002,
+      "decay": 0.095,
+      "freq_start": 265,
+      "freq_end": 118,
+      "sweep_time": 0.045,
+      "lowpass_start": 650,
+      "lowpass_end": 220,
+      "drive": 1.1
+     },
+     {
+      "type": "modal",
+      "start": 0.055,
+      "length": 0.16,
+      "gain": 0.28,
+      "attack": 0.001,
+      "decay": 0.04,
+      "freq_start": 640,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.8,
+        "decay": 0.045
+       },
+       {
+        "ratio": 1.44,
+        "gain": 0.68,
+        "decay": 0.035
+       },
+       {
+        "ratio": 2.09,
+        "gain": 0.52,
+        "decay": 0.028
+       },
+       {
+        "ratio": 2.73,
+        "gain": 0.4,
+        "decay": 0.02
+       },
+       {
+        "ratio": 3.48,
+        "gain": 0.28,
+        "decay": 0.016
+       }
+      ],
+      "repeat": 3,
+      "repeat_gap": 0.032,
+      "repeat_fall": 0.62,
+      "highpass": 400
+     },
+     {
+      "type": "modal",
+      "start": 0.002,
+      "length": 0.46,
+      "gain": 0.22,
+      "attack": 0.002,
+      "decay": 0.16,
+      "freq_start": 1140,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.7,
+        "decay": 0.24
+       },
+       {
+        "ratio": 1.49,
+        "gain": 0.52,
+        "decay": 0.19
+       },
+       {
+        "ratio": 2.13,
+        "gain": 0.38,
+        "decay": 0.15
+       },
+       {
+        "ratio": 2.87,
+        "gain": 0.26,
+        "decay": 0.12
+       }
+      ],
+      "highpass": 850
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Braced shield bash thump with grit and low cry",
+    "length": 0.78,
+    "pitch_spread": 0.07,
+    "drive": 1.9,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.1,
+      "gain": 1.15,
+      "attack": 0.001,
+      "decay": 0.028,
+      "highpass": 900,
+      "lowpass_start": 6500,
+      "lowpass_end": 1800,
+      "resonance": 0.35,
+      "drive": 1.5
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.34,
+      "gain": 1.18,
+      "attack": 0.002,
+      "decay": 0.14,
+      "freq_start": 250,
+      "freq_end": 102,
+      "sweep_time": 0.07,
+      "lowpass_start": 850,
+      "lowpass_end": 230,
+      "resonance": 0.3,
+      "drive": 2.4
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.48,
+      "gain": 0.86,
+      "attack": 0.001,
+      "decay": 0.13,
+      "freq_start": 192,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.8,
+        "decay": 0.18
+       },
+       {
+        "ratio": 1.42,
+        "gain": 0.86,
+        "decay": 0.14
+       },
+       {
+        "ratio": 1.87,
+        "gain": 0.72,
+        "decay": 0.11
+       },
+       {
+        "ratio": 2.41,
+        "gain": 0.62,
+        "decay": 0.09
+       },
+       {
+        "ratio": 2.96,
+        "gain": 0.48,
+        "decay": 0.072
+       },
+       {
+        "ratio": 3.52,
+        "gain": 0.38,
+        "decay": 0.058
+       },
+       {
+        "ratio": 4.18,
+        "gain": 0.26,
+        "decay": 0.046
+       },
+       {
+        "ratio": 4.83,
+        "gain": 0.2,
+        "decay": 0.036
+       }
+      ],
+      "highpass": 130,
+      "drive": 1.1
+     },
+     {
+      "type": "noise",
+      "start": 0.006,
+      "length": 0.24,
+      "gain": 0.65,
+      "attack": 0.012,
+      "decay": 0.085,
+      "highpass": 1500,
+      "lowpass_start": 5200,
+      "lowpass_end": 1700,
+      "resonance": 0.5,
+      "drive": 0.8
+     },
+     {
+      "type": "saw",
+      "start": 0.03,
+      "length": 0.34,
+      "gain": 0.42,
+      "attack": 0.025,
+      "decay": 0.14,
+      "freq_start": 185,
+      "freq_end": 142,
+      "sweep_time": 0.16,
+      "vibrato_hz": 22,
+      "vibrato_depth": 0.035,
+      "highpass": 180,
+      "lowpass_start": 920,
+      "lowpass_end": 420,
+      "resonance": 0.72,
+      "drive": 1.6
+     },
+     {
+      "type": "noise",
+      "start": 0.035,
+      "length": 0.28,
+      "gain": 0.22,
+      "attack": 0.03,
+      "decay": 0.11,
+      "highpass": 650,
+      "lowpass_start": 2600,
+      "lowpass_end": 1100,
+      "resonance": 0.62
+     }
+    ]
+   }
+  }
+ },
+ "player_hurt": {
+  "chosen": "new2",
+  "scores": {
+   "old": {
+    "score": [
+     5,
+     5
+    ],
+    "why": [
+     "Clean retro thup, slightly soft and lacking urgent danger cue.",
+     "Too muffled; low-frequency thud gets lost during intense combat."
+    ]
+   },
+   "new1": {
+    "score": [
+     7,
+     4
+    ],
+    "why": [
+     "Punchy gritty damage cue cuts through cleanly and stays tolerable.",
+     "Extremely subtle low-end bump; lacks impact and visual-audio urgency."
+    ]
+   },
+   "new2": {
+    "score": [
+     6,
+     6
+    ],
+    "why": [
+     "Sharp, unmistakable hit cue; slightly thin, spiky on rapid repeats.",
+     "Decent punchy hit, but feels slightly artificial and dry."
+    ]
+   },
+   "new3": {
+    "score": [
+     4,
+     8
+    ],
+    "why": [
+     "Muddy low buzz lacks crisp transient needed for instant alert.",
+     "Sharp, cutting impact with great readability for urgent player damage."
+    ]
+   }
+  },
+  "loudness": 0.2891,
+  "limit": 0.392,
+  "recipe": {
+   "idea": "Stinging slash crunch with chainmail jingle and gasp",
+   "length": 0.3,
+   "pitch_spread": 0.11,
+   "drive": 1.3,
+   "room": 0.12,
+   "layers": [
+    {
+     "type": "noise",
+     "start": 0.0,
+     "length": 0.11,
+     "gain": 1.15,
+     "attack": 0.001,
+     "decay": 0.032,
+     "highpass": 1500,
+     "lowpass_start": 9600,
+     "lowpass_end": 2800,
+     "resonance": 0.45,
+     "drive": 1.2
+    },
+    {
+     "type": "sine",
+     "start": 0.0,
+     "length": 0.19,
+     "gain": 0.95,
+     "attack": 0.001,
+     "decay": 0.075,
+     "freq_start": 310,
+     "freq_end": 118,
+     "sweep_time": 0.038,
+     "lowpass_start": 900,
+     "lowpass_end": 260,
+     "drive": 1.2
+    },
+    {
+     "type": "modal",
+     "start": 0.008,
+     "length": 0.12,
+     "gain": 0.38,
+     "attack": 0.001,
+     "decay": 0.028,
+     "freq_start": 1180,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 0.85,
+       "decay": 0.04
+      },
+      {
+       "ratio": 1.37,
+       "gain": 0.72,
+       "decay": 0.03
+      },
+      {
+       "ratio": 1.84,
+       "gain": 0.58,
+       "decay": 0.024
+      },
+      {
+       "ratio": 2.41,
+       "gain": 0.4,
+       "decay": 0.02
+      },
+      {
+       "ratio": 3.07,
+       "gain": 0.28,
+       "decay": 0.016
+      }
+     ],
+     "repeat": 3,
+     "repeat_gap": 0.028,
+     "repeat_fall": 0.68,
+     "highpass": 850
+    },
+    {
+     "type": "noise",
+     "start": 0.02,
+     "length": 0.19,
+     "gain": 0.52,
+     "attack": 0.014,
+     "decay": 0.065,
+     "highpass": 820,
+     "lowpass_start": 3200,
+     "lowpass_end": 1150,
+     "resonance": 0.68
+    },
+    {
+     "type": "triangle",
+     "start": 0.02,
+     "length": 0.16,
+     "gain": 0.35,
+     "attack": 0.01,
+     "decay": 0.055,
+     "freq_start": 255,
+     "freq_end": 158,
+     "sweep_time": 0.07,
+     "lowpass_start": 950,
+     "lowpass_end": 420,
+     "resonance": 0.55,
+     "drive": 1.2
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Armor crunch, plate clink, and sharp knight grunt",
+    "length": 0.32,
+    "pitch_spread": 0.09,
+    "drive": 1.5,
+    "room": 0.14,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.09,
+      "gain": 1.1,
+      "attack": 0.001,
+      "decay": 0.024,
+      "highpass": 950,
+      "lowpass_start": 8200,
+      "lowpass_end": 2200,
+      "resonance": 0.4,
+      "drive": 1.6
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.21,
+      "gain": 1.02,
+      "attack": 0.002,
+      "decay": 0.085,
+      "freq_start": 245,
+      "freq_end": 108,
+      "sweep_time": 0.045,
+      "lowpass_start": 800,
+      "lowpass_end": 240,
+      "drive": 1.3
+     },
+     {
+      "type": "modal",
+      "start": 0.003,
+      "length": 0.19,
+      "gain": 0.56,
+      "attack": 0.001,
+      "decay": 0.055,
+      "freq_start": 430,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.8,
+        "decay": 0.075
+       },
+       {
+        "ratio": 1.46,
+        "gain": 0.75,
+        "decay": 0.058
+       },
+       {
+        "ratio": 2.03,
+        "gain": 0.6,
+        "decay": 0.045
+       },
+       {
+        "ratio": 2.61,
+        "gain": 0.48,
+        "decay": 0.035
+       },
+       {
+        "ratio": 3.34,
+        "gain": 0.35,
+        "decay": 0.028
+       },
+       {
+        "ratio": 4.12,
+        "gain": 0.24,
+        "decay": 0.022
+       }
+      ],
+      "highpass": 300,
+      "drive": 0.8
+     },
+     {
+      "type": "saw",
+      "start": 0.018,
+      "length": 0.22,
+      "gain": 0.6,
+      "attack": 0.012,
+      "decay": 0.075,
+      "freq_start": 210,
+      "freq_end": 132,
+      "sweep_time": 0.09,
+      "vibrato_hz": 26,
+      "vibrato_depth": 0.03,
+      "highpass": 170,
+      "lowpass_start": 880,
+      "lowpass_end": 380,
+      "resonance": 0.76,
+      "drive": 1.4
+     },
+     {
+      "type": "noise",
+      "start": 0.018,
+      "length": 0.18,
+      "gain": 0.28,
+      "attack": 0.012,
+      "decay": 0.06,
+      "highpass": 650,
+      "lowpass_start": 2400,
+      "lowpass_end": 950,
+      "resonance": 0.55
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Stinging slash crunch with chainmail jingle and gasp",
+    "length": 0.3,
+    "pitch_spread": 0.11,
+    "drive": 1.3,
+    "room": 0.12,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.11,
+      "gain": 1.15,
+      "attack": 0.001,
+      "decay": 0.032,
+      "highpass": 1500,
+      "lowpass_start": 9600,
+      "lowpass_end": 2800,
+      "resonance": 0.45,
+      "drive": 1.2
+     },
+     {
+      "type": "sine",
+      "start": 0.0,
+      "length": 0.19,
+      "gain": 0.95,
+      "attack": 0.001,
+      "decay": 0.075,
+      "freq_start": 310,
+      "freq_end": 118,
+      "sweep_time": 0.038,
+      "lowpass_start": 900,
+      "lowpass_end": 260,
+      "drive": 1.2
+     },
+     {
+      "type": "modal",
+      "start": 0.008,
+      "length": 0.12,
+      "gain": 0.38,
+      "attack": 0.001,
+      "decay": 0.028,
+      "freq_start": 1180,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.85,
+        "decay": 0.04
+       },
+       {
+        "ratio": 1.37,
+        "gain": 0.72,
+        "decay": 0.03
+       },
+       {
+        "ratio": 1.84,
+        "gain": 0.58,
+        "decay": 0.024
+       },
+       {
+        "ratio": 2.41,
+        "gain": 0.4,
+        "decay": 0.02
+       },
+       {
+        "ratio": 3.07,
+        "gain": 0.28,
+        "decay": 0.016
+       }
+      ],
+      "repeat": 3,
+      "repeat_gap": 0.028,
+      "repeat_fall": 0.68,
+      "highpass": 850
+     },
+     {
+      "type": "noise",
+      "start": 0.02,
+      "length": 0.19,
+      "gain": 0.52,
+      "attack": 0.014,
+      "decay": 0.065,
+      "highpass": 820,
+      "lowpass_start": 3200,
+      "lowpass_end": 1150,
+      "resonance": 0.68
+     },
+     {
+      "type": "triangle",
+      "start": 0.02,
+      "length": 0.16,
+      "gain": 0.35,
+      "attack": 0.01,
+      "decay": 0.055,
+      "freq_start": 255,
+      "freq_end": 158,
+      "sweep_time": 0.07,
+      "lowpass_start": 950,
+      "lowpass_end": 420,
+      "resonance": 0.55,
+      "drive": 1.2
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Heavy blunt hit with dull helm ring and oof",
+    "length": 0.35,
+    "pitch_spread": 0.08,
+    "drive": 1.8,
+    "room": 0.16,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.09,
+      "gain": 1.1,
+      "attack": 0.001,
+      "decay": 0.026,
+      "highpass": 600,
+      "lowpass_start": 5800,
+      "lowpass_end": 1600,
+      "resonance": 0.32,
+      "drive": 1.8
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.26,
+      "gain": 1.15,
+      "attack": 0.002,
+      "decay": 0.105,
+      "freq_start": 215,
+      "freq_end": 100,
+      "sweep_time": 0.055,
+      "lowpass_start": 680,
+      "lowpass_end": 200,
+      "drive": 2.0
+     },
+     {
+      "type": "modal",
+      "start": 0.002,
+      "length": 0.26,
+      "gain": 0.52,
+      "attack": 0.001,
+      "decay": 0.08,
+      "freq_start": 292,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.8,
+        "decay": 0.11
+       },
+       {
+        "ratio": 1.39,
+        "gain": 0.74,
+        "decay": 0.085
+       },
+       {
+        "ratio": 1.92,
+        "gain": 0.6,
+        "decay": 0.068
+       },
+       {
+        "ratio": 2.53,
+        "gain": 0.46,
+        "decay": 0.05
+       },
+       {
+        "ratio": 3.17,
+        "gain": 0.34,
+        "decay": 0.04
+       },
+       {
+        "ratio": 3.88,
+        "gain": 0.24,
+        "decay": 0.032
+       },
+       {
+        "ratio": 4.65,
+        "gain": 0.18,
+        "decay": 0.026
+       }
+      ],
+      "highpass": 210,
+      "drive": 0.9
+     },
+     {
+      "type": "saw",
+      "start": 0.025,
+      "length": 0.24,
+      "gain": 0.68,
+      "attack": 0.016,
+      "decay": 0.085,
+      "freq_start": 176,
+      "freq_end": 118,
+      "sweep_time": 0.11,
+      "vibrato_hz": 18,
+      "vibrato_depth": 0.025,
+      "highpass": 140,
+      "lowpass_start": 690,
+      "lowpass_end": 310,
+      "resonance": 0.78,
+      "drive": 1.5
+     },
+     {
+      "type": "noise",
+      "start": 0.04,
+      "length": 0.07,
+      "gain": 0.32,
+      "attack": 0.003,
+      "decay": 0.025,
+      "highpass": 900,
+      "lowpass_start": 3000,
+      "lowpass_end": 1200
+     }
+    ]
+   }
+  }
+ },
+ "tree_fall": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     3,
+     9
+    ],
+    "why": [
+     "Airy noise whoosh lacks woody crack and solid grounded weight.",
+     "Rich wooden crash and debris crackle; fits timber fall and construction."
+    ]
+   },
+   "new1": {
+    "score": [
+     5,
+     2
+    ],
+    "why": [
+     "Conveys gritty crack and fall, too noisy for tower placement.",
+     "Low pitched monster growl sound, completely unfit for wood or impact."
+    ]
+   },
+   "new2": {
+    "score": [
+     4,
+     3
+    ],
+    "why": [
+     "Bouncy cartoonish drop lacks realistic crack and heavy slam punch.",
+     "Unrealistic sliding synth pitch bend, sounds unnatural."
+    ]
+   },
+   "new3": {
+    "score": [
+     7,
+     8
+    ],
+    "why": [
+     "Warm woody knock and low thud; fits tower placement best.",
+     "Good heavy weight and ground impact, versatile for slams and wood."
+    ]
+   }
+  },
+  "loudness": 0.3557,
+  "limit": 1.96,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Wood creak, splinter snap, heavy thud and leaf rustle",
+    "length": 1.72,
+    "pitch_spread": 0.08,
+    "drive": 0.9,
+    "room": 0.24,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 0.38,
+      "gain": 0.36,
+      "attack": 0.05,
+      "decay": 0.2,
+      "freq_start": 165,
+      "freq_end": 128,
+      "sweep_time": 0.22,
+      "vibrato_hz": 32,
+      "vibrato_depth": 0.06,
+      "highpass": 160,
+      "lowpass_start": 950,
+      "lowpass_end": 520,
+      "resonance": 0.68,
+      "drive": 1.2
+     },
+     {
+      "type": "noise",
+      "start": 0.12,
+      "length": 0.14,
+      "gain": 0.72,
+      "attack": 0.002,
+      "decay": 0.042,
+      "highpass": 650,
+      "lowpass_start": 5200,
+      "lowpass_end": 1900,
+      "resonance": 0.42,
+      "drive": 1.1,
+      "repeat": 4,
+      "repeat_gap": 0.052,
+      "repeat_fall": 0.78
+     },
+     {
+      "type": "modal",
+      "start": 0.24,
+      "length": 0.24,
+      "gain": 0.58,
+      "attack": 0.002,
+      "decay": 0.075,
+      "freq_start": 285,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.9,
+        "decay": 0.11
+       },
+       {
+        "ratio": 2.52,
+        "gain": 0.62,
+        "decay": 0.08
+       },
+       {
+        "ratio": 4.18,
+        "gain": 0.4,
+        "decay": 0.055
+       },
+       {
+        "ratio": 5.64,
+        "gain": 0.24,
+        "decay": 0.04
+       },
+       {
+        "ratio": 1.67,
+        "gain": 0.35,
+        "decay": 0.09
+       },
+       {
+        "ratio": 3.14,
+        "gain": 0.28,
+        "decay": 0.065
+       }
+      ],
+      "repeat": 2,
+      "repeat_gap": 0.07,
+      "repeat_fall": 0.72,
+      "highpass": 150
+     },
+     {
+      "type": "noise",
+      "start": 0.42,
+      "length": 0.52,
+      "gain": 0.32,
+      "attack": 0.18,
+      "decay": 0.19,
+      "highpass": 220,
+      "lowpass_start": 1800,
+      "lowpass_end": 620,
+      "resonance": 0.38
+     },
+     {
+      "type": "triangle",
+      "start": 0.88,
+      "length": 0.46,
+      "gain": 1.2,
+      "attack": 0.004,
+      "decay": 0.16,
+      "freq_start": 195,
+      "freq_end": 95,
+      "sweep_time": 0.085,
+      "lowpass_start": 520,
+      "lowpass_end": 170,
+      "resonance": 0.25,
+      "drive": 1.6
+     },
+     {
+      "type": "noise",
+      "start": 0.88,
+      "length": 0.26,
+      "gain": 0.88,
+      "attack": 0.003,
+      "decay": 0.065,
+      "highpass": 180,
+      "lowpass_start": 2800,
+      "lowpass_end": 720,
+      "resonance": 0.25
+     },
+     {
+      "type": "noise",
+      "start": 0.86,
+      "length": 0.76,
+      "gain": 0.38,
+      "attack": 0.08,
+      "decay": 0.28,
+      "highpass": 1100,
+      "lowpass_start": 5600,
+      "lowpass_end": 2200,
+      "resonance": 0.3
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Dry wood crack into heavy earthy ground slam thud",
+    "length": 1.25,
+    "pitch_spread": 0.09,
+    "drive": 1.1,
+    "room": 0.22,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.12,
+      "gain": 0.78,
+      "attack": 0.001,
+      "decay": 0.032,
+      "highpass": 750,
+      "lowpass_start": 6000,
+      "lowpass_end": 2100,
+      "resonance": 0.45,
+      "drive": 1.2,
+      "repeat": 2,
+      "repeat_gap": 0.045,
+      "repeat_fall": 0.75
+     },
+     {
+      "type": "modal",
+      "start": 0.01,
+      "length": 0.28,
+      "gain": 0.55,
+      "attack": 0.002,
+      "decay": 0.08,
+      "freq_start": 240,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.92,
+        "decay": 0.12
+       },
+       {
+        "ratio": 2.48,
+        "gain": 0.58,
+        "decay": 0.085
+       },
+       {
+        "ratio": 3.94,
+        "gain": 0.36,
+        "decay": 0.058
+       },
+       {
+        "ratio": 1.63,
+        "gain": 0.3,
+        "decay": 0.09
+       },
+       {
+        "ratio": 3.08,
+        "gain": 0.24,
+        "decay": 0.062
+       },
+       {
+        "ratio": 5.21,
+        "gain": 0.18,
+        "decay": 0.04
+       }
+      ],
+      "highpass": 140
+     },
+     {
+      "type": "noise",
+      "start": 0.1,
+      "length": 0.32,
+      "gain": 0.36,
+      "attack": 0.06,
+      "decay": 0.12,
+      "highpass": 260,
+      "lowpass_start": 2400,
+      "lowpass_end": 550,
+      "resonance": 0.42
+     },
+     {
+      "type": "triangle",
+      "start": 0.34,
+      "length": 0.48,
+      "gain": 1.25,
+      "attack": 0.003,
+      "decay": 0.17,
+      "freq_start": 210,
+      "freq_end": 92,
+      "sweep_time": 0.075,
+      "lowpass_start": 620,
+      "lowpass_end": 165,
+      "resonance": 0.28,
+      "drive": 1.9
+     },
+     {
+      "type": "noise",
+      "start": 0.34,
+      "length": 0.28,
+      "gain": 0.92,
+      "attack": 0.002,
+      "decay": 0.075,
+      "highpass": 190,
+      "lowpass_start": 3200,
+      "lowpass_end": 780,
+      "drive": 1.1
+     },
+     {
+      "type": "noise",
+      "start": 0.44,
+      "length": 0.12,
+      "gain": 0.32,
+      "attack": 0.004,
+      "decay": 0.035,
+      "highpass": 800,
+      "lowpass_start": 3800,
+      "lowpass_end": 1400,
+      "repeat": 5,
+      "repeat_gap": 0.075,
+      "repeat_fall": 0.72
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Heavy timber groan, solid tower drop thump, wood settle",
+    "length": 1.48,
+    "pitch_spread": 0.07,
+    "drive": 0.8,
+    "room": 0.26,
+    "layers": [
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.34,
+      "gain": 0.42,
+      "attack": 0.04,
+      "decay": 0.18,
+      "freq_start": 148,
+      "freq_end": 118,
+      "sweep_time": 0.2,
+      "vibrato_hz": 26,
+      "vibrato_depth": 0.055,
+      "highpass": 120,
+      "lowpass_start": 760,
+      "lowpass_end": 400,
+      "resonance": 0.72,
+      "drive": 1.1
+     },
+     {
+      "type": "noise",
+      "start": 0.06,
+      "length": 0.12,
+      "gain": 0.52,
+      "attack": 0.003,
+      "decay": 0.038,
+      "highpass": 580,
+      "lowpass_start": 4200,
+      "lowpass_end": 1600,
+      "resonance": 0.4,
+      "repeat": 3,
+      "repeat_gap": 0.068,
+      "repeat_fall": 0.8
+     },
+     {
+      "type": "triangle",
+      "start": 0.44,
+      "length": 0.5,
+      "gain": 1.18,
+      "attack": 0.003,
+      "decay": 0.18,
+      "freq_start": 182,
+      "freq_end": 88,
+      "sweep_time": 0.08,
+      "lowpass_start": 480,
+      "lowpass_end": 155,
+      "resonance": 0.24,
+      "drive": 1.5
+     },
+     {
+      "type": "modal",
+      "start": 0.44,
+      "length": 0.4,
+      "gain": 0.68,
+      "attack": 0.002,
+      "decay": 0.11,
+      "freq_start": 205,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.95,
+        "decay": 0.16
+       },
+       {
+        "ratio": 2.58,
+        "gain": 0.62,
+        "decay": 0.11
+       },
+       {
+        "ratio": 4.12,
+        "gain": 0.38,
+        "decay": 0.075
+       },
+       {
+        "ratio": 1.71,
+        "gain": 0.32,
+        "decay": 0.12
+       },
+       {
+        "ratio": 3.26,
+        "gain": 0.28,
+        "decay": 0.08
+       },
+       {
+        "ratio": 5.4,
+        "gain": 0.2,
+        "decay": 0.055
+       }
+      ],
+      "highpass": 120
+     },
+     {
+      "type": "noise",
+      "start": 0.44,
+      "length": 0.24,
+      "gain": 0.82,
+      "attack": 0.002,
+      "decay": 0.062,
+      "highpass": 220,
+      "lowpass_start": 2600,
+      "lowpass_end": 680
+     },
+     {
+      "type": "modal",
+      "start": 0.72,
+      "length": 0.22,
+      "gain": 0.48,
+      "attack": 0.002,
+      "decay": 0.06,
+      "freq_start": 238,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.88,
+        "decay": 0.09
+       },
+       {
+        "ratio": 2.61,
+        "gain": 0.54,
+        "decay": 0.06
+       },
+       {
+        "ratio": 4.08,
+        "gain": 0.32,
+        "decay": 0.045
+       },
+       {
+        "ratio": 1.74,
+        "gain": 0.26,
+        "decay": 0.07
+       },
+       {
+        "ratio": 3.31,
+        "gain": 0.2,
+        "decay": 0.038
+       }
+      ],
+      "repeat": 2,
+      "repeat_gap": 0.16,
+      "repeat_fall": 0.52,
+      "highpass": 140
+     }
+    ]
+   }
+  }
+ },
+ "skull_die": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     3,
+     9
+    ],
+    "why": [
+     "Glassy, bubbly shimmer sounds magical, poor fit for falling bones.",
+     "Authentic skeleton collapse sound with delightful tumbling bone chatter."
+    ]
+   },
+   "new1": {
+    "score": [
+     7,
+     5
+    ],
+    "why": [
+     "Heavy crunchy break feels satisfying, slightly muffled on bone detail.",
+     "Sounds more like snapping wooden twigs than a skeleton breaking."
+    ]
+   },
+   "new2": {
+    "score": [
+     8,
+     7
+    ],
+    "why": [
+     "Crisp dry tumbling clatter unmistakably reads as scattering bones.",
+     "Nice crisp crunch, though a bit wet/fleshy for dry bones."
+    ]
+   },
+   "new3": {
+    "score": [
+     6,
+     4
+    ],
+    "why": [
+     "Punchy dry crunch feels crisp, lacks tumbling bone scatter tail.",
+     "Muted impact lacking distinctive bone textures or particle scatter."
+    ]
+   }
+  },
+  "loudness": 0.2057,
+  "limit": 0.91,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Skull crack, soft thud, and dry rattling bone scatter",
+    "length": 0.74,
+    "pitch_spread": 0.12,
+    "drive": 0.8,
+    "room": 0.22,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.06,
+      "gain": 0.95,
+      "attack": 0.001,
+      "decay": 0.016,
+      "highpass": 1200,
+      "lowpass_start": 7800,
+      "lowpass_end": 2600,
+      "resonance": 0.45,
+      "drive": 1.1
+     },
+     {
+      "type": "triangle",
+      "start": 0.01,
+      "length": 0.24,
+      "gain": 0.72,
+      "attack": 0.003,
+      "decay": 0.09,
+      "freq_start": 205,
+      "freq_end": 98,
+      "sweep_time": 0.055,
+      "lowpass_start": 520,
+      "lowpass_end": 175,
+      "drive": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.15,
+      "gain": 0.82,
+      "attack": 0.001,
+      "decay": 0.036,
+      "freq_start": 690,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.88,
+        "decay": 0.052
+       },
+       {
+        "ratio": 1.63,
+        "gain": 0.74,
+        "decay": 0.038
+       },
+       {
+        "ratio": 2.38,
+        "gain": 0.6,
+        "decay": 0.03
+       },
+       {
+        "ratio": 3.12,
+        "gain": 0.44,
+        "decay": 0.024
+       },
+       {
+        "ratio": 4.05,
+        "gain": 0.32,
+        "decay": 0.02
+       },
+       {
+        "ratio": 5.14,
+        "gain": 0.22,
+        "decay": 0.018
+       }
+      ],
+      "repeat": 5,
+      "repeat_gap": 0.058,
+      "repeat_fall": 0.76,
+      "highpass": 350
+     },
+     {
+      "type": "modal",
+      "start": 0.028,
+      "length": 0.12,
+      "gain": 0.52,
+      "attack": 0.001,
+      "decay": 0.025,
+      "freq_start": 1140,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.82,
+        "decay": 0.038
+       },
+       {
+        "ratio": 1.54,
+        "gain": 0.68,
+        "decay": 0.028
+       },
+       {
+        "ratio": 2.27,
+        "gain": 0.52,
+        "decay": 0.022
+       },
+       {
+        "ratio": 3.09,
+        "gain": 0.36,
+        "decay": 0.016
+       },
+       {
+        "ratio": 4.18,
+        "gain": 0.22,
+        "decay": 0.012
+       }
+      ],
+      "repeat": 6,
+      "repeat_gap": 0.049,
+      "repeat_fall": 0.72,
+      "highpass": 600
+     },
+     {
+      "type": "modal",
+      "start": 0.11,
+      "length": 0.18,
+      "gain": 0.58,
+      "attack": 0.001,
+      "decay": 0.042,
+      "freq_start": 470,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.9,
+        "decay": 0.065
+       },
+       {
+        "ratio": 1.68,
+        "gain": 0.68,
+        "decay": 0.048
+       },
+       {
+        "ratio": 2.46,
+        "gain": 0.52,
+        "decay": 0.036
+       },
+       {
+        "ratio": 3.31,
+        "gain": 0.38,
+        "decay": 0.028
+       },
+       {
+        "ratio": 4.29,
+        "gain": 0.24,
+        "decay": 0.022
+       }
+      ],
+      "repeat": 4,
+      "repeat_gap": 0.088,
+      "repeat_fall": 0.68,
+      "highpass": 260
+     },
+     {
+      "type": "noise",
+      "start": 0.02,
+      "length": 0.38,
+      "gain": 0.26,
+      "attack": 0.025,
+      "decay": 0.14,
+      "highpass": 750,
+      "lowpass_start": 3200,
+      "lowpass_end": 1200
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Heavy skeleton collapse thump with hollow cascading bone clatter",
+    "length": 0.86,
+    "pitch_spread": 0.11,
+    "drive": 1.0,
+    "room": 0.24,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.08,
+      "gain": 0.95,
+      "attack": 0.001,
+      "decay": 0.022,
+      "highpass": 880,
+      "lowpass_start": 6400,
+      "lowpass_end": 2000,
+      "resonance": 0.4,
+      "drive": 1.2
+     },
+     {
+      "type": "sine",
+      "start": 0.015,
+      "length": 0.28,
+      "gain": 0.85,
+      "attack": 0.003,
+      "decay": 0.11,
+      "freq_start": 185,
+      "freq_end": 96,
+      "sweep_time": 0.065,
+      "lowpass_start": 460,
+      "lowpass_end": 160,
+      "drive": 0.9
+     },
+     {
+      "type": "modal",
+      "start": 0.01,
+      "length": 0.16,
+      "gain": 0.78,
+      "attack": 0.001,
+      "decay": 0.038,
+      "freq_start": 580,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.88,
+        "decay": 0.055
+       },
+       {
+        "ratio": 1.58,
+        "gain": 0.72,
+        "decay": 0.042
+       },
+       {
+        "ratio": 2.31,
+        "gain": 0.58,
+        "decay": 0.034
+       },
+       {
+        "ratio": 3.07,
+        "gain": 0.45,
+        "decay": 0.028
+       },
+       {
+        "ratio": 3.89,
+        "gain": 0.34,
+        "decay": 0.024
+       },
+       {
+        "ratio": 4.72,
+        "gain": 0.24,
+        "decay": 0.02
+       },
+       {
+        "ratio": 5.63,
+        "gain": 0.16,
+        "decay": 0.016
+       }
+      ],
+      "repeat": 6,
+      "repeat_gap": 0.052,
+      "repeat_fall": 0.78,
+      "highpass": 320
+     },
+     {
+      "type": "modal",
+      "start": 0.035,
+      "length": 0.09,
+      "gain": 0.44,
+      "attack": 0.001,
+      "decay": 0.02,
+      "freq_start": 1320,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.8,
+        "decay": 0.028
+       },
+       {
+        "ratio": 1.61,
+        "gain": 0.62,
+        "decay": 0.02
+       },
+       {
+        "ratio": 2.43,
+        "gain": 0.45,
+        "decay": 0.015
+       },
+       {
+        "ratio": 3.28,
+        "gain": 0.3,
+        "decay": 0.01
+       }
+      ],
+      "repeat": 6,
+      "repeat_gap": 0.062,
+      "repeat_fall": 0.7,
+      "highpass": 750
+     },
+     {
+      "type": "modal",
+      "start": 0.46,
+      "length": 0.2,
+      "gain": 0.56,
+      "attack": 0.001,
+      "decay": 0.05,
+      "freq_start": 425,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.92,
+        "decay": 0.072
+       },
+       {
+        "ratio": 1.66,
+        "gain": 0.7,
+        "decay": 0.052
+       },
+       {
+        "ratio": 2.41,
+        "gain": 0.52,
+        "decay": 0.042
+       },
+       {
+        "ratio": 3.24,
+        "gain": 0.36,
+        "decay": 0.034
+       },
+       {
+        "ratio": 4.15,
+        "gain": 0.26,
+        "decay": 0.03
+       },
+       {
+        "ratio": 5.1,
+        "gain": 0.18,
+        "decay": 0.028
+       }
+      ],
+      "repeat": 2,
+      "repeat_gap": 0.125,
+      "repeat_fall": 0.54,
+      "highpass": 240
+     },
+     {
+      "type": "noise",
+      "start": 0.05,
+      "length": 0.44,
+      "gain": 0.22,
+      "attack": 0.04,
+      "decay": 0.16,
+      "highpass": 650,
+      "lowpass_start": 2800,
+      "lowpass_end": 1050
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Snappy bone burst, downward scatter rattle, and dusty thud",
+    "length": 0.68,
+    "pitch_spread": 0.14,
+    "drive": 0.9,
+    "room": 0.18,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.05,
+      "gain": 1.05,
+      "attack": 0.001,
+      "decay": 0.014,
+      "highpass": 1400,
+      "lowpass_start": 8600,
+      "lowpass_end": 3000,
+      "resonance": 0.48,
+      "drive": 1.3
+     },
+     {
+      "type": "triangle",
+      "start": 0.008,
+      "length": 0.21,
+      "gain": 0.68,
+      "attack": 0.002,
+      "decay": 0.075,
+      "freq_start": 225,
+      "freq_end": 104,
+      "sweep_time": 0.045,
+      "lowpass_start": 560,
+      "lowpass_end": 190,
+      "drive": 1.1
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.12,
+      "gain": 0.78,
+      "attack": 0.001,
+      "decay": 0.028,
+      "freq_start": 920,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.86,
+        "decay": 0.04
+       },
+       {
+        "ratio": 1.52,
+        "gain": 0.72,
+        "decay": 0.03
+       },
+       {
+        "ratio": 2.19,
+        "gain": 0.58,
+        "decay": 0.024
+       },
+       {
+        "ratio": 2.98,
+        "gain": 0.42,
+        "decay": 0.019
+       },
+       {
+        "ratio": 3.84,
+        "gain": 0.28,
+        "decay": 0.016
+       },
+       {
+        "ratio": 4.86,
+        "gain": 0.2,
+        "decay": 0.014
+       }
+      ],
+      "repeat": 5,
+      "repeat_gap": 0.042,
+      "repeat_fall": 0.72,
+      "highpass": 500
+     },
+     {
+      "type": "modal",
+      "start": 0.024,
+      "length": 0.16,
+      "gain": 0.72,
+      "attack": 0.001,
+      "decay": 0.038,
+      "freq_start": 540,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.9,
+        "decay": 0.056
+       },
+       {
+        "ratio": 1.67,
+        "gain": 0.7,
+        "decay": 0.042
+       },
+       {
+        "ratio": 2.48,
+        "gain": 0.56,
+        "decay": 0.032
+       },
+       {
+        "ratio": 3.36,
+        "gain": 0.4,
+        "decay": 0.026
+       },
+       {
+        "ratio": 4.27,
+        "gain": 0.28,
+        "decay": 0.022
+       },
+       {
+        "ratio": 5.32,
+        "gain": 0.18,
+        "decay": 0.02
+       }
+      ],
+      "repeat": 5,
+      "repeat_gap": 0.066,
+      "repeat_fall": 0.72,
+      "highpass": 300
+     },
+     {
+      "type": "noise",
+      "start": 0.09,
+      "length": 0.04,
+      "gain": 0.34,
+      "attack": 0.001,
+      "decay": 0.012,
+      "highpass": 1800,
+      "lowpass_start": 7000,
+      "lowpass_end": 2800,
+      "repeat": 7,
+      "repeat_gap": 0.052,
+      "repeat_fall": 0.7
+     },
+     {
+      "type": "noise",
+      "start": 0.01,
+      "length": 0.25,
+      "gain": 0.24,
+      "attack": 0.018,
+      "decay": 0.09,
+      "highpass": 900,
+      "lowpass_start": 3500,
+      "lowpass_end": 1400
+     }
+    ]
+   }
+  }
+ },
+ "day_start": {
+  "chosen": "new1",
+  "scores": {
+   "old": {
+    "score": [
+     5,
+     2
+    ],
+    "why": [
+     "Bright pickup arpeggio feels piercing and UI-like for sunrise.",
+     "Digital sci-fi beeps; completely wrong genre and mood."
+    ]
+   },
+   "new1": {
+    "score": [
+     8,
+     9
+    ],
+    "why": [
+     "Warm hopeful rising chord sting; classic cozy pixel-art sunrise feel.",
+     "Bright, classic fanfare chord; perfectly conveys a cozy morning sunrise."
+    ]
+   },
+   "new2": {
+    "score": [
+     6,
+     8
+    ],
+    "why": [
+     "Cozy swell into chime, but hollow bloopy onset weakens clarity.",
+     "Warm, cozy horn swell; fits the cozy-dark fantasy vibe nicely."
+    ]
+   },
+   "new3": {
+    "score": [
+     2,
+     6
+    ],
+    "why": [
+     "Warbling mournful drone sounds eerie and weird, not hopeful.",
+     "Hopeful synth brass tone, but slightly buzzy and generic."
+    ]
+   }
+  },
+  "loudness": 0.3593,
+  "limit": 1.26,
+  "recipe": {
+   "idea": "Slow warm harp arpeggio welcoming the morning sun",
+   "length": 1.15,
+   "pitch_spread": 0.05,
+   "drive": 0.2,
+   "room": 0.35,
+   "layers": [
+    {
+     "type": "modal",
+     "start": 0.0,
+     "length": 0.8,
+     "gain": 0.7,
+     "attack": 0.01,
+     "decay": 0.45,
+     "freq_start": 293.66,
+     "freq_end": 293.66,
+     "sweep_time": 0.1,
+     "vibrato_hz": 4.0,
+     "vibrato_depth": 0.02,
+     "lowpass_start": 2400,
+     "lowpass_end": 1800,
+     "resonance": 0.2,
+     "highpass": 150,
+     "drive": 0.0,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.45
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.4,
+       "decay": 0.3
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.2,
+       "decay": 0.2
+      }
+     ]
+    },
+    {
+     "type": "modal",
+     "start": 0.14,
+     "length": 0.8,
+     "gain": 0.75,
+     "attack": 0.01,
+     "decay": 0.45,
+     "freq_start": 369.99,
+     "freq_end": 369.99,
+     "sweep_time": 0.1,
+     "vibrato_hz": 4.0,
+     "vibrato_depth": 0.02,
+     "lowpass_start": 2600,
+     "lowpass_end": 1800,
+     "resonance": 0.2,
+     "highpass": 150,
+     "drive": 0.0,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.45
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.4,
+       "decay": 0.3
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.2,
+       "decay": 0.2
+      }
+     ]
+    },
+    {
+     "type": "modal",
+     "start": 0.28,
+     "length": 0.85,
+     "gain": 0.8,
+     "attack": 0.01,
+     "decay": 0.5,
+     "freq_start": 440.0,
+     "freq_end": 440.0,
+     "sweep_time": 0.1,
+     "vibrato_hz": 4.0,
+     "vibrato_depth": 0.02,
+     "lowpass_start": 2800,
+     "lowpass_end": 1800,
+     "resonance": 0.2,
+     "highpass": 150,
+     "drive": 0.0,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.5
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.4,
+       "decay": 0.35
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.2,
+       "decay": 0.25
+      }
+     ]
+    },
+    {
+     "type": "modal",
+     "start": 0.42,
+     "length": 0.9,
+     "gain": 0.85,
+     "attack": 0.01,
+     "decay": 0.6,
+     "freq_start": 587.33,
+     "freq_end": 587.33,
+     "sweep_time": 0.1,
+     "vibrato_hz": 4.0,
+     "vibrato_depth": 0.03,
+     "lowpass_start": 3200,
+     "lowpass_end": 2000,
+     "resonance": 0.2,
+     "highpass": 150,
+     "drive": 0.0,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.6
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.45,
+       "decay": 0.4
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.25,
+       "decay": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Slow warm harp arpeggio welcoming the morning sun",
+    "length": 1.15,
+    "pitch_spread": 0.05,
+    "drive": 0.2,
+    "room": 0.35,
+    "layers": [
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.8,
+      "gain": 0.7,
+      "attack": 0.01,
+      "decay": 0.45,
+      "freq_start": 293.66,
+      "freq_end": 293.66,
+      "sweep_time": 0.1,
+      "vibrato_hz": 4.0,
+      "vibrato_depth": 0.02,
+      "lowpass_start": 2400,
+      "lowpass_end": 1800,
+      "resonance": 0.2,
+      "highpass": 150,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.45
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.4,
+        "decay": 0.3
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.2,
+        "decay": 0.2
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.14,
+      "length": 0.8,
+      "gain": 0.75,
+      "attack": 0.01,
+      "decay": 0.45,
+      "freq_start": 369.99,
+      "freq_end": 369.99,
+      "sweep_time": 0.1,
+      "vibrato_hz": 4.0,
+      "vibrato_depth": 0.02,
+      "lowpass_start": 2600,
+      "lowpass_end": 1800,
+      "resonance": 0.2,
+      "highpass": 150,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.45
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.4,
+        "decay": 0.3
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.2,
+        "decay": 0.2
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.28,
+      "length": 0.85,
+      "gain": 0.8,
+      "attack": 0.01,
+      "decay": 0.5,
+      "freq_start": 440.0,
+      "freq_end": 440.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 4.0,
+      "vibrato_depth": 0.02,
+      "lowpass_start": 2800,
+      "lowpass_end": 1800,
+      "resonance": 0.2,
+      "highpass": 150,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.5
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.4,
+        "decay": 0.35
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.2,
+        "decay": 0.25
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.42,
+      "length": 0.9,
+      "gain": 0.85,
+      "attack": 0.01,
+      "decay": 0.6,
+      "freq_start": 587.33,
+      "freq_end": 587.33,
+      "sweep_time": 0.1,
+      "vibrato_hz": 4.0,
+      "vibrato_depth": 0.03,
+      "lowpass_start": 3200,
+      "lowpass_end": 2000,
+      "resonance": 0.2,
+      "highpass": 150,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.6
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.45,
+        "decay": 0.4
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.25,
+        "decay": 0.3
+       }
+      ]
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Warm wooden flute swell with gentle morning chime tail",
+    "length": 1.2,
+    "pitch_spread": 0.04,
+    "drive": 0.1,
+    "room": 0.4,
+    "layers": [
+     {
+      "type": "triangle",
+      "start": 0.05,
+      "length": 0.9,
+      "gain": 0.7,
+      "attack": 0.15,
+      "decay": 0.4,
+      "freq_start": 329.63,
+      "freq_end": 440.0,
+      "sweep_time": 0.4,
+      "vibrato_hz": 5.0,
+      "vibrato_depth": 0.04,
+      "lowpass_start": 1200,
+      "lowpass_end": 2200,
+      "resonance": 0.3,
+      "highpass": 180,
+      "drive": 0.1,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "sine",
+      "start": 0.2,
+      "length": 0.85,
+      "gain": 0.6,
+      "attack": 0.1,
+      "decay": 0.5,
+      "freq_start": 659.25,
+      "freq_end": 659.25,
+      "sweep_time": 0.1,
+      "vibrato_hz": 5.0,
+      "vibrato_depth": 0.03,
+      "lowpass_start": 2000,
+      "lowpass_end": 1600,
+      "resonance": 0.1,
+      "highpass": 200,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.45,
+      "length": 0.7,
+      "gain": 0.6,
+      "attack": 0.01,
+      "decay": 0.5,
+      "freq_start": 880.0,
+      "freq_end": 880.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 3500,
+      "lowpass_end": 2000,
+      "resonance": 0.1,
+      "highpass": 300,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.5
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.3,
+        "decay": 0.3
+       }
+      ]
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Soft pastoral brass and chime dawn stinger",
+    "length": 1.1,
+    "pitch_spread": 0.03,
+    "drive": 0.3,
+    "room": 0.3,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 0.95,
+      "gain": 0.5,
+      "attack": 0.12,
+      "decay": 0.45,
+      "freq_start": 220.0,
+      "freq_end": 293.66,
+      "sweep_time": 0.3,
+      "vibrato_hz": 3.5,
+      "vibrato_depth": 0.02,
+      "lowpass_start": 600,
+      "lowpass_end": 1400,
+      "resonance": 0.2,
+      "highpass": 120,
+      "drive": 0.4,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "triangle",
+      "start": 0.1,
+      "length": 0.95,
+      "gain": 0.6,
+      "attack": 0.1,
+      "decay": 0.45,
+      "freq_start": 440.0,
+      "freq_end": 587.33,
+      "sweep_time": 0.3,
+      "vibrato_hz": 3.5,
+      "vibrato_depth": 0.02,
+      "lowpass_start": 1000,
+      "lowpass_end": 2000,
+      "resonance": 0.2,
+      "highpass": 150,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "bone_throw": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     8,
+     3
+    ],
+    "why": [
+     "Clean snappy swish reads clearly and stays pleasant when repeated.",
+     "Sounds like breaking bone or impact rather than a thrown projectile."
+    ]
+   },
+   "new1": {
+    "score": [
+     2,
+     7
+    ],
+    "why": [
+     "Abrasive metallic screech sounds sci-fi and harsh on repeat.",
+     "Good low-end weight and spinning movement, though slightly muddy."
+    ]
+   },
+   "new2": {
+    "score": [
+     2,
+     9
+    ],
+    "why": [
+     "Muddy buzzing bass growl feels far too heavy for bone.",
+     "Distinct spinning whir with crisp bone resonance; perfect projectile feel."
+    ]
+   },
+   "new3": {
+    "score": [
+     4,
+     4
+    ],
+    "why": [
+     "Harsh digital slap; too crunchy and fatiguing when repeated.",
+     "Harsh white noise whooshes; abrasive and tiring over repetition."
+    ]
+   }
+  },
+  "loudness": 0.2324,
+  "limit": 0.644,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Soft spinning air swoosh with rhythmic bone clicks",
+    "length": 0.5,
+    "pitch_spread": 0.12,
+    "drive": 0.8,
+    "room": 0.15,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.45,
+      "gain": 0.7,
+      "attack": 0.05,
+      "decay": 0.25,
+      "freq_start": 400.0,
+      "freq_end": 800.0,
+      "sweep_time": 0.2,
+      "vibrato_hz": 22.0,
+      "vibrato_depth": 0.35,
+      "lowpass_start": 1200,
+      "lowpass_end": 2400,
+      "resonance": 0.3,
+      "highpass": 350,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.02,
+      "length": 0.4,
+      "gain": 0.85,
+      "attack": 0.002,
+      "decay": 0.04,
+      "freq_start": 540.0,
+      "freq_end": 510.0,
+      "sweep_time": 0.2,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 4000,
+      "lowpass_end": 2500,
+      "resonance": 0.4,
+      "highpass": 300,
+      "drive": 0.2,
+      "repeat": 4,
+      "repeat_gap": 0.08,
+      "repeat_fall": 0.8,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.04
+       },
+       {
+        "ratio": 2.34,
+        "gain": 0.6,
+        "decay": 0.03
+       },
+       {
+        "ratio": 3.87,
+        "gain": 0.4,
+        "decay": 0.02
+       }
+      ]
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Spinning wooden bone whirr with flutter pitch",
+    "length": 0.48,
+    "pitch_spread": 0.15,
+    "drive": 1.0,
+    "room": 0.1,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 0.42,
+      "gain": 0.5,
+      "attack": 0.04,
+      "decay": 0.2,
+      "freq_start": 220.0,
+      "freq_end": 340.0,
+      "sweep_time": 0.15,
+      "vibrato_hz": 26.0,
+      "vibrato_depth": 0.4,
+      "lowpass_start": 800,
+      "lowpass_end": 1800,
+      "resonance": 0.4,
+      "highpass": 250,
+      "drive": 0.8,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.03,
+      "length": 0.4,
+      "gain": 0.6,
+      "attack": 0.04,
+      "decay": 0.2,
+      "freq_start": 600.0,
+      "freq_end": 1200.0,
+      "sweep_time": 0.2,
+      "vibrato_hz": 26.0,
+      "vibrato_depth": 0.3,
+      "lowpass_start": 1500,
+      "lowpass_end": 2800,
+      "resonance": 0.2,
+      "highpass": 400,
+      "drive": 0.3,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Rapid bone rotation clack with subtle air swoosh",
+    "length": 0.52,
+    "pitch_spread": 0.1,
+    "drive": 0.5,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.45,
+      "gain": 0.9,
+      "attack": 0.003,
+      "decay": 0.035,
+      "freq_start": 620.0,
+      "freq_end": 580.0,
+      "sweep_time": 0.3,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 3500,
+      "lowpass_end": 2200,
+      "resonance": 0.3,
+      "highpass": 350,
+      "drive": 0.1,
+      "repeat": 5,
+      "repeat_gap": 0.065,
+      "repeat_fall": 0.75,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.035
+       },
+       {
+        "ratio": 1.48,
+        "gain": 0.7,
+        "decay": 0.025
+       },
+       {
+        "ratio": 2.91,
+        "gain": 0.5,
+        "decay": 0.015
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.02,
+      "length": 0.42,
+      "gain": 0.5,
+      "attack": 0.06,
+      "decay": 0.22,
+      "freq_start": 500.0,
+      "freq_end": 1500.0,
+      "sweep_time": 0.2,
+      "vibrato_hz": 18.0,
+      "vibrato_depth": 0.25,
+      "lowpass_start": 1000,
+      "lowpass_end": 2200,
+      "resonance": 0.2,
+      "highpass": 300,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "bow_shot": {
+  "chosen": "new2",
+  "scores": {
+   "old": {
+    "score": [
+     5,
+     4
+    ],
+    "why": [
+     "Clean cork-like pop sounds pleasant, closer to slingshot than bow.",
+     "Sounds like a mechanical latch clicking, not a bow string."
+    ]
+   },
+   "new1": {
+    "score": [
+     4,
+     5
+    ],
+    "why": [
+     "Gritty heavy thud feels too harsh for frequent distant fire.",
+     "Too muffled and thuddy; lacks clear string snap."
+    ]
+   },
+   "new2": {
+    "score": [
+     6,
+     9
+    ],
+    "why": [
+     "Snappy flick reads bow-ish, slightly rubbery on frequent repeats.",
+     "Crisp, subtle wood snap; ideal for frequent distant tower shots."
+    ]
+   },
+   "new3": {
+    "score": [
+     7,
+     7
+    ],
+    "why": [
+     "Soft distant puff stays non-fatiguing, though lacks crisp string twang.",
+     "Nice string twang, but a bit resonant for frequent off-screen shots."
+    ]
+   }
+  },
+  "loudness": 0.2364,
+  "limit": 0.448,
+  "recipe": {
+   "idea": "Tight wooden bow pluck with soft distant air sweep",
+   "length": 0.32,
+   "pitch_spread": 0.06,
+   "drive": 0.3,
+   "room": 0.2,
+   "layers": [
+    {
+     "type": "sine",
+     "start": 0.0,
+     "length": 0.1,
+     "gain": 0.75,
+     "attack": 0.002,
+     "decay": 0.05,
+     "freq_start": 480.0,
+     "freq_end": 220.0,
+     "sweep_time": 0.025,
+     "vibrato_hz": 0.0,
+     "vibrato_depth": 0.0,
+     "lowpass_start": 2200,
+     "lowpass_end": 1000,
+     "resonance": 0.2,
+     "highpass": 180,
+     "drive": 0.2,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0
+    },
+    {
+     "type": "noise",
+     "start": 0.0,
+     "length": 0.04,
+     "gain": 0.5,
+     "attack": 0.001,
+     "decay": 0.015,
+     "freq_start": 1200.0,
+     "freq_end": 1200.0,
+     "sweep_time": 0.01,
+     "vibrato_hz": 0.0,
+     "vibrato_depth": 0.0,
+     "lowpass_start": 3000,
+     "lowpass_end": 1500,
+     "resonance": 0.1,
+     "highpass": 600,
+     "drive": 0.3,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0
+    },
+    {
+     "type": "noise",
+     "start": 0.02,
+     "length": 0.26,
+     "gain": 0.45,
+     "attack": 0.04,
+     "decay": 0.16,
+     "freq_start": 500.0,
+     "freq_end": 1800.0,
+     "sweep_time": 0.12,
+     "vibrato_hz": 0.0,
+     "vibrato_depth": 0.0,
+     "lowpass_start": 800,
+     "lowpass_end": 2000,
+     "resonance": 0.15,
+     "highpass": 350,
+     "drive": 0.0,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Crisp bowstring release snap with smooth airy arrow whoosh",
+    "length": 0.35,
+    "pitch_spread": 0.08,
+    "drive": 0.4,
+    "room": 0.15,
+    "layers": [
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.08,
+      "gain": 0.8,
+      "attack": 0.001,
+      "decay": 0.03,
+      "freq_start": 420.0,
+      "freq_end": 180.0,
+      "sweep_time": 0.02,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 2800,
+      "lowpass_end": 1200,
+      "resonance": 0.3,
+      "highpass": 200,
+      "drive": 0.6,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.12,
+      "gain": 0.7,
+      "attack": 0.002,
+      "decay": 0.06,
+      "freq_start": 220.0,
+      "freq_end": 200.0,
+      "sweep_time": 0.05,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 1800,
+      "lowpass_end": 1000,
+      "resonance": 0.4,
+      "highpass": 150,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.06
+       },
+       {
+        "ratio": 2.1,
+        "gain": 0.4,
+        "decay": 0.04
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.015,
+      "length": 0.28,
+      "gain": 0.55,
+      "attack": 0.035,
+      "decay": 0.14,
+      "freq_start": 600.0,
+      "freq_end": 2200.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 900,
+      "lowpass_end": 2400,
+      "resonance": 0.2,
+      "highpass": 400,
+      "drive": 0.1,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Tight wooden bow pluck with soft distant air sweep",
+    "length": 0.32,
+    "pitch_spread": 0.06,
+    "drive": 0.3,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "sine",
+      "start": 0.0,
+      "length": 0.1,
+      "gain": 0.75,
+      "attack": 0.002,
+      "decay": 0.05,
+      "freq_start": 480.0,
+      "freq_end": 220.0,
+      "sweep_time": 0.025,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 2200,
+      "lowpass_end": 1000,
+      "resonance": 0.2,
+      "highpass": 180,
+      "drive": 0.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.04,
+      "gain": 0.5,
+      "attack": 0.001,
+      "decay": 0.015,
+      "freq_start": 1200.0,
+      "freq_end": 1200.0,
+      "sweep_time": 0.01,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 3000,
+      "lowpass_end": 1500,
+      "resonance": 0.1,
+      "highpass": 600,
+      "drive": 0.3,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.02,
+      "length": 0.26,
+      "gain": 0.45,
+      "attack": 0.04,
+      "decay": 0.16,
+      "freq_start": 500.0,
+      "freq_end": 1800.0,
+      "sweep_time": 0.12,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 800,
+      "lowpass_end": 2000,
+      "resonance": 0.15,
+      "highpass": 350,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Gentle distant tower bow shot with smooth arrow flight",
+    "length": 0.36,
+    "pitch_spread": 0.05,
+    "drive": 0.2,
+    "room": 0.25,
+    "layers": [
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.14,
+      "gain": 0.7,
+      "attack": 0.002,
+      "decay": 0.07,
+      "freq_start": 260.0,
+      "freq_end": 220.0,
+      "sweep_time": 0.04,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 1600,
+      "lowpass_end": 900,
+      "resonance": 0.3,
+      "highpass": 160,
+      "drive": 0.1,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.07
+       },
+       {
+        "ratio": 2.2,
+        "gain": 0.35,
+        "decay": 0.04
+       },
+       {
+        "ratio": 3.5,
+        "gain": 0.15,
+        "decay": 0.02
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.025,
+      "length": 0.3,
+      "gain": 0.5,
+      "attack": 0.05,
+      "decay": 0.18,
+      "freq_start": 700.0,
+      "freq_end": 2000.0,
+      "sweep_time": 0.15,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 1000,
+      "lowpass_end": 2200,
+      "resonance": 0.2,
+      "highpass": 450,
+      "drive": 0.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "gold_break": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     8,
+     4
+    ],
+    "why": [
+     "Sparkling rewarding arpeggio stays cozy and pleasant, lacks rock crunch.",
+     "Dull synth tone; lacks sparkle and satisfying tactile crunch."
+    ]
+   },
+   "new1": {
+    "score": [
+     7,
+     8
+    ],
+    "why": [
+     "Crisp shimmering chime fits shop well, slightly thin for ore.",
+     "Rich shimmer with subtle metallic clink; great rewarding feedback."
+    ]
+   },
+   "new2": {
+    "score": [
+     5,
+     7
+    ],
+    "why": [
+     "Glassy resonant clang fits breaking, too piercing for repeated buys.",
+     "Good organic stone crunch with coin clatter, slightly dry for shop UI."
+    ]
+   },
+   "new3": {
+    "score": [
+     6,
+     9
+    ],
+    "why": [
+     "Punchier metallic ping gives clink, slightly sharp in upper mids.",
+     "Crisp, sparkling coin chime; highly satisfying for buying and breaking ore."
+    ]
+   }
+  },
+  "loudness": 0.2144,
+  "limit": 1.4,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Crisp rock crack impact followed by bright gold coin jingle",
+    "length": 1.15,
+    "pitch_spread": 0.1,
+    "drive": 0.6,
+    "room": 0.25,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.15,
+      "gain": 0.9,
+      "attack": 0.002,
+      "decay": 0.06,
+      "freq_start": 2000.0,
+      "freq_end": 400.0,
+      "sweep_time": 0.04,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 3500,
+      "lowpass_end": 800,
+      "resonance": 0.4,
+      "highpass": 180,
+      "drive": 1.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.25,
+      "gain": 0.8,
+      "attack": 0.001,
+      "decay": 0.1,
+      "freq_start": 320.0,
+      "freq_end": 240.0,
+      "sweep_time": 0.08,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 2000,
+      "lowpass_end": 600,
+      "resonance": 0.3,
+      "highpass": 150,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.1
+       },
+       {
+        "ratio": 1.62,
+        "gain": 0.6,
+        "decay": 0.07
+       },
+       {
+        "ratio": 2.45,
+        "gain": 0.4,
+        "decay": 0.05
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.06,
+      "length": 0.9,
+      "gain": 0.85,
+      "attack": 0.002,
+      "decay": 0.28,
+      "freq_start": 2800.0,
+      "freq_end": 2800.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 6000,
+      "lowpass_end": 3500,
+      "resonance": 0.2,
+      "highpass": 600,
+      "drive": 0.1,
+      "repeat": 4,
+      "repeat_gap": 0.07,
+      "repeat_fall": 0.8,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.28
+       },
+       {
+        "ratio": 2.76,
+        "gain": 0.6,
+        "decay": 0.18
+       },
+       {
+        "ratio": 5.41,
+        "gain": 0.3,
+        "decay": 0.1
+       }
+      ]
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Heavy ore crunch shattering into a cluster of coins",
+    "length": 1.2,
+    "pitch_spread": 0.12,
+    "drive": 0.8,
+    "room": 0.3,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.2,
+      "gain": 0.85,
+      "attack": 0.003,
+      "decay": 0.08,
+      "freq_start": 1500.0,
+      "freq_end": 500.0,
+      "sweep_time": 0.05,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 2800,
+      "lowpass_end": 1000,
+      "resonance": 0.5,
+      "highpass": 200,
+      "drive": 1.5,
+      "repeat": 2,
+      "repeat_gap": 0.04,
+      "repeat_fall": 0.7,
+      "partials": []
+     },
+     {
+      "type": "modal",
+      "start": 0.08,
+      "length": 0.95,
+      "gain": 0.8,
+      "attack": 0.001,
+      "decay": 0.32,
+      "freq_start": 3200.0,
+      "freq_end": 3200.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 7000,
+      "lowpass_end": 4000,
+      "resonance": 0.15,
+      "highpass": 800,
+      "drive": 0.0,
+      "repeat": 3,
+      "repeat_gap": 0.08,
+      "repeat_fall": 0.85,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.32
+       },
+       {
+        "ratio": 2.55,
+        "gain": 0.5,
+        "decay": 0.2
+       },
+       {
+        "ratio": 4.12,
+        "gain": 0.25,
+        "decay": 0.12
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.14,
+      "length": 0.8,
+      "gain": 0.7,
+      "attack": 0.001,
+      "decay": 0.25,
+      "freq_start": 3950.0,
+      "freq_end": 3950.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 8000,
+      "lowpass_end": 4500,
+      "resonance": 0.15,
+      "highpass": 900,
+      "drive": 0.0,
+      "repeat": 3,
+      "repeat_gap": 0.09,
+      "repeat_fall": 0.75,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.25
+       },
+       {
+        "ratio": 2.4,
+        "gain": 0.45,
+        "decay": 0.15
+       }
+      ]
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Stone shatter transition to satisfying coin spill tail",
+    "length": 1.25,
+    "pitch_spread": 0.08,
+    "drive": 0.5,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 0.12,
+      "gain": 0.6,
+      "attack": 0.001,
+      "decay": 0.05,
+      "freq_start": 350.0,
+      "freq_end": 120.0,
+      "sweep_time": 0.03,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 1800,
+      "lowpass_end": 500,
+      "resonance": 0.4,
+      "highpass": 160,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.01,
+      "length": 0.25,
+      "gain": 0.7,
+      "attack": 0.005,
+      "decay": 0.12,
+      "freq_start": 2400.0,
+      "freq_end": 800.0,
+      "sweep_time": 0.08,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 4000,
+      "lowpass_end": 1200,
+      "resonance": 0.2,
+      "highpass": 300,
+      "drive": 0.4,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.05,
+      "length": 1.0,
+      "gain": 0.85,
+      "attack": 0.002,
+      "decay": 0.35,
+      "freq_start": 2600.0,
+      "freq_end": 2600.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 6500,
+      "lowpass_end": 3000,
+      "resonance": 0.2,
+      "highpass": 500,
+      "drive": 0.0,
+      "repeat": 5,
+      "repeat_gap": 0.06,
+      "repeat_fall": 0.82,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.35
+       },
+       {
+        "ratio": 2.8,
+        "gain": 0.55,
+        "decay": 0.22
+       },
+       {
+        "ratio": 5.2,
+        "gain": 0.3,
+        "decay": 0.12
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "menu_open": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     9,
+     9
+    ],
+    "why": [
+     "Crisp organic wooden slide with perfect UI tactile snap.",
+     "Warm, tactile wooden slide sound. Perfect for evening camp UI."
+    ]
+   },
+   "new1": {
+    "score": [
+     6,
+     6
+    ],
+    "why": [
+     "A bit dull and muffled, lacks clear UI open definition.",
+     "A bit too thuddy and heavy for a smooth UI menu slide."
+    ]
+   },
+   "new2": {
+    "score": [
+     8,
+     8
+    ],
+    "why": [
+     "Good snappy wooden UI movement, readable and pleasant.",
+     "Good snappy wooden mechanism texture, clean and responsive."
+    ]
+   },
+   "new3": {
+    "score": [
+     5,
+     2
+    ],
+    "why": [
+     "Sounds more like a creaking door than a sliding menu.",
+     "Brass horn tone feels like a cartoon fail, not wooden UI."
+    ]
+   }
+  },
+  "loudness": 0.3416,
+  "limit": 0.7,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Softened fabric whoosh with wooden slide and latch click",
+    "length": 0.58,
+    "pitch_spread": 0.05,
+    "drive": 0.4,
+    "room": 0.18,
+    "layers": [
+     {
+      "type": "original",
+      "start": 0.0,
+      "length": 0.36,
+      "pitch": 0.88,
+      "from": 0.0,
+      "gain": 0.45,
+      "lowpass_start": 2200,
+      "lowpass_end": 800
+     },
+     {
+      "type": "noise",
+      "start": 0.02,
+      "length": 0.32,
+      "gain": 0.75,
+      "attack": 0.045,
+      "decay": 0.18,
+      "highpass": 180,
+      "lowpass_start": 900,
+      "lowpass_end": 1400,
+      "resonance": 0.45
+     },
+     {
+      "type": "triangle",
+      "start": 0.03,
+      "length": 0.28,
+      "gain": 0.38,
+      "attack": 0.04,
+      "decay": 0.14,
+      "freq_start": 175,
+      "freq_end": 235,
+      "sweep_time": 0.18,
+      "vibrato_hz": 24,
+      "vibrato_depth": 0.06,
+      "lowpass_start": 650,
+      "lowpass_end": 500
+     },
+     {
+      "type": "modal",
+      "start": 0.31,
+      "length": 0.18,
+      "gain": 0.65,
+      "attack": 0.002,
+      "decay": 0.045,
+      "freq_start": 420,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.045
+       },
+       {
+        "ratio": 2.38,
+        "gain": 0.55,
+        "decay": 0.028
+       },
+       {
+        "ratio": 3.74,
+        "gain": 0.28,
+        "decay": 0.018
+       },
+       {
+        "ratio": 5.12,
+        "gain": 0.14,
+        "decay": 0.012
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.31,
+      "length": 0.022,
+      "gain": 0.35,
+      "attack": 0.001,
+      "decay": 0.007,
+      "highpass": 700,
+      "lowpass_start": 3200,
+      "lowpass_end": 1400
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Hollow oak panel sliding with faint brass latch clink",
+    "length": 0.62,
+    "pitch_spread": 0.06,
+    "drive": 0.3,
+    "room": 0.22,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.34,
+      "gain": 0.85,
+      "attack": 0.055,
+      "decay": 0.16,
+      "highpass": 210,
+      "lowpass_start": 700,
+      "lowpass_end": 1300,
+      "resonance": 0.55
+     },
+     {
+      "type": "noise",
+      "start": 0.01,
+      "length": 0.26,
+      "gain": 0.35,
+      "attack": 0.06,
+      "decay": 0.12,
+      "highpass": 600,
+      "lowpass_start": 2600,
+      "lowpass_end": 1100
+     },
+     {
+      "type": "modal",
+      "start": 0.08,
+      "length": 0.045,
+      "gain": 0.35,
+      "attack": 0.002,
+      "decay": 0.018,
+      "freq_start": 310,
+      "repeat": 4,
+      "repeat_gap": 0.055,
+      "repeat_fall": 0.8,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.9,
+        "decay": 0.02
+       },
+       {
+        "ratio": 2.61,
+        "gain": 0.45,
+        "decay": 0.012
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.32,
+      "length": 0.22,
+      "gain": 0.72,
+      "attack": 0.002,
+      "decay": 0.065,
+      "freq_start": 265,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.065
+       },
+       {
+        "ratio": 1.92,
+        "gain": 0.52,
+        "decay": 0.04
+       },
+       {
+        "ratio": 3.45,
+        "gain": 0.25,
+        "decay": 0.02
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.34,
+      "length": 0.16,
+      "gain": 0.24,
+      "attack": 0.002,
+      "decay": 0.045,
+      "freq_start": 980,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.8,
+        "decay": 0.045
+       },
+       {
+        "ratio": 2.71,
+        "gain": 0.4,
+        "decay": 0.025
+       },
+       {
+        "ratio": 4.18,
+        "gain": 0.22,
+        "decay": 0.015
+       }
+      ]
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Wooden shutter creak and warm double peg settle",
+    "length": 0.64,
+    "pitch_spread": 0.05,
+    "drive": 0.5,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.01,
+      "length": 0.32,
+      "gain": 0.45,
+      "attack": 0.05,
+      "decay": 0.16,
+      "freq_start": 135,
+      "freq_end": 190,
+      "sweep_time": 0.22,
+      "vibrato_hz": 19,
+      "vibrato_depth": 0.08,
+      "highpass": 130,
+      "lowpass_start": 520,
+      "lowpass_end": 880,
+      "resonance": 0.5
+     },
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.38,
+      "gain": 0.58,
+      "attack": 0.065,
+      "decay": 0.18,
+      "highpass": 280,
+      "lowpass_start": 1400,
+      "lowpass_end": 780,
+      "resonance": 0.35
+     },
+     {
+      "type": "modal",
+      "start": 0.34,
+      "length": 0.2,
+      "gain": 0.62,
+      "attack": 0.002,
+      "decay": 0.055,
+      "freq_start": 340,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.055
+       },
+       {
+        "ratio": 2.45,
+        "gain": 0.5,
+        "decay": 0.032
+       },
+       {
+        "ratio": 4.02,
+        "gain": 0.2,
+        "decay": 0.018
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.41,
+      "length": 0.15,
+      "gain": 0.32,
+      "attack": 0.002,
+      "decay": 0.035,
+      "freq_start": 480,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.9,
+        "decay": 0.035
+       },
+       {
+        "ratio": 2.52,
+        "gain": 0.42,
+        "decay": 0.02
+       }
+      ]
+     },
+     {
+      "type": "triangle",
+      "start": 0.34,
+      "length": 0.16,
+      "gain": 0.48,
+      "attack": 0.003,
+      "decay": 0.06,
+      "freq_start": 165,
+      "freq_end": 115,
+      "sweep_time": 0.05,
+      "lowpass_start": 420,
+      "lowpass_end": 200
+     }
+    ]
+   }
+  }
+ },
+ "pick": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     9,
+     9
+    ],
+    "why": [
+     "Bright metallic ping, perfect for gold ore mining and UI tallying.",
+     "Crisp, bright metallic chime. Great for both ore hits and UI."
+    ]
+   },
+   "new1": {
+    "score": [
+     6,
+     8
+    ],
+    "why": [
+     "Too muted and dull, lacks the bright ringing resonance of metal.",
+     "Pleasant high tick sound, highly repeatable for screen counters."
+    ]
+   },
+   "new2": {
+    "score": [
+     3,
+     4
+    ],
+    "why": [
+     "Rubbery pop artifact that fails as either metal or UI tick.",
+     "Sounds like dull wood tapping; lacks metallic gold resonance."
+    ]
+   },
+   "new3": {
+    "score": [
+     4,
+     5
+    ],
+    "why": [
+     "Plastic clack sound, completely lacks metallic pickaxe quality.",
+     "Dull pick sound lacking gold ore sheen and tally crispness."
+    ]
+   }
+  },
+  "loudness": 0.1917,
+  "limit": 0.63,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Original metallic ping with crisp stone crack and chips",
+    "length": 0.48,
+    "pitch_spread": 0.08,
+    "drive": 0.4,
+    "room": 0.12,
+    "layers": [
+     {
+      "type": "original",
+      "start": 0.0,
+      "length": 0.42,
+      "pitch": 1.0,
+      "from": 0.0,
+      "gain": 0.85,
+      "highpass": 650
+     },
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.035,
+      "gain": 0.9,
+      "attack": 0.001,
+      "decay": 0.011,
+      "highpass": 900,
+      "lowpass_start": 4800,
+      "lowpass_end": 1400,
+      "resonance": 0.35
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.075,
+      "gain": 0.62,
+      "attack": 0.001,
+      "decay": 0.028,
+      "freq_start": 380,
+      "freq_end": 165,
+      "sweep_time": 0.025,
+      "lowpass_start": 1100,
+      "lowpass_end": 350
+     },
+     {
+      "type": "noise",
+      "start": 0.045,
+      "length": 0.025,
+      "gain": 0.32,
+      "attack": 0.001,
+      "decay": 0.008,
+      "highpass": 1200,
+      "lowpass_start": 4200,
+      "lowpass_end": 2000,
+      "repeat": 3,
+      "repeat_gap": 0.042,
+      "repeat_fall": 0.55
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Forged steel pickaxe ping with flint strike and body",
+    "length": 0.52,
+    "pitch_spread": 0.09,
+    "drive": 0.5,
+    "room": 0.14,
+    "layers": [
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.46,
+      "gain": 0.72,
+      "attack": 0.001,
+      "decay": 0.16,
+      "freq_start": 1860,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.18
+       },
+       {
+        "ratio": 2.13,
+        "gain": 0.55,
+        "decay": 0.12
+       },
+       {
+        "ratio": 3.47,
+        "gain": 0.3,
+        "decay": 0.075
+       },
+       {
+        "ratio": 4.91,
+        "gain": 0.16,
+        "decay": 0.04
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.004,
+      "length": 0.38,
+      "gain": 0.38,
+      "attack": 0.002,
+      "decay": 0.12,
+      "freq_start": 2480,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.9,
+        "decay": 0.14
+       },
+       {
+        "ratio": 1.76,
+        "gain": 0.42,
+        "decay": 0.08
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.028,
+      "gain": 0.88,
+      "attack": 0.001,
+      "decay": 0.008,
+      "highpass": 1300,
+      "lowpass_start": 5600,
+      "lowpass_end": 1800,
+      "resonance": 0.42
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.12,
+      "gain": 0.58,
+      "attack": 0.001,
+      "decay": 0.03,
+      "freq_start": 540,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.95,
+        "decay": 0.03
+       },
+       {
+        "ratio": 2.28,
+        "gain": 0.5,
+        "decay": 0.018
+       },
+       {
+        "ratio": 3.85,
+        "gain": 0.28,
+        "decay": 0.011
+       }
+      ]
+     },
+     {
+      "type": "sine",
+      "start": 0.0,
+      "length": 0.065,
+      "gain": 0.55,
+      "attack": 0.001,
+      "decay": 0.024,
+      "freq_start": 290,
+      "freq_end": 135,
+      "sweep_time": 0.022
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Clean gold ore tink layered with gritty rock thump",
+    "length": 0.5,
+    "pitch_spread": 0.07,
+    "drive": 0.6,
+    "room": 0.1,
+    "layers": [
+     {
+      "type": "original",
+      "start": 0.0,
+      "length": 0.44,
+      "pitch": 1.06,
+      "from": 0.0,
+      "gain": 0.62,
+      "highpass": 900
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.44,
+      "gain": 0.58,
+      "attack": 0.001,
+      "decay": 0.14,
+      "freq_start": 1540,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.15
+       },
+       {
+        "ratio": 2.31,
+        "gain": 0.48,
+        "decay": 0.09
+       },
+       {
+        "ratio": 3.82,
+        "gain": 0.24,
+        "decay": 0.05
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.042,
+      "gain": 0.85,
+      "attack": 0.001,
+      "decay": 0.014,
+      "highpass": 700,
+      "lowpass_start": 3900,
+      "lowpass_end": 1100,
+      "resonance": 0.3
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.085,
+      "gain": 0.58,
+      "attack": 0.001,
+      "decay": 0.032,
+      "freq_start": 330,
+      "freq_end": 145,
+      "sweep_time": 0.028,
+      "lowpass_start": 900,
+      "lowpass_end": 280,
+      "drive": 1.5
+     },
+     {
+      "type": "noise",
+      "start": 0.055,
+      "length": 0.02,
+      "gain": 0.25,
+      "attack": 0.001,
+      "decay": 0.006,
+      "highpass": 1500,
+      "lowpass_start": 4800,
+      "lowpass_end": 2200,
+      "repeat": 4,
+      "repeat_gap": 0.034,
+      "repeat_fall": 0.6
+     }
+    ]
+   }
+  }
+ },
+ "game_over": {
+  "chosen": "new1",
+  "scores": {
+   "old": {
+    "score": [
+     4,
+     7
+    ],
+    "why": [
+     "Dull tone lacking melodic closure or clear death impact.",
+     "Dark minor chord, good mood but slightly sudden cut off."
+    ]
+   },
+   "new1": {
+    "score": [
+     8,
+     8
+    ],
+    "why": [
+     "Charming retro melancholy chord progression fits cozy-dark aesthetic well.",
+     "Classic melancholic chord progression; fits cozy-dark tone very nicely."
+    ]
+   },
+   "new2": {
+    "score": [
+     5,
+     8
+    ],
+    "why": [
+     "Abrupt synth pad, feels incomplete as a game over jingle.",
+     "Gentle, sorrowful progression that isn't overly harsh or abrasive."
+    ]
+   },
+   "new3": {
+    "score": [
+     9,
+     7
+    ],
+    "why": [
+     "Beautiful chime into low sad bass, perfect dark-cozy mood setter.",
+     "Sad bell chime with low dark drone tail; solid retro vibe."
+    ]
+   }
+  },
+  "loudness": 0.5043,
+  "limit": 5.026,
+  "recipe": {
+   "idea": "Muted medieval lute descending into warm D minor chord",
+   "length": 4.9,
+   "pitch_spread": 0.0,
+   "drive": 0.3,
+   "room": 0.42,
+   "layers": [
+    {
+     "type": "modal",
+     "start": 0.0,
+     "length": 1.5,
+     "gain": 0.78,
+     "attack": 0.008,
+     "decay": 0.52,
+     "freq_start": 440.0,
+     "lowpass_start": 2400,
+     "lowpass_end": 650,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.58
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.55,
+       "decay": 0.36
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.28,
+       "decay": 0.22
+      },
+      {
+       "ratio": 4.0,
+       "gain": 0.14,
+       "decay": 0.12
+      }
+     ]
+    },
+    {
+     "type": "modal",
+     "start": 0.58,
+     "length": 1.6,
+     "gain": 0.74,
+     "attack": 0.008,
+     "decay": 0.56,
+     "freq_start": 349.23,
+     "lowpass_start": 2200,
+     "lowpass_end": 600,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.62
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.52,
+       "decay": 0.38
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.26,
+       "decay": 0.24
+      },
+      {
+       "ratio": 4.0,
+       "gain": 0.12,
+       "decay": 0.12
+      }
+     ]
+    },
+    {
+     "type": "modal",
+     "start": 1.16,
+     "length": 1.7,
+     "gain": 0.72,
+     "attack": 0.008,
+     "decay": 0.58,
+     "freq_start": 329.63,
+     "lowpass_start": 2000,
+     "lowpass_end": 550,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.64
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.5,
+       "decay": 0.4
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.24,
+       "decay": 0.24
+      },
+      {
+       "ratio": 4.0,
+       "gain": 0.11,
+       "decay": 0.12
+      }
+     ]
+    },
+    {
+     "type": "modal",
+     "start": 1.78,
+     "length": 2.8,
+     "gain": 0.78,
+     "attack": 0.01,
+     "decay": 0.78,
+     "freq_start": 293.66,
+     "lowpass_start": 2100,
+     "lowpass_end": 420,
+     "partials": [
+      {
+       "ratio": 1.0,
+       "gain": 1.0,
+       "decay": 0.85
+      },
+      {
+       "ratio": 2.0,
+       "gain": 0.48,
+       "decay": 0.5
+      },
+      {
+       "ratio": 3.0,
+       "gain": 0.22,
+       "decay": 0.28
+      },
+      {
+       "ratio": 4.0,
+       "gain": 0.1,
+       "decay": 0.15
+      }
+     ]
+    },
+    {
+     "type": "triangle",
+     "start": 1.78,
+     "length": 3.05,
+     "gain": 0.75,
+     "attack": 0.06,
+     "decay": 0.82,
+     "freq_start": 146.83,
+     "freq_end": 146.83,
+     "lowpass_start": 850,
+     "lowpass_end": 220
+    },
+    {
+     "type": "triangle",
+     "start": 1.82,
+     "length": 3.0,
+     "gain": 0.52,
+     "attack": 0.07,
+     "decay": 0.78,
+     "freq_start": 220.0,
+     "freq_end": 220.0,
+     "lowpass_start": 1400,
+     "lowpass_end": 420
+    },
+    {
+     "type": "triangle",
+     "start": 1.86,
+     "length": 2.95,
+     "gain": 0.48,
+     "attack": 0.08,
+     "decay": 0.76,
+     "freq_start": 174.61,
+     "freq_end": 174.61,
+     "lowpass_start": 1200,
+     "lowpass_end": 380
+    },
+    {
+     "type": "triangle",
+     "start": 0.0,
+     "length": 4.7,
+     "gain": 0.34,
+     "attack": 0.45,
+     "decay": 1.1,
+     "freq_start": 146.83,
+     "freq_end": 146.83,
+     "lowpass_start": 520,
+     "lowpass_end": 220
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Muted medieval lute descending into warm D minor chord",
+    "length": 4.9,
+    "pitch_spread": 0.0,
+    "drive": 0.3,
+    "room": 0.42,
+    "layers": [
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 1.5,
+      "gain": 0.78,
+      "attack": 0.008,
+      "decay": 0.52,
+      "freq_start": 440.0,
+      "lowpass_start": 2400,
+      "lowpass_end": 650,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.58
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.55,
+        "decay": 0.36
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.28,
+        "decay": 0.22
+       },
+       {
+        "ratio": 4.0,
+        "gain": 0.14,
+        "decay": 0.12
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.58,
+      "length": 1.6,
+      "gain": 0.74,
+      "attack": 0.008,
+      "decay": 0.56,
+      "freq_start": 349.23,
+      "lowpass_start": 2200,
+      "lowpass_end": 600,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.62
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.52,
+        "decay": 0.38
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.26,
+        "decay": 0.24
+       },
+       {
+        "ratio": 4.0,
+        "gain": 0.12,
+        "decay": 0.12
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 1.16,
+      "length": 1.7,
+      "gain": 0.72,
+      "attack": 0.008,
+      "decay": 0.58,
+      "freq_start": 329.63,
+      "lowpass_start": 2000,
+      "lowpass_end": 550,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.64
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.5,
+        "decay": 0.4
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.24,
+        "decay": 0.24
+       },
+       {
+        "ratio": 4.0,
+        "gain": 0.11,
+        "decay": 0.12
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 1.78,
+      "length": 2.8,
+      "gain": 0.78,
+      "attack": 0.01,
+      "decay": 0.78,
+      "freq_start": 293.66,
+      "lowpass_start": 2100,
+      "lowpass_end": 420,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.85
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.48,
+        "decay": 0.5
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.22,
+        "decay": 0.28
+       },
+       {
+        "ratio": 4.0,
+        "gain": 0.1,
+        "decay": 0.15
+       }
+      ]
+     },
+     {
+      "type": "triangle",
+      "start": 1.78,
+      "length": 3.05,
+      "gain": 0.75,
+      "attack": 0.06,
+      "decay": 0.82,
+      "freq_start": 146.83,
+      "freq_end": 146.83,
+      "lowpass_start": 850,
+      "lowpass_end": 220
+     },
+     {
+      "type": "triangle",
+      "start": 1.82,
+      "length": 3.0,
+      "gain": 0.52,
+      "attack": 0.07,
+      "decay": 0.78,
+      "freq_start": 220.0,
+      "freq_end": 220.0,
+      "lowpass_start": 1400,
+      "lowpass_end": 420
+     },
+     {
+      "type": "triangle",
+      "start": 1.86,
+      "length": 2.95,
+      "gain": 0.48,
+      "attack": 0.08,
+      "decay": 0.76,
+      "freq_start": 174.61,
+      "freq_end": 174.61,
+      "lowpass_start": 1200,
+      "lowpass_end": 380
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 4.7,
+      "gain": 0.34,
+      "attack": 0.45,
+      "decay": 1.1,
+      "freq_start": 146.83,
+      "freq_end": 146.83,
+      "lowpass_start": 520,
+      "lowpass_end": 220
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Distant castle bell, bowed strings drone, descending harp notes",
+    "length": 4.96,
+    "pitch_spread": 0.0,
+    "drive": 0.4,
+    "room": 0.48,
+    "layers": [
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 4.7,
+      "gain": 0.62,
+      "attack": 0.006,
+      "decay": 0.92,
+      "freq_start": 146.83,
+      "lowpass_start": 1600,
+      "lowpass_end": 320,
+      "partials": [
+       {
+        "ratio": 0.5,
+        "gain": 0.2,
+        "decay": 1.0
+       },
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.95
+       },
+       {
+        "ratio": 1.2,
+        "gain": 0.5,
+        "decay": 0.72
+       },
+       {
+        "ratio": 1.5,
+        "gain": 0.35,
+        "decay": 0.62
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.45,
+        "decay": 0.48
+       },
+       {
+        "ratio": 2.76,
+        "gain": 0.22,
+        "decay": 0.32
+       }
+      ]
+     },
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 4.7,
+      "gain": 0.36,
+      "attack": 0.35,
+      "decay": 1.15,
+      "freq_start": 146.83,
+      "freq_end": 146.83,
+      "vibrato_hz": 4.8,
+      "vibrato_depth": 0.009,
+      "highpass": 100,
+      "lowpass_start": 680,
+      "lowpass_end": 210
+     },
+     {
+      "type": "saw",
+      "start": 1.65,
+      "length": 3.2,
+      "gain": 0.28,
+      "attack": 0.42,
+      "decay": 0.78,
+      "freq_start": 174.61,
+      "freq_end": 174.61,
+      "vibrato_hz": 5.1,
+      "vibrato_depth": 0.008,
+      "highpass": 110,
+      "lowpass_start": 760,
+      "lowpass_end": 240
+     },
+     {
+      "type": "triangle",
+      "start": 1.72,
+      "length": 3.1,
+      "gain": 0.3,
+      "attack": 0.38,
+      "decay": 0.76,
+      "freq_start": 220.0,
+      "freq_end": 220.0,
+      "vibrato_hz": 4.5,
+      "vibrato_depth": 0.008,
+      "lowpass_start": 950,
+      "lowpass_end": 280
+     },
+     {
+      "type": "modal",
+      "start": 0.04,
+      "length": 1.6,
+      "gain": 0.56,
+      "attack": 0.006,
+      "decay": 0.48,
+      "freq_start": 440.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.52
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.45,
+        "decay": 0.3
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.18,
+        "decay": 0.18
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 0.58,
+      "length": 1.6,
+      "gain": 0.52,
+      "attack": 0.006,
+      "decay": 0.5,
+      "freq_start": 392.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.55
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.45,
+        "decay": 0.32
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.18,
+        "decay": 0.18
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 1.14,
+      "length": 1.7,
+      "gain": 0.5,
+      "attack": 0.006,
+      "decay": 0.52,
+      "freq_start": 349.23,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.58
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.42,
+        "decay": 0.32
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.16,
+        "decay": 0.18
+       }
+      ]
+     },
+     {
+      "type": "modal",
+      "start": 1.74,
+      "length": 2.9,
+      "gain": 0.58,
+      "attack": 0.008,
+      "decay": 0.76,
+      "freq_start": 293.66,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.82
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.42,
+        "decay": 0.48
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.16,
+        "decay": 0.24
+       }
+      ]
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Mournful medieval wooden organ cadence resolving in A minor",
+    "length": 4.88,
+    "pitch_spread": 0.0,
+    "drive": 0.45,
+    "room": 0.44,
+    "layers": [
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 1.25,
+      "gain": 0.42,
+      "attack": 0.08,
+      "decay": 0.42,
+      "freq_start": 329.63,
+      "freq_end": 329.63,
+      "vibrato_hz": 4.2,
+      "vibrato_depth": 0.006,
+      "lowpass_start": 1300,
+      "lowpass_end": 550
+     },
+     {
+      "type": "triangle",
+      "start": 0.6,
+      "length": 1.25,
+      "gain": 0.42,
+      "attack": 0.08,
+      "decay": 0.44,
+      "freq_start": 293.66,
+      "freq_end": 293.66,
+      "vibrato_hz": 4.2,
+      "vibrato_depth": 0.006,
+      "lowpass_start": 1200,
+      "lowpass_end": 500
+     },
+     {
+      "type": "triangle",
+      "start": 1.2,
+      "length": 1.35,
+      "gain": 0.42,
+      "attack": 0.08,
+      "decay": 0.48,
+      "freq_start": 261.63,
+      "freq_end": 261.63,
+      "vibrato_hz": 4.2,
+      "vibrato_depth": 0.006,
+      "lowpass_start": 1100,
+      "lowpass_end": 450
+     },
+     {
+      "type": "saw",
+      "start": 1.82,
+      "length": 2.95,
+      "gain": 0.36,
+      "attack": 0.14,
+      "decay": 0.78,
+      "freq_start": 220.0,
+      "freq_end": 220.0,
+      "vibrato_hz": 4.0,
+      "vibrato_depth": 0.007,
+      "lowpass_start": 920,
+      "lowpass_end": 220
+     },
+     {
+      "type": "triangle",
+      "start": 1.8,
+      "length": 2.98,
+      "gain": 0.62,
+      "attack": 0.16,
+      "decay": 0.8,
+      "freq_start": 110.0,
+      "freq_end": 110.0,
+      "lowpass_start": 520,
+      "lowpass_end": 180
+     },
+     {
+      "type": "triangle",
+      "start": 1.84,
+      "length": 2.9,
+      "gain": 0.45,
+      "attack": 0.16,
+      "decay": 0.76,
+      "freq_start": 164.81,
+      "freq_end": 164.81,
+      "lowpass_start": 680,
+      "lowpass_end": 220
+     },
+     {
+      "type": "sine",
+      "start": 1.88,
+      "length": 2.86,
+      "gain": 0.34,
+      "attack": 0.18,
+      "decay": 0.72,
+      "freq_start": 261.63,
+      "freq_end": 261.63
+     },
+     {
+      "type": "modal",
+      "start": 1.82,
+      "length": 2.8,
+      "gain": 0.56,
+      "attack": 0.008,
+      "decay": 0.75,
+      "freq_start": 220.0,
+      "lowpass_start": 1800,
+      "lowpass_end": 380,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.82
+       },
+       {
+        "ratio": 2.0,
+        "gain": 0.48,
+        "decay": 0.48
+       },
+       {
+        "ratio": 3.0,
+        "gain": 0.22,
+        "decay": 0.26
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "hammer_slam": {
+  "chosen": "new1",
+  "scores": {
+   "old": {
+    "score": [
+     4,
+     3
+    ],
+    "why": [
+     "Thin snap tone with almost no weight or low end.",
+     "Thin snappy hit lacking low end; entirely lacks minotaur scale."
+    ]
+   },
+   "new1": {
+    "score": [
+     9,
+     9
+    ],
+    "why": [
+     "Massive weight with excellent rubble crunch, feels extremely powerful.",
+     "Massive deep bass rumble and heavy impact; powerful minotaur slam."
+    ]
+   },
+   "new2": {
+    "score": [
+     6,
+     8
+    ],
+    "why": [
+     "Moderate low thud, lacks punch and debris for a boss hammer.",
+     "Solid punchy earth impact with good weight and punch."
+    ]
+   },
+   "new3": {
+    "score": [
+     7,
+     7
+    ],
+    "why": [
+     "Decent punchy thud, but lacks lingering impact and ground debris.",
+     "Good weight and impact transient, though slightly thuddy."
+    ]
+   }
+  },
+  "loudness": 0.3776,
+  "limit": 0.98,
+  "recipe": {
+   "idea": "Original thud deepened with saturated boom and debris tail",
+   "length": 0.95,
+   "pitch_spread": 0.06,
+   "drive": 1.4,
+   "room": 0.34,
+   "layers": [
+    {
+     "type": "original",
+     "start": 0.0,
+     "length": 0.58,
+     "pitch": 0.78,
+     "from": 0.0,
+     "gain": 0.75,
+     "lowpass_start": 2400,
+     "lowpass_end": 480,
+     "drive": 2.2
+    },
+    {
+     "type": "noise",
+     "start": 0.0,
+     "length": 0.032,
+     "gain": 0.95,
+     "attack": 0.001,
+     "decay": 0.009,
+     "highpass": 600,
+     "lowpass_start": 5200,
+     "lowpass_end": 1400
+    },
+    {
+     "type": "sine",
+     "start": 0.0,
+     "length": 0.62,
+     "gain": 0.98,
+     "attack": 0.002,
+     "decay": 0.24,
+     "freq_start": 185,
+     "freq_end": 68,
+     "sweep_time": 0.095,
+     "lowpass_start": 620,
+     "lowpass_end": 180,
+     "drive": 3.4
+    },
+    {
+     "type": "triangle",
+     "start": 0.0,
+     "length": 0.38,
+     "gain": 0.72,
+     "attack": 0.001,
+     "decay": 0.12,
+     "freq_start": 310,
+     "freq_end": 125,
+     "sweep_time": 0.045,
+     "lowpass_start": 950,
+     "lowpass_end": 260,
+     "drive": 1.8
+    },
+    {
+     "type": "noise",
+     "start": 0.015,
+     "length": 0.88,
+     "gain": 0.68,
+     "attack": 0.025,
+     "decay": 0.34,
+     "highpass": 90,
+     "lowpass_start": 920,
+     "lowpass_end": 210,
+     "resonance": 0.28,
+     "drive": 1.4
+    },
+    {
+     "type": "noise",
+     "start": 0.09,
+     "length": 0.055,
+     "gain": 0.42,
+     "attack": 0.002,
+     "decay": 0.018,
+     "highpass": 900,
+     "lowpass_start": 3800,
+     "lowpass_end": 1400,
+     "resonance": 0.32,
+     "repeat": 6,
+     "repeat_gap": 0.11,
+     "repeat_fall": 0.68
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Original thud deepened with saturated boom and debris tail",
+    "length": 0.95,
+    "pitch_spread": 0.06,
+    "drive": 1.4,
+    "room": 0.34,
+    "layers": [
+     {
+      "type": "original",
+      "start": 0.0,
+      "length": 0.58,
+      "pitch": 0.78,
+      "from": 0.0,
+      "gain": 0.75,
+      "lowpass_start": 2400,
+      "lowpass_end": 480,
+      "drive": 2.2
+     },
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.032,
+      "gain": 0.95,
+      "attack": 0.001,
+      "decay": 0.009,
+      "highpass": 600,
+      "lowpass_start": 5200,
+      "lowpass_end": 1400
+     },
+     {
+      "type": "sine",
+      "start": 0.0,
+      "length": 0.62,
+      "gain": 0.98,
+      "attack": 0.002,
+      "decay": 0.24,
+      "freq_start": 185,
+      "freq_end": 68,
+      "sweep_time": 0.095,
+      "lowpass_start": 620,
+      "lowpass_end": 180,
+      "drive": 3.4
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.38,
+      "gain": 0.72,
+      "attack": 0.001,
+      "decay": 0.12,
+      "freq_start": 310,
+      "freq_end": 125,
+      "sweep_time": 0.045,
+      "lowpass_start": 950,
+      "lowpass_end": 260,
+      "drive": 1.8
+     },
+     {
+      "type": "noise",
+      "start": 0.015,
+      "length": 0.88,
+      "gain": 0.68,
+      "attack": 0.025,
+      "decay": 0.34,
+      "highpass": 90,
+      "lowpass_start": 920,
+      "lowpass_end": 210,
+      "resonance": 0.28,
+      "drive": 1.4
+     },
+     {
+      "type": "noise",
+      "start": 0.09,
+      "length": 0.055,
+      "gain": 0.42,
+      "attack": 0.002,
+      "decay": 0.018,
+      "highpass": 900,
+      "lowpass_start": 3800,
+      "lowpass_end": 1400,
+      "resonance": 0.32,
+      "repeat": 6,
+      "repeat_gap": 0.11,
+      "repeat_fall": 0.68
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Heavy iron hammer smash with earth rumble and gravel",
+    "length": 0.96,
+    "pitch_spread": 0.07,
+    "drive": 1.6,
+    "room": 0.36,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.028,
+      "gain": 1.0,
+      "attack": 0.001,
+      "decay": 0.008,
+      "highpass": 800,
+      "lowpass_start": 6000,
+      "lowpass_end": 1600,
+      "resonance": 0.25
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 0.58,
+      "gain": 0.78,
+      "attack": 0.002,
+      "decay": 0.19,
+      "freq_start": 165,
+      "drive": 2.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.24
+       },
+       {
+        "ratio": 1.54,
+        "gain": 0.55,
+        "decay": 0.16
+       },
+       {
+        "ratio": 2.41,
+        "gain": 0.35,
+        "decay": 0.1
+       },
+       {
+        "ratio": 3.28,
+        "gain": 0.2,
+        "decay": 0.06
+       }
+      ]
+     },
+     {
+      "type": "sine",
+      "start": 0.0,
+      "length": 0.72,
+      "gain": 0.96,
+      "attack": 0.002,
+      "decay": 0.28,
+      "freq_start": 210,
+      "freq_end": 72,
+      "sweep_time": 0.11,
+      "lowpass_start": 700,
+      "lowpass_end": 190,
+      "drive": 3.8
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.34,
+      "gain": 0.65,
+      "attack": 0.001,
+      "decay": 0.11,
+      "freq_start": 360,
+      "freq_end": 135,
+      "sweep_time": 0.038,
+      "lowpass_start": 1100,
+      "lowpass_end": 300
+     },
+     {
+      "type": "noise",
+      "start": 0.01,
+      "length": 0.85,
+      "gain": 0.65,
+      "attack": 0.012,
+      "decay": 0.32,
+      "highpass": 100,
+      "lowpass_start": 1400,
+      "lowpass_end": 240,
+      "resonance": 0.3
+     },
+     {
+      "type": "noise",
+      "start": 0.06,
+      "length": 0.04,
+      "gain": 0.38,
+      "attack": 0.001,
+      "decay": 0.014,
+      "highpass": 1200,
+      "lowpass_start": 4600,
+      "lowpass_end": 1900,
+      "repeat": 7,
+      "repeat_gap": 0.095,
+      "repeat_fall": 0.7
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Brief air rush into colossal ground crater and tumbling stones",
+    "length": 0.97,
+    "pitch_spread": 0.06,
+    "drive": 1.8,
+    "room": 0.38,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.075,
+      "gain": 0.58,
+      "attack": 0.045,
+      "decay": 0.025,
+      "highpass": 220,
+      "lowpass_start": 2200,
+      "lowpass_end": 480,
+      "resonance": 0.35
+     },
+     {
+      "type": "noise",
+      "start": 0.055,
+      "length": 0.035,
+      "gain": 1.05,
+      "attack": 0.001,
+      "decay": 0.01,
+      "highpass": 500,
+      "lowpass_start": 5000,
+      "lowpass_end": 1200
+     },
+     {
+      "type": "sine",
+      "start": 0.055,
+      "length": 0.78,
+      "gain": 1.0,
+      "attack": 0.002,
+      "decay": 0.3,
+      "freq_start": 195,
+      "freq_end": 65,
+      "sweep_time": 0.12,
+      "lowpass_start": 650,
+      "lowpass_end": 170,
+      "drive": 4.0
+     },
+     {
+      "type": "triangle",
+      "start": 0.055,
+      "length": 0.42,
+      "gain": 0.72,
+      "attack": 0.002,
+      "decay": 0.14,
+      "freq_start": 340,
+      "freq_end": 120,
+      "sweep_time": 0.05,
+      "lowpass_start": 1050,
+      "lowpass_end": 250,
+      "drive": 2.2
+     },
+     {
+      "type": "noise",
+      "start": 0.06,
+      "length": 0.86,
+      "gain": 0.7,
+      "attack": 0.015,
+      "decay": 0.34,
+      "highpass": 95,
+      "lowpass_start": 1350,
+      "lowpass_end": 220,
+      "resonance": 0.32,
+      "drive": 1.6
+     },
+     {
+      "type": "modal",
+      "start": 0.14,
+      "length": 0.09,
+      "gain": 0.36,
+      "attack": 0.002,
+      "decay": 0.028,
+      "freq_start": 285,
+      "repeat": 5,
+      "repeat_gap": 0.125,
+      "repeat_fall": 0.65,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 0.9,
+        "decay": 0.032
+       },
+       {
+        "ratio": 2.18,
+        "gain": 0.48,
+        "decay": 0.02
+       },
+       {
+        "ratio": 3.64,
+        "gain": 0.25,
+        "decay": 0.012
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.18,
+      "length": 0.05,
+      "gain": 0.34,
+      "attack": 0.002,
+      "decay": 0.016,
+      "highpass": 1100,
+      "lowpass_start": 3900,
+      "lowpass_end": 1500,
+      "repeat": 6,
+      "repeat_gap": 0.105,
+      "repeat_fall": 0.68
+     }
+    ]
+   }
+  }
+ },
+ "night_start": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     9,
+     9
+    ],
+    "why": [
+     "Eerie dark bell and atmospheric swell; perfectly signals nightfall.",
+     "Eerie dark ambient swell and resonance set a perfect night tone."
+    ]
+   },
+   "new1": {
+    "score": [
+     4,
+     3
+    ],
+    "why": [
+     "Abrasive synth pitch bend feels too sci-fi electronic for dark fantasy.",
+     "Retro synth buzz sounds futuristic rather than fantasy medieval."
+    ]
+   },
+   "new2": {
+    "score": [
+     3,
+     4
+    ],
+    "why": [
+     "Generic sub-bass synth drop; lacks medieval dark atmosphere.",
+     "Buzzy synth drone lacks ominous dark fantasy weight and atmosphere."
+    ]
+   },
+   "new3": {
+    "score": [
+     3,
+     3
+    ],
+    "why": [
+     "Flat synth bass slide; feels disconnected from pixel-art fantasy aesthetic.",
+     "Synthetic synth pitch-drop; wrong aesthetic for dark fantasy."
+    ]
+   }
+  },
+  "loudness": 0.55,
+  "limit": 4.2,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Low ominous dark brass horn swelling with wind rumble",
+    "length": 3.8,
+    "pitch_spread": 0.05,
+    "drive": 2.2,
+    "room": 0.45,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 3.2,
+      "gain": 0.85,
+      "attack": 0.4,
+      "decay": 2.2,
+      "freq_start": 110.0,
+      "freq_end": 87.31,
+      "sweep_time": 2.5,
+      "vibrato_hz": 3.5,
+      "vibrato_depth": 0.04,
+      "lowpass_start": 900.0,
+      "lowpass_end": 280.0,
+      "resonance": 0.35,
+      "highpass": 90.0,
+      "drive": 1.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.05,
+      "length": 3.5,
+      "gain": 0.7,
+      "attack": 0.02,
+      "decay": 2.8,
+      "freq_start": 65.41,
+      "freq_end": 65.41,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 1200.0,
+      "lowpass_end": 400.0,
+      "resonance": 0.2,
+      "highpass": 80.0,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 3.0
+       },
+       {
+        "ratio": 1.49,
+        "gain": 0.6,
+        "decay": 2.2
+       },
+       {
+        "ratio": 2.11,
+        "gain": 0.4,
+        "decay": 1.8
+       },
+       {
+        "ratio": 2.76,
+        "gain": 0.25,
+        "decay": 1.2
+       }
+      ]
+     },
+     {
+      "type": "noise",
+      "start": 0.2,
+      "length": 3.2,
+      "gain": 0.35,
+      "attack": 0.8,
+      "decay": 2.0,
+      "freq_start": 300.0,
+      "freq_end": 150.0,
+      "sweep_time": 2.0,
+      "vibrato_hz": 0.5,
+      "vibrato_depth": 0.1,
+      "lowpass_start": 600.0,
+      "lowpass_end": 200.0,
+      "resonance": 0.1,
+      "highpass": 100.0,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Deep brass gong impact into dark minor drone sound",
+    "length": 4.0,
+    "pitch_spread": 0.04,
+    "drive": 2.8,
+    "room": 0.5,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.1,
+      "length": 3.5,
+      "gain": 0.75,
+      "attack": 0.2,
+      "decay": 2.8,
+      "freq_start": 146.83,
+      "freq_end": 110.0,
+      "sweep_time": 3.0,
+      "vibrato_hz": 4.0,
+      "vibrato_depth": 0.05,
+      "lowpass_start": 800.0,
+      "lowpass_end": 220.0,
+      "resonance": 0.4,
+      "highpass": 95.0,
+      "drive": 2.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.0,
+      "length": 3.8,
+      "gain": 0.8,
+      "attack": 0.005,
+      "decay": 3.0,
+      "freq_start": 73.42,
+      "freq_end": 73.42,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 1000.0,
+      "lowpass_end": 300.0,
+      "resonance": 0.3,
+      "highpass": 85.0,
+      "drive": 1.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 3.5
+       },
+       {
+        "ratio": 1.33,
+        "gain": 0.5,
+        "decay": 2.5
+       },
+       {
+        "ratio": 1.87,
+        "gain": 0.35,
+        "decay": 1.8
+       },
+       {
+        "ratio": 2.54,
+        "gain": 0.2,
+        "decay": 1.0
+       }
+      ]
+     },
+     {
+      "type": "sine",
+      "start": 0.3,
+      "length": 3.4,
+      "gain": 0.6,
+      "attack": 0.6,
+      "decay": 2.5,
+      "freq_start": 55.0,
+      "freq_end": 65.41,
+      "sweep_time": 2.5,
+      "vibrato_hz": 1.0,
+      "vibrato_depth": 0.02,
+      "lowpass_start": 400.0,
+      "lowpass_end": 180.0,
+      "resonance": 0.0,
+      "highpass": 50.0,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Ominous war horn call with sub-bass ambient swell",
+    "length": 3.6,
+    "pitch_spread": 0.06,
+    "drive": 1.8,
+    "room": 0.4,
+    "layers": [
+     {
+      "type": "saw",
+      "start": 0.0,
+      "length": 3.0,
+      "gain": 0.8,
+      "attack": 0.15,
+      "decay": 2.2,
+      "freq_start": 130.81,
+      "freq_end": 116.54,
+      "sweep_time": 2.0,
+      "vibrato_hz": 4.5,
+      "vibrato_depth": 0.06,
+      "lowpass_start": 1100.0,
+      "lowpass_end": 350.0,
+      "resonance": 0.3,
+      "highpass": 100.0,
+      "drive": 1.8,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 3.4,
+      "gain": 0.7,
+      "attack": 0.3,
+      "decay": 2.5,
+      "freq_start": 65.41,
+      "freq_end": 58.27,
+      "sweep_time": 2.2,
+      "vibrato_hz": 2.0,
+      "vibrato_depth": 0.03,
+      "lowpass_start": 500.0,
+      "lowpass_end": 200.0,
+      "resonance": 0.1,
+      "highpass": 80.0,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.1,
+      "length": 3.2,
+      "gain": 0.5,
+      "attack": 0.05,
+      "decay": 2.6,
+      "freq_start": 98.0,
+      "freq_end": 98.0,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 900.0,
+      "lowpass_end": 300.0,
+      "resonance": 0.25,
+      "highpass": 90.0,
+      "drive": 0.8,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 2.8
+       },
+       {
+        "ratio": 1.5,
+        "gain": 0.5,
+        "decay": 2.0
+       },
+       {
+        "ratio": 2.24,
+        "gain": 0.3,
+        "decay": 1.5
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "chop": {
+  "chosen": "old",
+  "scores": {
+   "old": {
+    "score": [
+     9,
+     5
+    ],
+    "why": [
+     "Crisp woody snap with great transient; pleasant and satisfying to repeat.",
+     "Thin wood click lacks satisfying axe impact and body resonance."
+    ]
+   },
+   "new1": {
+    "score": [
+     5,
+     7
+    ],
+    "why": [
+     "Muffled low-end thud lacks sharp axe blade transient.",
+     "Good wooden tone, but slightly too soft and muffled."
+    ]
+   },
+   "new2": {
+    "score": [
+     6,
+     9
+    ],
+    "why": [
+     "Dull wood impact sound; slightly too heavy and muffled.",
+     "Satisfying woody thunk with crisp axe bite; ideal for repetition."
+    ]
+   },
+   "new3": {
+    "score": [
+     7,
+     4
+    ],
+    "why": [
+     "Good punchy chop sound, though slightly hollow on resonance.",
+     "Sounds like a hollow woodblock tap rather than chopping timber."
+    ]
+   }
+  },
+  "loudness": 0.2825,
+  "limit": 0.35,
+  "recipe": null,
+  "tried": {
+   "new1": {
+    "idea": "Punchy wood chop with splinter crackle and trunk thud",
+    "length": 0.25,
+    "pitch_spread": 0.08,
+    "drive": 1.5,
+    "room": 0.1,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.035,
+      "gain": 0.9,
+      "attack": 0.002,
+      "decay": 0.015,
+      "freq_start": 3000.0,
+      "freq_end": 1200.0,
+      "sweep_time": 0.02,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 5000.0,
+      "lowpass_end": 1500.0,
+      "resonance": 0.1,
+      "highpass": 1200.0,
+      "drive": 1.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.003,
+      "length": 0.2,
+      "gain": 1.1,
+      "attack": 0.002,
+      "decay": 0.09,
+      "freq_start": 180.0,
+      "freq_end": 160.0,
+      "sweep_time": 0.04,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 2200.0,
+      "lowpass_end": 600.0,
+      "resonance": 0.25,
+      "highpass": 110.0,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.09
+       },
+       {
+        "ratio": 2.3,
+        "gain": 0.5,
+        "decay": 0.06
+       },
+       {
+        "ratio": 3.8,
+        "gain": 0.3,
+        "decay": 0.04
+       },
+       {
+        "ratio": 5.2,
+        "gain": 0.15,
+        "decay": 0.02
+       }
+      ]
+     },
+     {
+      "type": "triangle",
+      "start": 0.0,
+      "length": 0.1,
+      "gain": 0.8,
+      "attack": 0.003,
+      "decay": 0.06,
+      "freq_start": 240.0,
+      "freq_end": 85.0,
+      "sweep_time": 0.03,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 800.0,
+      "lowpass_end": 200.0,
+      "resonance": 0.1,
+      "highpass": 90.0,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Heavy axe bite with deep trunk resonance weight",
+    "length": 0.28,
+    "pitch_spread": 0.07,
+    "drive": 2.0,
+    "room": 0.12,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.04,
+      "gain": 1.0,
+      "attack": 0.001,
+      "decay": 0.02,
+      "freq_start": 4000.0,
+      "freq_end": 1800.0,
+      "sweep_time": 0.02,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 6000.0,
+      "lowpass_end": 2000.0,
+      "resonance": 0.2,
+      "highpass": 1500.0,
+      "drive": 2.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.002,
+      "length": 0.24,
+      "gain": 1.2,
+      "attack": 0.002,
+      "decay": 0.11,
+      "freq_start": 145.0,
+      "freq_end": 130.0,
+      "sweep_time": 0.05,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 1800.0,
+      "lowpass_end": 500.0,
+      "resonance": 0.3,
+      "highpass": 100.0,
+      "drive": 1.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.11
+       },
+       {
+        "ratio": 2.15,
+        "gain": 0.6,
+        "decay": 0.08
+       },
+       {
+        "ratio": 3.6,
+        "gain": 0.35,
+        "decay": 0.05
+       },
+       {
+        "ratio": 5.0,
+        "gain": 0.2,
+        "decay": 0.03
+       }
+      ]
+     },
+     {
+      "type": "saw",
+      "start": 0.005,
+      "length": 0.12,
+      "gain": 0.6,
+      "attack": 0.004,
+      "decay": 0.07,
+      "freq_start": 170.0,
+      "freq_end": 65.0,
+      "sweep_time": 0.035,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 450.0,
+      "lowpass_end": 150.0,
+      "resonance": 0.1,
+      "highpass": 80.0,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Crisp bark slice with woody body impact",
+    "length": 0.22,
+    "pitch_spread": 0.09,
+    "drive": 1.2,
+    "room": 0.08,
+    "layers": [
+     {
+      "type": "noise",
+      "start": 0.0,
+      "length": 0.03,
+      "gain": 0.85,
+      "attack": 0.001,
+      "decay": 0.015,
+      "freq_start": 2500.0,
+      "freq_end": 1000.0,
+      "sweep_time": 0.015,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 4500.0,
+      "lowpass_end": 1200.0,
+      "resonance": 0.1,
+      "highpass": 1000.0,
+      "drive": 0.8,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.002,
+      "length": 0.18,
+      "gain": 1.0,
+      "attack": 0.002,
+      "decay": 0.08,
+      "freq_start": 210.0,
+      "freq_end": 190.0,
+      "sweep_time": 0.03,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 2500.0,
+      "lowpass_end": 700.0,
+      "resonance": 0.2,
+      "highpass": 120.0,
+      "drive": 0.8,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.08
+       },
+       {
+        "ratio": 2.4,
+        "gain": 0.45,
+        "decay": 0.05
+       },
+       {
+        "ratio": 4.1,
+        "gain": 0.25,
+        "decay": 0.03
+       }
+      ]
+     },
+     {
+      "type": "sine",
+      "start": 0.002,
+      "length": 0.09,
+      "gain": 0.75,
+      "attack": 0.002,
+      "decay": 0.05,
+      "freq_start": 210.0,
+      "freq_end": 80.0,
+      "sweep_time": 0.025,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 600.0,
+      "lowpass_end": 180.0,
+      "resonance": 0.0,
+      "highpass": 85.0,
+      "drive": 0.4,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "sheep_die": {
+  "chosen": "new1",
+  "scores": {
+   "old": {
+    "score": [
+     5,
+     5
+    ],
+    "why": [
+     "Casual lengthy bleat; sounds like a calm farm idle.",
+     "Standard casual bleat; fails to convey distress or death."
+    ]
+   },
+   "new1": {
+    "score": [
+     9,
+     5
+    ],
+    "why": [
+     "Distressed sharp vocal distress; ideal concise death bleat.",
+     "Upbeat ambient sheep calls feel inappropriate for a death trigger."
+    ]
+   },
+   "new2": {
+    "score": [
+     8,
+     6
+    ],
+    "why": [
+     "Authentic real recording with a strained tone fitting death.",
+     "Clear recording, though bleat sounds startled rather than dying."
+    ]
+   },
+   "new3": {
+    "score": [
+     6,
+     8
+    ],
+    "why": [
+     "Decent short bleat, but lacks dramatic distress inflection.",
+     "Pitch falls off convincingly, creating a believable sad final bleat."
+    ]
+   }
+  },
+  "loudness": 0.2224,
+  "limit": 1.96,
+  "recipe": {
+   "idea": "Pitched-down fading bleat with low death impact thud",
+   "length": 1.3,
+   "pitch_spread": 0.04,
+   "drive": 1.4,
+   "room": 0.2,
+   "layers": [
+    {
+     "type": "original",
+     "start": 0.0,
+     "length": 1.25,
+     "gain": 0.9,
+     "attack": 0.04,
+     "decay": 0.85,
+     "freq_start": 440.0,
+     "freq_end": 440.0,
+     "sweep_time": 0.0,
+     "vibrato_hz": 0.0,
+     "vibrato_depth": 0.0,
+     "lowpass_start": 3200.0,
+     "lowpass_end": 900.0,
+     "resonance": 0.2,
+     "highpass": 120.0,
+     "drive": 0.8,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0,
+     "pitch": 0.82,
+     "from": 0.04
+    },
+    {
+     "type": "sine",
+     "start": 0.08,
+     "length": 0.25,
+     "gain": 0.85,
+     "attack": 0.005,
+     "decay": 0.14,
+     "freq_start": 130.0,
+     "freq_end": 45.0,
+     "sweep_time": 0.08,
+     "vibrato_hz": 0.0,
+     "vibrato_depth": 0.0,
+     "lowpass_start": 500.0,
+     "lowpass_end": 150.0,
+     "resonance": 0.1,
+     "highpass": 40.0,
+     "drive": 1.0,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0
+    },
+    {
+     "type": "noise",
+     "start": 0.07,
+     "length": 0.18,
+     "gain": 0.5,
+     "attack": 0.003,
+     "decay": 0.08,
+     "freq_start": 600.0,
+     "freq_end": 150.0,
+     "sweep_time": 0.05,
+     "vibrato_hz": 0.0,
+     "vibrato_depth": 0.0,
+     "lowpass_start": 800.0,
+     "lowpass_end": 200.0,
+     "resonance": 0.15,
+     "highpass": 90.0,
+     "drive": 0.6,
+     "repeat": 1,
+     "repeat_gap": 0.0,
+     "repeat_fall": 1.0
+    }
+   ]
+  },
+  "tried": {
+   "new1": {
+    "idea": "Pitched-down fading bleat with low death impact thud",
+    "length": 1.3,
+    "pitch_spread": 0.04,
+    "drive": 1.4,
+    "room": 0.2,
+    "layers": [
+     {
+      "type": "original",
+      "start": 0.0,
+      "length": 1.25,
+      "gain": 0.9,
+      "attack": 0.04,
+      "decay": 0.85,
+      "freq_start": 440.0,
+      "freq_end": 440.0,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 3200.0,
+      "lowpass_end": 900.0,
+      "resonance": 0.2,
+      "highpass": 120.0,
+      "drive": 0.8,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "pitch": 0.82,
+      "from": 0.04
+     },
+     {
+      "type": "sine",
+      "start": 0.08,
+      "length": 0.25,
+      "gain": 0.85,
+      "attack": 0.005,
+      "decay": 0.14,
+      "freq_start": 130.0,
+      "freq_end": 45.0,
+      "sweep_time": 0.08,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 500.0,
+      "lowpass_end": 150.0,
+      "resonance": 0.1,
+      "highpass": 40.0,
+      "drive": 1.0,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "noise",
+      "start": 0.07,
+      "length": 0.18,
+      "gain": 0.5,
+      "attack": 0.003,
+      "decay": 0.08,
+      "freq_start": 600.0,
+      "freq_end": 150.0,
+      "sweep_time": 0.05,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 800.0,
+      "lowpass_end": 200.0,
+      "resonance": 0.15,
+      "highpass": 90.0,
+      "drive": 0.6,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new2": {
+    "idea": "Sinking minor-pitched bleat into dark muffled thud",
+    "length": 1.4,
+    "pitch_spread": 0.05,
+    "drive": 1.8,
+    "room": 0.25,
+    "layers": [
+     {
+      "type": "original",
+      "start": 0.0,
+      "length": 1.3,
+      "gain": 0.85,
+      "attack": 0.05,
+      "decay": 0.95,
+      "freq_start": 440.0,
+      "freq_end": 440.0,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 3800.0,
+      "lowpass_end": 750.0,
+      "resonance": 0.25,
+      "highpass": 110.0,
+      "drive": 1.2,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "pitch": 0.75,
+      "from": 0.02
+     },
+     {
+      "type": "modal",
+      "start": 0.1,
+      "length": 0.3,
+      "gain": 0.9,
+      "attack": 0.004,
+      "decay": 0.16,
+      "freq_start": 110.0,
+      "freq_end": 90.0,
+      "sweep_time": 0.1,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 600.0,
+      "lowpass_end": 180.0,
+      "resonance": 0.2,
+      "highpass": 80.0,
+      "drive": 0.8,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.16
+       },
+       {
+        "ratio": 2.2,
+        "gain": 0.4,
+        "decay": 0.1
+       },
+       {
+        "ratio": 3.5,
+        "gain": 0.2,
+        "decay": 0.05
+       }
+      ]
+     },
+     {
+      "type": "triangle",
+      "start": 0.09,
+      "length": 0.2,
+      "gain": 0.7,
+      "attack": 0.005,
+      "decay": 0.12,
+      "freq_start": 150.0,
+      "freq_end": 50.0,
+      "sweep_time": 0.07,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 400.0,
+      "lowpass_end": 120.0,
+      "resonance": 0.0,
+      "highpass": 60.0,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     }
+    ]
+   },
+   "new3": {
+    "idea": "Smoothly faded low bleat paired with body fall thump",
+    "length": 1.2,
+    "pitch_spread": 0.03,
+    "drive": 1.0,
+    "room": 0.18,
+    "layers": [
+     {
+      "type": "original",
+      "start": 0.0,
+      "length": 1.15,
+      "gain": 0.95,
+      "attack": 0.06,
+      "decay": 0.8,
+      "freq_start": 440.0,
+      "freq_end": 440.0,
+      "sweep_time": 0.0,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 2600.0,
+      "lowpass_end": 1000.0,
+      "resonance": 0.15,
+      "highpass": 130.0,
+      "drive": 0.5,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "pitch": 0.88,
+      "from": 0.05
+     },
+     {
+      "type": "noise",
+      "start": 0.11,
+      "length": 0.2,
+      "gain": 0.75,
+      "attack": 0.005,
+      "decay": 0.1,
+      "freq_start": 500.0,
+      "freq_end": 100.0,
+      "sweep_time": 0.06,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 500.0,
+      "lowpass_end": 150.0,
+      "resonance": 0.1,
+      "highpass": 70.0,
+      "drive": 0.9,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0
+     },
+     {
+      "type": "modal",
+      "start": 0.1,
+      "length": 0.25,
+      "gain": 0.8,
+      "attack": 0.003,
+      "decay": 0.14,
+      "freq_start": 95.0,
+      "freq_end": 80.0,
+      "sweep_time": 0.08,
+      "vibrato_hz": 0.0,
+      "vibrato_depth": 0.0,
+      "lowpass_start": 700.0,
+      "lowpass_end": 200.0,
+      "resonance": 0.15,
+      "highpass": 75.0,
+      "drive": 0.6,
+      "repeat": 1,
+      "repeat_gap": 0.0,
+      "repeat_fall": 1.0,
+      "partials": [
+       {
+        "ratio": 1.0,
+        "gain": 1.0,
+        "decay": 0.14
+       },
+       {
+        "ratio": 1.8,
+        "gain": 0.5,
+        "decay": 0.08
+       },
+       {
+        "ratio": 2.9,
+        "gain": 0.25,
+        "decay": 0.04
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
