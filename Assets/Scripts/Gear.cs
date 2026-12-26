@@ -3,7 +3,8 @@ using UnityEngine;
 public enum GearSlot { Sword, Shield, Armor }
 
 // The swords, shields and armor of this run: what they cost, what the player owns and wears, and what the worn ones do.
-// Outfit draws them, SmithShop sells them. Prices follow the map: 715 wood and 430 gold in all, about 100 pieces on a good day.
+// Outfit draws them, SmithShop sells them. Prices follow what a day brings, 85-100 pieces of wood and gold together:
+// an iron piece takes a bit more than one day, a knight piece two and a half, a guard piece four to five.
 public static class Gear
 {
     public class Piece
@@ -19,24 +20,24 @@ public static class Gear
     {
         new[]
         {
-            new Piece("Bronze Sword", "The sword you started with", 0, 0),
-            new Piece("Iron Sword", "Your hits push enemies much further", 40, 30),
-            new Piece("Knight Sword", "The second hit of the combo deals 75% more damage", 65, 50),
-            new Piece("Falchion", "35% longer reach and 20% more damage", 100, 70),
+            new Piece("Bronze Sword", "Old and dull: 30% less damage than the other swords", 0, 0),
+            new Piece("Iron Sword", "Your hits push enemies much further", 75, 45),
+            new Piece("Knight Sword", "The second hit of the combo deals 75% more damage", 150, 95),
+            new Piece("Falchion", "35% longer reach and twice the damage", 270, 160),
         },
         new[]
         {
-            new Piece("Wooden Shield", "Blocks 80% of the damage", 0, 0),
-            new Piece("Iron Shield", "Blocks 90%. Blocked hits cost half the energy", 45, 25),
-            new Piece("Knight Shield", "Blocks 90% for half the energy. Well-timed: +15 energy", 70, 45),
-            new Piece("Guard Shield", "Blocks 90%. Blocked hits cost no energy", 110, 65),
+            new Piece("Wooden Shield", "Blocks only 60% of the damage", 0, 0),
+            new Piece("Iron Shield", "Blocks 90%. Blocked hits cost half the energy", 75, 40),
+            new Piece("Knight Shield", "Blocks 90% for half the energy. Well-timed: +15 energy", 155, 80),
+            new Piece("Guard Shield", "Blocks 90%. Blocked hits cost no energy", 280, 145),
         },
         new[]
         {
-            new Piece("Leather Armor", "Light, but it does not protect you", 0, 0),
-            new Piece("Iron Armor", "You take 20% less damage", 50, 20),
-            new Piece("Knight Armor", "You take 30% less damage and have 25 more health", 75, 40),
-            new Piece("Guard Armor", "You take 50% less damage, health +25, speed -8%", 120, 60),
+            new Piece("Leather Armor", "Old and thin: you take 15% more damage", 0, 0),
+            new Piece("Iron Armor", "You take 20% less damage", 90, 40),
+            new Piece("Knight Armor", "You take 30% less damage and have 25 more health", 170, 80),
+            new Piece("Guard Armor", "You take 50% less damage, health +25, speed -8%", 300, 150),
         },
     };
 
@@ -57,18 +58,18 @@ public static class Gear
 
     public static float Push => Has(SwordKind.Iron) ? 1.8f : 1f;
     public static float SecondHit => Has(SwordKind.Knight) ? 1.75f : 1f;
-    public static float SwordBonus => Has(SwordKind.Guard) ? 0.2f : 0f;
+    public static float SwordBonus => Has(SwordKind.Guard) ? 1f : Has(SwordKind.Bronze) ? -0.3f : 0f;
     public static int Reach => Has(SwordKind.Guard) ? 1 : 0;                    // counts as one rank of the Wide Arc card, 35%
 
     // The sound of a hit: every sword has its own
     public static GameAudio.Sound HitSound(GameAudio audio) =>
         Has(SwordKind.Iron) ? audio.hitIron : Has(SwordKind.Knight) ? audio.hitKnight : Has(SwordKind.Guard) ? audio.hitGuard : audio.hitBronze;
 
-    public static float BlockedPart => Has(ShieldKind.Wood) ? 0.8f : 0.9f;
+    public static float BlockedPart => Has(ShieldKind.Wood) ? 0.6f : 0.9f;
     public static float TimedBlockEnergy => Has(ShieldKind.Knight) ? 15f : 0f;
     public static float BlockEnergy => Has(ShieldKind.Wood) ? 10f : Has(ShieldKind.Guard) ? 0f : 5f;
 
-    public static float DamageTaken => Has(ArmorKind.Iron) ? 0.8f : Has(ArmorKind.Knight) ? 0.7f : Has(ArmorKind.Guard) ? 0.5f : 1f;
+    public static float DamageTaken => Has(ArmorKind.Iron) ? 0.8f : Has(ArmorKind.Knight) ? 0.7f : Has(ArmorKind.Guard) ? 0.5f : 1.15f;
     public static float Speed => Has(ArmorKind.Guard) ? 0.92f : 1f;
     private static int HealthBonus => Has(ArmorKind.Knight) || Has(ArmorKind.Guard) ? 25 : 0;
 

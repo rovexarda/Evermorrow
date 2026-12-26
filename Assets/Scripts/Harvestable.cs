@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-// A tree or gold stone the worker can chop or mine by holding Space
+// A tree or gold stone the worker can chop or mine by holding Space.
+// Used up ones stay in the scene (a stump, or hidden) so that ResourceRegrowth can bring them back.
 public class Harvestable : MonoBehaviour
 {
     public enum Kind { Tree, Gold }
@@ -11,8 +13,31 @@ public class Harvestable : MonoBehaviour
     [SerializeField] private Sprite depletedSprite;       // stump for trees; empty = the object disappears
     [SerializeField] private GameObject breakEffect;      // optional dust cloud when used up
 
+    public static readonly List<Harvestable> UsedUp = new List<Harvestable>();
+
+    private SpriteRenderer look;
+    private SpriteFrameAnimator sway;       // swaying tree, glinting gold
+    private Collider2D[] colliders;
+    private int fullDurability;
+    private Sprite fullSprite;
+    private bool fullFlip;
+    private Vector3 fullScale;
+
     public Kind Type => kind;
     public bool IsDepleted => durability <= 0;
+
+    void Awake()
+    {
+        look = GetComponent<SpriteRenderer>();
+        sway = GetComponent<SpriteFrameAnimator>();
+        colliders = GetComponents<Collider2D>();
+        fullDurability = durability;
+        fullSprite = look.sprite;
+        fullFlip = look.flipX;
+        fullScale = transform.localScale;
+    }
+
+    void OnDestroy() => UsedUp.Remove(this);
 
     public void Hit()
     {
@@ -27,6 +52,7 @@ public class Harvestable : MonoBehaviour
             GameManager.Instance.CollectResource(kind == Kind.Tree ? "Wood" : "Gold", amount);
 
         StopAllCoroutines();
+        transform.localScale = fullScale;   // it may still have been growing
         if (IsDepleted)
         {
             if (kind == Kind.Tree) GameAudio.Play(a => a.treeFall);
@@ -55,6 +81,7 @@ public class Harvestable : MonoBehaviour
 
     void Deplete()
     {
+        UsedUp.Add(this);
         StopAllCoroutines();   // the hit shake
         transform.localRotation = Quaternion.identity;
         if (breakEffect != null)
@@ -63,24 +90,61 @@ public class Harvestable : MonoBehaviour
         if (kind == Kind.Gold)
         {
             // a gold stone cracks and bursts into nuggets before it disappears
-            var stone = GetComponent<SpriteRenderer>();
-            Sprite[] burst = GoldBreak.FramesFor(stone.sprite);
-            if (burst != null) { StartCoroutine(GoldBreak.Play(stone, burst)); return; }
-            GoldBreak.Burst(stone);   // small gold pile: just the nuggets and sparkles
+            Sprite[] burst = GoldBreak.FramesFor(look.sprite);
+            if (burst != null) { StartCoroutine(GoldBreak.Play(look, burst)); return; }
+            GoldBreak.Burst(look);   // small gold pile: just the nuggets and sparkles
         }
 
         if (depletedSprite == null)
         {
-            Destroy(gameObject);
+            look.enabled = false;
+            foreach (var c in colliders) c.enabled = false;
             return;
         }
 
         // A tree topples over and becomes a stump: stop the swaying animation first
-        var sway = GetComponent<SpriteFrameAnimator>();
         if (sway != null) sway.enabled = false;
-        var look = GetComponent<SpriteRenderer>();
         Sprite[] fall = kind == Kind.Tree ? TreeFall.FramesFor(look.sprite) : null;
         if (fall != null) StartCoroutine(TreeFall.Play(look, fall, depletedSprite));
         else look.sprite = depletedSprite;
+    }
+
+    // ---------- Growing back ----------
+
+    // False when a tower, the player or a sheep stands where this one would come back
+    public bool HasRoom()
+    {
+        if (colliders.Length == 0 || colliders[0].enabled) return true;   // a stump kept its place
+        var box = (BoxCollider2D)colliders[0];
+        Vector2 center = transform.TransformPoint(box.offset);
+        Vector2 size = Vector2.Scale(box.size, transform.lossyScale);
+        foreach (var other in Physics2D.OverlapBoxAll(center, new Vector2(Mathf.Abs(size.x), Mathf.Abs(size.y)), 0f))
+            if (!other.isTrigger && other.GetComponent<Skull>() == null) return false;   // the last enemies are about to vanish
+        return true;
+    }
+
+    public void GrowBack()
+    {
+        if (!UsedUp.Remove(this)) return;
+        StopAllCoroutines();
+        durability = fullDurability;
+        look.sprite = fullSprite;
+        look.flipX = fullFlip;
+        look.enabled = true;
+        if (sway != null) sway.enabled = true;
+        foreach (var c in colliders) c.enabled = true;
+        StartCoroutine(Grow());
+    }
+
+    IEnumerator Grow()
+    {
+        const float duration = 0.6f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float left = 1f - t / duration;
+            transform.localScale = fullScale * (1f - left * left * left);
+            yield return null;
+        }
+        transform.localScale = fullScale;
     }
 }

@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// A mined-out gold stone cracks and bursts into nuggets and rock chips, then disappears.
+// A mined-out gold stone cracks and bursts into nuggets and rock chips, then is hidden until it grows back.
 // Frames come from Resources/Gold/Break ("Gold Stone 3" -> "GoldStone3_Break").
 public static class GoldBreak
 {
@@ -33,7 +33,7 @@ public static class GoldBreak
             if (i == BurstFrame) Burst(stone);
             yield return new WaitForSeconds(FrameTimes[Mathf.Min(i, FrameTimes.Length - 1)]);
         }
-        Object.Destroy(stone.gameObject);
+        stone.enabled = false;
     }
 
     // also used alone for the small gold piles, which have no break frames
