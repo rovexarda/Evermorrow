@@ -147,7 +147,7 @@ public class PlayerAbilities : MonoBehaviour
 
     public int SwordDamage(int damage)
     {
-        float multiplier = 1f + 0.1f * momentumStacks + PotionBelt.DamageBonus;
+        float multiplier = 1f + 0.1f * momentumStacks + PotionBelt.DamageBonus + Gear.SwordBonus;
         if (Perks.Has(PerkId.GlassBlade)) multiplier += 0.6f;
         var gm = GameManager.Instance;
         if (Perks.Has(PerkId.BerserkBlood) && gm != null && gm.currentHealth < gm.maxHealth * 0.5f) multiplier += 0.5f;

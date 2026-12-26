@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float killHitStopBonus = 0.05f;   // a deadly hit stops the game a bit longer
     [SerializeField] private float[] hitPush = { 0.45f, 0.8f, 1.4f };     // knockback of the 1st, 2nd and 3rd hit
     [SerializeField] private float[] hitShake = { 0.09f, 0.15f, 0.22f };  // camera shake, in world units
-    [SerializeField] private float[] hitStagger = { 0.55f, 0.7f, 0.9f };  // how long the enemy cannot act
+    [SerializeField] private float[] hitStagger = { 0.3f, 0.4f, 0.6f };  // how long the enemy cannot act
     [SerializeField] private Sprite[] hitFlash;                 // drawn where the sword lands
     [SerializeField] private Sprite[] slashArc;                 // bright arc behind the falling blade
     [SerializeField] private Sprite[] slashArcUp;               // behind the rising blade of the 2nd hit
@@ -161,7 +161,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public float MoveSpeed => (moveSpeed + 0.7f * Perks.Rank(PerkId.FleetFoot))
+    public float MoveSpeed => (moveSpeed + 0.7f * Perks.Rank(PerkId.FleetFoot)) * (CanFight ? Gear.Speed : 1f)   // the worker wears no armor
                               * (PlayerAbilities.Instance != null ? PlayerAbilities.Instance.SpeedMultiplier : 1f);
 
     public Vector2 ClampToBounds(Vector2 position) =>
@@ -287,10 +287,11 @@ public class PlayerController : MonoBehaviour
         isSwinging = false;
         if (!CanFight) yield break;   // day came while swinging
 
+        if (hit == 2) damage = Mathf.RoundToInt(damage * Gear.SecondHit);
         int total = PlayerAbilities.Instance != null ? PlayerAbilities.Instance.SwordDamage(damage) : damage;
         SwordArea(hit, out Vector2 center, out float radius);
         ShowSlash(hit);
-        HitArea(center, radius, total, hitPush[hit - 1], hitShake[hit - 1], DamageSource.Sword, hitStagger[hit - 1], hitStops[hit - 1]);
+        HitArea(center, radius, total, hitPush[hit - 1] * Gear.Push, hitShake[hit - 1], DamageSource.Sword, hitStagger[hit - 1], hitStops[hit - 1]);
         if (hit == 2 && Perks.Has(PerkId.SwordWave) && PlayerAbilities.Instance != null) PlayerAbilities.Instance.LaunchSwordWave();
         if (hurtAfterSwing) PlayHurt();
     }
@@ -299,7 +300,7 @@ public class PlayerController : MonoBehaviour
     private void ShowSlash(int hit)
     {
         if (hit == 2 && Perks.Has(PerkId.Whirlwind)) return;   // has its own drawing
-        float wide = 0.35f * Perks.Rank(PerkId.WideArc);
+        float wide = 0.35f * (Perks.Rank(PerkId.WideArc) + Gear.Reach);
         var offset = new Vector2((FacingLeft ? -1f : 1f) * (0.14f + 0.5f * wide), 0.47f);
         SpriteRenderer arc = Fx.Play(hit == 2 ? slashArcUp : slashArc, (Vector2)transform.position + offset, 22f, slashSize[hit - 1] * (1f + wide), FacingLeft);
         if (arc == null) return;
@@ -316,7 +317,7 @@ public class PlayerController : MonoBehaviour
             radius = 1.7f;
             return;
         }
-        int wide = Perks.Rank(PerkId.WideArc);
+        int wide = Perks.Rank(PerkId.WideArc) + Gear.Reach;
         center = (Vector2)transform.position + (FacingLeft ? Vector2.left : Vector2.right) * (attackDistance + 0.35f * wide);
         radius = attackRadius * (1f + 0.35f * wide);
     }
@@ -331,7 +332,7 @@ public class PlayerController : MonoBehaviour
 
     // Damages every Skull in the circle and staggers it; returns how many were hit
     public int HitArea(Vector2 center, float radius, int damage, float push = 0f, float shake = 0.15f,
-                       DamageSource source = DamageSource.Sword, float stagger = 0.8f, float stop = 0.1f)
+                       DamageSource source = DamageSource.Sword, float stagger = 0.5f, float stop = 0.1f)
     {
         int count = 0;
         bool killed = false;
@@ -349,7 +350,8 @@ public class PlayerController : MonoBehaviour
         }
 
         if (count == 0) return 0;
-        GameAudio.Play(a => a.hitThud);
+        if (source == DamageSource.Sword) GameAudio.Play(Gear.HitSound);
+        else GameAudio.Play(a => a.hitThud);
         CameraFollow.Kick((FacingLeft ? Vector2.left : Vector2.right) * (killed ? shake * 1.5f : shake));
         if (HitStop.Instance != null) HitStop.Instance.Play(stop + (killed ? killHitStopBonus : 0f));
         CameraFollow.Shake(killed ? shake * 1.5f : shake);

@@ -40,7 +40,7 @@ public class FoxShop : MonoBehaviour
     {
         "Press F at night: heals 40 health",
         "Press F at night: 50% more damage for 20 seconds",
-        "Press F at night: enemies nearby run away for 4 seconds",
+        "Press F at night: enemies nearby run away for 6 seconds",
     };
 
     private static readonly string[] Hello =

@@ -10,22 +10,25 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private DayNightCycle cycle;
     [SerializeField] private Skull skullPrefab;
     [SerializeField] private Tilemap ground;              // skulls only appear on land
-    [SerializeField] private int firstNightMin = 10;      // the first night spawns a random number in this range
-    [SerializeField] private int firstNightMax = 15;
-    [SerializeField] private int extraPerNightMin = 5;    // every night adds a random number in this range
-    [SerializeField] private int extraPerNightMax = 10;
+    [SerializeField] private int firstNightMin = 14;      // the first night spawns a random number in this range
+    [SerializeField] private int firstNightMax = 18;
+    [SerializeField] private int extraPerNightMin = 8;    // every night adds a random number in this range
+    [SerializeField] private int extraPerNightMax = 12;
     [SerializeField] private int slowGrowthNight = 6;     // from this night on fewer Skulls are added: the Minotaurs make up for it
-    [SerializeField] private int slowGrowthMin = 2;
-    [SerializeField] private int slowGrowthMax = 4;
+    [SerializeField] private int slowGrowthMin = 4;
+    [SerializeField] private int slowGrowthMax = 7;
     [Header("Gnolls come in addition to the Skulls")]
     [SerializeField] private Gnoll gnollPrefab;
     [SerializeField] private int firstGnollNight = 3;
-    [SerializeField] private int firstGnollCount = 4;
-    [SerializeField] private int extraGnollsPerNight = 2;
+    [SerializeField] private int firstGnollCount = 5;
+    [SerializeField] private int extraGnollsPerNight = 3;
     [Header("Minotaurs: few but dangerous")]
     [SerializeField] private Minotaur minotaurPrefab;
     [SerializeField] private int firstMinotaurNight = 6;
     [SerializeField] private int nightsPerExtraMinotaur = 2;   // 1 on night 6, 2 on night 8, 3 on night 10
+    [Header("Every night after the first makes all enemies stronger by this part")]
+    [SerializeField] private float healthPerNight = 0.05f;
+    [SerializeField] private float damagePerNight = 0.05f;
     [Header("Spawning")]
     [SerializeField] private float spawnInterval = 1.5f;
     [SerializeField, Range(0.1f, 1f)] private float spawnPart = 0.6f;   // big waves come faster: all are out in this part of the night
@@ -95,7 +98,11 @@ public class EnemySpawner : MonoBehaviour
         foreach (Skull prefab in wave)
         {
             if (TryFindSpawnPoint(out Vector2 point))
-                alive.Add(Instantiate(prefab, point, Quaternion.identity));
+            {
+                Skull enemy = Instantiate(prefab, point, Quaternion.identity);
+                enemy.Strengthen(1f + healthPerNight * (cycle.Day - 1), 1f + damagePerNight * (cycle.Day - 1));
+                alive.Add(enemy);
+            }
             yield return new WaitForSeconds(interval);
         }
 

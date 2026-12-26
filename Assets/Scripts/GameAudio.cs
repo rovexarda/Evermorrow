@@ -26,7 +26,11 @@ public class GameAudio : MonoBehaviour
 
     [Header("Night")]
     public Sound sword;
-    public Sound hitThud;             // the weight under every hit of the player
+    public Sound hitThud;             // the weight under every hit of an ability
+    public Sound hitBronze;           // one for each sword, see Gear.HitSound
+    public Sound hitIron;
+    public Sound hitKnight;
+    public Sound hitGuard;
     public Sound shield;
     public Sound playerHurt;
     public Sound heartbeat;

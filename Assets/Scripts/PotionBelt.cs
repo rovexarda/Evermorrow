@@ -23,7 +23,7 @@ public class PotionBelt : MonoBehaviour
     [SerializeField] private float rageBonus = 0.5f;
     [SerializeField] private float rageSeconds = 20f;
     [SerializeField] private float fearRange = 6f;
-    [SerializeField] private float fearSeconds = 4f;
+    [SerializeField] private float fearSeconds = 6f;
 
     private readonly List<Potion> potions = new List<Potion>();
     private float rageUntil;

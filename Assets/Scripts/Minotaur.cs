@@ -11,10 +11,14 @@ public class Minotaur : Skull
     [SerializeField] private float chargeDistance = 6.5f;
     [SerializeField] private float swingDistance = 1.2f;     // swings when the target is this close
     [SerializeField] private float swingReach = 1.6f;        // hits the player within this distance
-    [SerializeField] private float stunTime = 2.2f;
-    [SerializeField] private float hitDelay = 0.5f;          // a hit during the wind-up sets it back by this time
+    [SerializeField] private float stunTime = 1.8f;
+    [SerializeField, Range(0.1f, 1f)] private float stunDamageLimit = 0.5f;   // after losing this part of its full health it shakes off the stun
+    [SerializeField] private float hitDelay = 0.12f;         // a hit during the wind-up sets it back by this time
     [SerializeField] private float knockback = 0.25f;        // part of the usual push it takes
     [SerializeField] private int swingFrame = 5;             // attack frames before this one are the wind-up
+
+    private const float FuriousWindup = 0.6f, FuriousDamage = 0.4f;   // seconds, part of the damage it takes
+    private bool IsFurious => Time.time < furiousUntil;
 
     private static readonly Color WindupTint = new Color(1f, 0.62f, 0.55f);
 
@@ -24,6 +28,9 @@ public class Minotaur : Skull
     private bool isStanding;   // winding up or swinging
     private bool isWindingUp;
     private float windup;      // seconds of the wind-up that are done
+    private int fullHealth;
+    private int stunDamage;    // taken in the current stun
+    private float furiousUntil;   // just shook off a stun: until its next attack is over, hits hardly hurt it and do not hold it back
 
     // Only starts a charge along a free way
     protected override bool InReach(Vector2 target)
@@ -46,6 +53,8 @@ public class Minotaur : Skull
 
     protected override void FixedUpdate()
     {
+        if (fullHealth == 0) fullHealth = health;
+        if (!IsStunned) stunDamage = 0;
         var wanted = IsPlanted ? RigidbodyConstraints2D.FreezeAll : RigidbodyConstraints2D.FreezeRotation;
         if (body.constraints != wanted)
         {
@@ -60,6 +69,7 @@ public class Minotaur : Skull
         isStanding = true;
         yield return ChargeAndSwing();
         isStanding = isCharging = isWindingUp = false;
+        furiousUntil = 0f;
     }
 
     private IEnumerator ChargeAndSwing()
@@ -67,12 +77,13 @@ public class Minotaur : Skull
         // 1. the wind-up: hammer raised, eyes on the target
         GameAudio.Play(a => a.minotaurGrowl);
         isWindingUp = true;
-        for (windup = 0f; windup < windupTime; windup += Time.deltaTime)
+        float length = IsFurious ? FuriousWindup : windupTime;
+        for (windup = 0f; windup < length; windup += Time.deltaTime)
         {
             float t = windup;
             if (IsStunned) { spriteRenderer.color = Color.white; yield break; }
-            spriteRenderer.sprite = attackFrames[Mathf.Min((int)(t / windupTime * swingFrame), swingFrame - 1)];
-            spriteRenderer.color = Color.Lerp(Color.white, WindupTint, t / windupTime);
+            spriteRenderer.sprite = attackFrames[Mathf.Min((int)(t / length * swingFrame), swingFrame - 1)];
+            spriteRenderer.color = Color.Lerp(Color.white, WindupTint, t / length);
             FaceTo(Target().position.x - body.position.x);
             yield return null;
         }
@@ -137,10 +148,25 @@ public class Minotaur : Skull
 
     protected override void CountKill(GameManager gm) => gm.minotaursDefeated++;
 
+    // It never dies in a single stun: at the limit it wakes up and goes over to the attack
+    protected override void Hurt(int damage)
+    {
+        if (!IsStunned) return;
+        stunDamage += damage;
+        if (stunDamage < fullHealth * stunDamageLimit) return;
+        stunDamage = 0;
+        Stun(0f);
+        furiousUntil = Time.time + 4f;
+        nextAttackTime = Time.time + 0.1f;
+    }
+
+    protected override int Soften(int damage) => IsFurious ? Mathf.CeilToInt(damage * FuriousDamage) : damage;
+
     // Hits hold it back while it walks or winds up, but nothing breaks off the charge and the hammer
     public override void Stagger(float seconds)
     {
-        if (isWindingUp)
+        if (IsFurious) Squash(0.1f);
+        else if (isWindingUp)
         {
             windup = Mathf.Max(0f, windup - hitDelay);
             Squash(0.1f);

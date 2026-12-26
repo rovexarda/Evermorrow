@@ -48,8 +48,8 @@ public static class MinotaurBuilder
         var source = new SerializedObject(skull); var so = new SerializedObject(minotaur);
         var it = source.GetIterator(); it.NextVisible(true); while (it.NextVisible(false)) so.CopyFromSerializedProperty(it);
         Set(so, "idleFrames", idle); Set(so, "runFrames", walk); Set(so, "attackFrames", attack); Set(so, "hurtFrames", hurt); Set(so, "stunFrames", stunned); Set(so, "hitBits", bits);
-        so.FindProperty("health").intValue = 220; so.FindProperty("moveSpeed").floatValue = 1.4f; so.FindProperty("attackRange").floatValue = 5f;
-        so.FindProperty("attackDamage").intValue = 25; so.FindProperty("attackCooldown").floatValue = 2.5f;
+        so.FindProperty("health").intValue = 330; so.FindProperty("moveSpeed").floatValue = 1.5f; so.FindProperty("attackRange").floatValue = 5f;
+        so.FindProperty("attackDamage").intValue = 30; so.FindProperty("attackCooldown").floatValue = 2.5f;
         so.FindProperty("minXp").intValue = 40; so.FindProperty("maxXp").intValue = 60;
         so.ApplyModifiedPropertiesWithoutUndo(); Object.DestroyImmediate(skull);
         root.GetComponent<SpriteRenderer>().sprite = idle[0]; root.GetComponent<Rigidbody2D>().mass = 6f;

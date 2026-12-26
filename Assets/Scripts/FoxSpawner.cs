@@ -7,7 +7,7 @@ public class FoxSpawner : MonoBehaviour
 {
     [SerializeField] private DayNightCycle cycle;
     [SerializeField] private FoxTrader foxPrefab;
-    [SerializeField, Range(0f, 1f)] private float chancePerDay = 0.1f;
+    [SerializeField, Range(0f, 1f)] private float chancePerDay = 0.15f;
     [SerializeField] private float freeRadius = 0.5f;   // a spot with a tower, a sheep or the player on it is skipped
 
     public FoxTrader Fox { get; private set; }

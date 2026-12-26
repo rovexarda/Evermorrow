@@ -90,8 +90,9 @@ public class GameManager : MonoBehaviour
                 return;
             }
             int full = damage;
-            damage = Mathf.RoundToInt(damage * 0.2f); // block 80% of frontal damage
-            currentEnergy = Mathf.Max(0f, currentEnergy - 10f);
+            damage = Mathf.RoundToInt(damage * (1f - Gear.BlockedPart));   // the shield stops most of a frontal hit
+            currentEnergy = Mathf.Max(0f, currentEnergy - Gear.BlockEnergy);
+            if (Time.time - PlayerController.Instance.GuardStartTime <= 0.25f) currentEnergy = Mathf.Min(maxEnergy, currentEnergy + Gear.TimedBlockEnergy);
             if (abilities != null) abilities.OnBlocked(full - damage, attacker);
         }
         else if (PlayerController.IsGuarding && Perks.Has(PerkId.FullGuard))
@@ -113,6 +114,7 @@ public class GameManager : MonoBehaviour
     private void ReduceHealth(int damage, bool blocked)
     {
         if (IsDead) return;
+        damage = Mathf.RoundToInt(damage * Gear.DamageTaken);
 
         if (blocked) GameAudio.Play(a => a.shield);
         else GameAudio.Play(a => a.playerHurt);

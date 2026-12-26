@@ -236,10 +236,10 @@ MonoBehaviour:
   hitMaterial: 2
   numberHeight: 2
   framesPerSecond: 10
-  health: 220
-  moveSpeed: 1.4
+  health: 330
+  moveSpeed: 1.5
   attackRange: 5
-  attackDamage: 25
+  attackDamage: 30
   attackCooldown: 2.5
   attackImpactFrame: 2
   deathEffect: {fileID: 7821038115477053973, guid: ac646d99384f4144bbf08fd1db89a9f4, type: 3}
@@ -250,7 +250,8 @@ MonoBehaviour:
   chargeDistance: 6.5
   swingDistance: 1.2
   swingReach: 1.6
-  stunTime: 2.2
-  hitDelay: 0.5
+  stunTime: 1.8
+  stunDamageLimit: 0.5
+  hitDelay: 0.12
   knockback: 0.25
   swingFrame: 5

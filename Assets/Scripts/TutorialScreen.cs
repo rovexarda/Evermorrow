@@ -32,7 +32,7 @@ public class TutorialScreen : MonoBehaviour
         new Note(165, 157, 760, "Move the worker with WASD"),
         new Note(1085, 157, 760, "Stand next to a tree or a gold rock and hold SPACE to chop wood and mine gold"),
         new Note(165, 645, 760, "Left click a sheep to hit it. It drops meat"),
-        new Note(1085, 645, 760, "When the sun sets, the camp opens: meat heals you, gold buys archer towers"),
+        new Note(1085, 645, 760, "When the sun sets, the camp opens. Meat heals you there"),
     };
 
     static readonly Note[] NightNotes =
@@ -40,7 +40,7 @@ public class TutorialScreen : MonoBehaviour
         new Note(162, 150, 460, "Move the warrior with WASD"),
         new Note(780, 150, 470, "Left click to swing your sword. Keep clicking for a combo"),
         new Note(1404, 150, 450, "Hold right click to raise your shield and block"),
-        new Note(162, 630, 770, "Enemies come out of the dark. Your archer towers shoot them"),
+        new Note(162, 630, 770, "Enemies come out of the dark. Fight them with your sword and shield"),
         new Note(1088, 630, 770, "Survive until sunrise. Enemies give XP, and every level up lets you pick a power card"),
     };
 

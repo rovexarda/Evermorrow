@@ -87,10 +87,10 @@ public static class GnollBuilder
         var it = source.GetIterator(); it.NextVisible(true);
         while (it.NextVisible(false)) so.CopyFromSerializedProperty(it);
         Set(so, "idleFrames", idle); Set(so, "runFrames", walk); Set(so, "attackFrames", toss);
-        so.FindProperty("health").intValue = 60;
-        so.FindProperty("moveSpeed").floatValue = 1.6f;
+        so.FindProperty("health").intValue = 72;
+        so.FindProperty("moveSpeed").floatValue = 1.75f;
         so.FindProperty("attackRange").floatValue = 4.5f;
-        so.FindProperty("attackDamage").intValue = 10;
+        so.FindProperty("attackDamage").intValue = 14;
         so.FindProperty("attackCooldown").floatValue = 2.2f;
         so.FindProperty("attackImpactFrame").intValue = 5;
         so.FindProperty("minXp").intValue = 12;

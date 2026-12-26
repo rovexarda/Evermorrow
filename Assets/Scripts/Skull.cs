@@ -24,10 +24,10 @@ public class Skull : MonoBehaviour
     [SerializeField] protected float framesPerSecond = 10f;
 
     [Header("Combat")]
-    [SerializeField] private int health = 50;
+    [SerializeField] protected int health = 60;
     [SerializeField] private float moveSpeed = 1.8f;
     [SerializeField] protected float attackRange = 0.9f;
-    [SerializeField] protected int attackDamage = 8;
+    [SerializeField] protected int attackDamage = 11;
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private int attackImpactFrame = 2;   // the frame where the sword lands
     [SerializeField] private GameObject deathEffect;
@@ -58,13 +58,13 @@ public class Skull : MonoBehaviour
     private Transform player;
 
     private bool isAttacking;
-    private float nextAttackTime;
+    protected float nextAttackTime;
     private float animationTime;
     private Sprite[] currentFrames;
 
     private const float HurtLength = 0.3f;
     private float hurtStart = -10f;
-    private const float RecoverTime = 0.35f;     // after a stagger, before it can attack again
+    private const float RecoverTime = 0.2f;      // after a stagger, before it can attack again
     private const float SquashTime = 0.2f;
     private float staggeredUntil;
     private float squash, squashStart = -10f;
@@ -92,6 +92,13 @@ public class Skull : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         currentFrames = idleFrames;
         feetOffset = GetComponent<CapsuleCollider2D>().offset;
+    }
+
+    // Later nights bring stronger enemies; called by the spawner
+    public void Strengthen(float healthFactor, float damageFactor)
+    {
+        health = Mathf.RoundToInt(health * healthFactor);
+        attackDamage = Mathf.RoundToInt(attackDamage * damageFactor);
     }
 
     void OnEnable() => All.Add(this);
@@ -242,6 +249,7 @@ public class Skull : MonoBehaviour
     public void TakeHit(int damage, Vector2 attackerPosition, DamageSource source = DamageSource.Sword)
     {
         if (health <= 0) return;
+        damage = Soften(damage);
 
         if (source == DamageSource.Arrow && Time.time < markedUntil) damage = Mathf.RoundToInt(damage * 1.5f);
         if (source == DamageSource.Sword && Perks.Has(PerkId.MarkedPrey)) markedUntil = Time.time + 3f;
@@ -259,6 +267,7 @@ public class Skull : MonoBehaviour
             return;
         }
 
+        Hurt(damage);
         if (source == DamageSource.Burn) return;   // embers: no sound, no push
         GameAudio.Play(a => a.skullHit);
         if (hurtFrames != null && hurtFrames.Length > 0 && (!isAttacking || IsStaggered) && !(IsStunned && HasStunFrames))
@@ -273,6 +282,12 @@ public class Skull : MonoBehaviour
         }
         if (source != DamageSource.Arrow) Push(attackerPosition, 0.3f);   // the towers do not hold enemies back
     }
+
+    // The damage that really gets through
+    protected virtual int Soften(int damage) => damage;
+
+    // Survived a hit
+    protected virtual void Hurt(int damage) { }
 
     protected virtual void CountKill(GameManager gm) => gm.skullsDefeated++;
 

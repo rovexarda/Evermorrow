@@ -213,10 +213,10 @@ MonoBehaviour:
   hitMaterial: 0
   numberHeight: 1.2
   framesPerSecond: 10
-  health: 50
-  moveSpeed: 1.8
+  health: 60
+  moveSpeed: 1.95
   attackRange: 0.9
-  attackDamage: 8
+  attackDamage: 11
   attackCooldown: 1.5
   attackImpactFrame: 2
   deathEffect: {fileID: 7821038115477053973, guid: ac646d99384f4144bbf08fd1db89a9f4, type: 3}

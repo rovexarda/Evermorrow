@@ -1,7 +1,11 @@
 {
  "heartbeat": 0.55,
  "hit_thud": 0.45,
- "step": 0.073,
+ "hit_bronze": 0.6,
+ "hit_iron": 0.6,
+ "hit_knight": 0.6,
+ "hit_guard": 0.6,
+ "step": 0.2,
  "chop": 0.515,
  "tree_fall": 0.636,
  "pick": 0.611,
